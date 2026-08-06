@@ -1,0 +1,41 @@
+{
+  "name": "fieldpacket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn deep research into single-file HTML field packets and a self-hosted report library. Agent-driven: no API keys.",
+  "bin": {
+    "fieldpacket": "./bin/fieldpacket"
+  },
+  "scripts": {
+    "cli": "node bin/fieldpacket",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "reports",
+    "research",
+    "publishing",
+    "markdown",
+    "static-site",
+    "pdf",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buddyh/fieldpacket.git"
+  },
+  "bugs": {
+    "url": "https://github.com/buddyh/fieldpacket/issues"
+  },
+  "homepage": "https://github.com/buddyh/fieldpacket#readme",
+  "author": "buddyh <31752869+buddyh@users.noreply.github.com>",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -546,76 +546,97 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.
   .table-cards td::before { display: none; }
   .table-cards tr { border: none; margin: 0; padding: 0; }
 }
+/* ── AGENT REPORT SHELL ── */
+.shell{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 80px;display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:1000px){.shell{grid-template-columns:250px minmax(0,1fr);column-gap:48px;align-items:start}.shell>.topbar,.shell>.carbon-hero,.shell>.footer-note{grid-column:1 / -1}}
+.topbar{margin-top:18px;border:2px solid var(--ink);background:var(--surface);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--shadow)}
+.brandmark{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--pine)}.brandmark .star8{display:inline-block;line-height:0;color:var(--barn);vertical-align:middle}.meta-chip{color:var(--ink);opacity:.82}.meta-chip b{color:var(--barn);font-weight:700}.spacer{flex:1 1 auto}
+.carbon-hero{margin-top:22px;position:relative;border:2px solid var(--ink);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;padding:0}
+.ticket-perf{position:absolute;left:0;right:0;height:14px;background-image:radial-gradient(circle at 7px 50%,var(--paper) 4px,transparent 4.5px);background-size:14px 14px;background-repeat:repeat-x}.ticket-perf.top{top:-7px}.ticket-perf.bottom{bottom:-7px}
+.hero-inner{padding:clamp(22px,4.5vw,46px) clamp(18px,4vw,46px)}.hero-eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pine);display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.hero-eyebrow .rule{height:2px;background:var(--ink);flex:1 1 40px;opacity:.5}
+.carbon-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.6vw,3.7rem);line-height:1;letter-spacing:-.025em;margin:0 0 16px;color:var(--ink);max-width:22ch}.hero-thesis{font-size:clamp(1.05rem,2.4vw,1.28rem);line-height:1.5;max-width:64ch;margin:0 0 22px;color:var(--ink)}.hero-thesis b{font-weight:600;box-shadow:inset 0 -0.55em 0 rgba(200,148,59,.32)}
+.doc-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);border-top:2px dashed var(--hair-strong);border-bottom:2px dashed var(--hair-strong);padding:9px 0;margin:0 0 24px}.doc-strip .stampno{color:var(--barn);font-weight:700}.doc-strip .paid{border:2px solid var(--barn);color:var(--barn);padding:2px 8px;transform:rotate(-3deg);font-weight:700}
+.stamp-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:26px}@media (min-width:560px){.stamp-row{grid-template-columns:1fr 1fr}}@media (min-width:860px){.stamp-row{grid-template-columns:repeat(5,1fr)}}.stamp{border:2px solid var(--ink);background:var(--paper);padding:15px 16px;position:relative}.stamp .lab{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--pine);margin-bottom:8px}.stamp .fig{font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,4vw,1.85rem);letter-spacing:-.02em;line-height:1;color:var(--barn)}.stamp .sub{font-family:var(--mono);font-size:.64rem;color:var(--ink);opacity:.72;margin-top:8px;letter-spacing:.03em;line-height:1.35}
+.carbon-hero .ticket-meta{border-top:2px dashed var(--hair-strong);padding-top:18px;display:grid;gap:12px 22px;grid-template-columns:1fr;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;text-transform:none;color:var(--ink);margin:0}@media (min-width:620px){.carbon-hero .ticket-meta{grid-template-columns:repeat(2,1fr)}}@media (min-width:900px){.carbon-hero .ticket-meta{grid-template-columns:repeat(3,1fr)}}.carbon-hero .ticket-meta dt{text-transform:uppercase;font-size:.6rem;letter-spacing:.14em;color:var(--pine);margin-bottom:3px}.carbon-hero .ticket-meta dd{margin:0;color:var(--ink)}
+.carbon-toc{font-family:var(--mono);margin-top:26px}@media (min-width:1000px){.carbon-toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding-right:6px}}.carbon-toc-head{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pine);display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}.carbon-toc-head .chev{margin-left:auto}.carbon-toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}.carbon-toc li{counter-increment:toc}.carbon-toc a{display:flex;gap:8px;align-items:baseline;padding:7px 4px;font-size:.74rem;line-height:1.25;color:var(--ink);border-bottom:1px dotted var(--hair);border-left:3px solid transparent}.carbon-toc a::before{content:counter(toc,decimal-leading-zero);color:var(--brass-text);font-weight:700;font-size:.64rem;flex:0 0 auto}.carbon-toc a:hover{background:rgba(200,148,59,.12)}
+@media (max-width:999px){.carbon-toc{border:2px solid var(--ink);background:var(--surface);box-shadow:var(--shadow)}.carbon-toc-head{cursor:pointer;margin:0;padding:12px 14px;border-bottom:2px solid var(--ink);user-select:none}.carbon-toc-body{display:none;padding:6px 12px 10px}#toc-switch:checked~.carbon-toc-body{display:block}#toc-switch:checked~.carbon-toc-head .chev{transform:rotate(180deg)}#toc-switch:focus-visible~.carbon-toc-head{outline:3px solid var(--brass);outline-offset:-3px}}@media (min-width:1000px){.toc-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.carbon-toc-head .chev{display:none}.carbon-toc-head{pointer-events:none}}
+.carbon-main{min-width:0;counter-reset:report-section}.carbon-main>p:first-child{font-size:1.05rem;margin:0 0 18px;color:var(--ink)}.carbon-main section{margin-top:54px;scroll-margin-top:18px}.carbon-main h2{display:flex;align-items:flex-start;gap:14px;border-bottom:2px solid var(--ink);padding:0 0 12px;margin:0 0 20px;font-family:var(--display);font-weight:700;font-size:clamp(1.42rem,3.4vw,2.1rem);letter-spacing:-.02em;line-height:1.07;color:var(--ink)}.carbon-main h2::before{counter-increment:report-section;content:counter(report-section,decimal-leading-zero);font-family:var(--mono);font-weight:700;font-size:.82rem;color:var(--brass-text);padding-top:.55em;letter-spacing:.04em}.carbon-main h2 svg{flex:0 0 auto;margin-top:.4em}.carbon-main h3{font-family:var(--display);font-weight:700;font-size:1.18rem;letter-spacing:-.01em;margin:1.5em 0 .6em;color:var(--pine);display:flex;align-items:center;gap:9px}
+.footer-note{margin-top:60px;border-top:2px solid var(--ink);padding-top:18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink);opacity:.85;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.footer-note .star8{color:var(--brass)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border:2px solid var(--ink);background:var(--barn);color:var(--paper);cursor:pointer;border-radius:50%;font-size:1.2rem;line-height:1;display:none;place-items:center;box-shadow:var(--shadow);opacity:0;transition:opacity .25s ease}#toTop.show{display:grid;opacity:1}#toTop:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (max-width:640px){body{font-size:16px}.shell{padding:0 12px 60px}.carbon-hero h1{font-size:1.7rem}.carbon-main h2{font-size:1.35rem}.carbon-toc{margin-top:20px}.footer-note{margin-top:42px}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="shell">
 
-<!-- ── JOB TICKET HERO ── -->
-<section class="ticket" aria-label="Report header">
-  <div class="strip">
-    <span>Fieldpacket</span>
-    <span class="strip-star" aria-hidden="true">
-      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#C8943B" opacity=".85"/></svg>
-    </span>
-    <span>Cookware &mdash; Product Research</span>
-    <span>2026-06-21</span>
+  <!-- TOP BAR -->
+  <div class="topbar reveal">
+    <span class="brandmark"><span class="star8" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Carbon Steel Pans &mdash; Buying Guide</span>
+    <span class="spacer"></span>
+    <span class="meta-chip">Base&nbsp;<b>Publish-report workflow</b></span>
+    <span class="meta-chip">Dated&nbsp;<b>2026&#8209;06&#8209;21</b></span>
+    <span class="meta-chip">Sources&nbsp;<b>90</b></span>
+    <span class="meta-chip">Category&nbsp;<b>Cookware</b></span>
   </div>
 
-  <!-- Verdict stamp -->
-  <div class="verdict-stamp" role="note">
-    <span class="stamp-label">
-      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="14" height="14"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#C8943B"/></svg>
-      Key Finding
-    </span>
-    <span class="stamp-body">For most home cooks the Matfer Bourgeat Black Steel (~$100&ndash;$145) is the right answer &mdash; most even heat in testing (9&deg;F variance), a hygienic welded handle, and induction-ready since a 2022 concave-bottom redesign. Spend ~$100 on a Matfer plus a small 8" before you spend $300 on an heirloom.</span>
-  </div>
+  <!-- HERO -->
+  <header class="carbon-hero reveal" aria-label="Report header">
+    <span class="ticket-perf top" aria-hidden="true"></span>
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span>2026 Deep Dive</span><span class="rule"></span><span>9-Agent Parallel Product Research</span></div>
+      <h1>Carbon Steel Pans: A Deep-Dive Buying Guide</h1>
+      <p class="hero-thesis">For most home cooks, <b>Matfer Bourgeat Black Steel is the right answer</b> &mdash; most even heat in testing, a hygienic welded handle, and induction-ready since a 2022 concave-bottom redesign. This guide shows where that verdict holds, where it does not, and what to buy instead.</p>
 
-  <div class="hero">
-    <p class="eyebrow" aria-hidden="true">
-      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#8A5A12"/></svg>
-      2026 Deep Dive &middot; ~90 sources
-    </p>
-    <h1>Carbon Steel Pans:<br>A Deep-Dive Buying Guide</h1>
-    <p class="lede">A decision-focused, 90-source guide for the practical home cook. Brand-by-brand profiles, induction and warping physics, the real seasoning effort, a master spec-and-price table, clear winners &mdash; and an honest ledger of where the sources disagree.</p>
-    <div class="ticket-meta">
-      <span class="ticket-meta-item"><strong>Research date:</strong> June 21, 2026</span>
-      <span class="ticket-meta-item"><strong>Category:</strong> Cookware</span>
-      <span class="ticket-meta-item"><strong>Sources:</strong> 90+ analyzed / 66 cited</span>
-      <span class="ticket-meta-item"><strong>Word count:</strong> ~7,800</span>
-      <span class="ticket-meta-item"><strong>Method:</strong> publish-report workflow</span>
+      <div class="doc-strip">
+        <span class="stampno">Ticket No. CSP&#8209;2026&#8209;06</span>
+        <span>Rev 06.21</span>
+        <span class="spacer"></span>
+        <span class="paid" aria-label="Verdict stamp">Verdict = Matfer</span>
+      </div>
+
+      <div class="stamp-row">
+        <div class="stamp"><div class="lab">Overall winner</div><div class="fig">Matfer</div><div class="sub">Black Steel, 11" / 11&frac34;"</div></div>
+        <div class="stamp"><div class="lab">Heat variance</div><div class="fig">9&deg;F</div><div class="sub">center-to-edge in testing</div></div>
+        <div class="stamp"><div class="lab">Functional non-stick</div><div class="fig">5&ndash;6</div><div class="sub">uses with proper seasoning</div></div>
+        <div class="stamp"><div class="lab">Top picks</div><div class="fig">6</div><div class="sub">from budget to heirloom</div></div>
+        <div class="stamp"><div class="lab">Sources audited</div><div class="fig">90</div><div class="sub">66 cited in the report</div></div>
+      </div>
+
+      <dl class="ticket-meta">
+        <div><dt>Method</dt><dd>9 parallel research agents, adversarial cross-check</dd></div>
+        <div><dt>Scope</dt><dd>Brands, physics, maintenance, value, and fit</dd></div>
+        <div><dt>Research date</dt><dd>2026-06-21</dd></div>
+        <div><dt>Sources</dt><dd>90+ unique / 66 audit-trail links</dd></div>
+        <div><dt>Audience</dt><dd>Practical home cooks choosing one pan</dd></div>
+        <div><dt>Verdict</dt><dd>Buy current Matfer stock; know the tradeoffs</dd></div>
+      </dl>
     </div>
-  </div>
-</section>
+    <span class="ticket-perf bottom" aria-hidden="true"></span>
+  </header>
 
 <!-- ── CONTENT ── -->
-<article class="content">
-
-  <!-- Sticky TOC -->
-  <nav class="toc-wrapper" aria-label="Table of contents">
-    <div class="toc-box">
-      <button class="toc-toggle" aria-expanded="true" aria-controls="toc-body" id="toc-btn">
-        <span>Contents</span>
-        <span class="toc-icon" aria-hidden="true">&#9660;</span>
-      </button>
-      <div class="toc-body" id="toc-body" role="list">
-        <a href="#executive-summary" role="listitem">Executive Summary</a>
-        <a href="#methodology" role="listitem">Methodology &amp; Criteria</a>
-        <a href="#background" role="listitem">What Carbon Steel Is</a>
-        <a href="#contenders" role="listitem">Brand-by-Brand</a>
-        <a href="#induction" role="listitem">Induction &amp; Warping</a>
-        <a href="#seasoning" role="listitem">Seasoning &amp; Maintenance</a>
-        <a href="#handles" role="listitem">Handles, Weight, Oven</a>
-        <a href="#comparison" role="listitem">Master Comparison Table</a>
-        <a href="#picks" role="listitem">The Picks</a>
-        <a href="#uncertainty" role="listitem">Uncertainty Ledger</a>
-        <a href="#conclusions" role="listitem">Conclusions</a>
-        <a href="#sources" role="listitem">Sources</a>
-      </div>
+  <nav class="carbon-toc reveal" aria-label="Table of contents">
+    <input class="toc-toggle" type="checkbox" id="toc-switch" aria-label="Toggle table of contents">
+    <label class="carbon-toc-head" for="toc-switch"><span class="star8" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Contents<span class="chev" aria-hidden="true">&#9662;</span></label>
+    <div class="carbon-toc-body">
+      <ol>
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#methodology">Methodology &amp; Criteria</a></li>
+        <li><a href="#background">What Carbon Steel Is</a></li>
+        <li><a href="#contenders">Brand-by-Brand</a></li>
+        <li><a href="#induction">Induction &amp; Warping</a></li>
+        <li><a href="#seasoning">Seasoning &amp; Maintenance</a></li>
+        <li><a href="#handles">Handles, Weight, Oven</a></li>
+        <li><a href="#comparison">Master Comparison Table</a></li>
+        <li><a href="#picks">The Picks</a></li>
+        <li><a href="#uncertainty">Uncertainty Ledger</a></li>
+        <li><a href="#conclusions">Conclusions</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
     </div>
   </nav>
 
-  <p>This is a decision guide, not an affiliate listicle. It is built to answer one question for a real person standing in a kitchen: <em>which carbon steel pan should I actually buy, and which should I not?</em> Every price, spec, and measurement that can move with time is cited, and where the sources disagree &mdash; they do, more than the marketing admits &mdash; the disagreement is called out rather than smoothed over.</p>
+  <main class="carbon-main">
 
   <!-- ── EXECUTIVE SUMMARY ── -->
   <section id="executive-summary" class="reveal">
@@ -623,6 +644,7 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.
       <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#9E2B25" opacity=".7"/></svg>
       Executive Summary
     </h2>
+    <p class="sec-lede">This is a decision guide, not an affiliate listicle. It answers one question for a real person standing in a kitchen: <em>which carbon steel pan should I actually buy, and which should I not?</em> Prices, specs, and measurements are cited, and disagreements are called out rather than smoothed over.</p>
     <p>Carbon steel is the pan that sits between cast iron and stainless: roughly 30&ndash;40% lighter than cast iron, faster to respond to heat than either, and capable of a genuinely non-stick seasoned surface that stainless can never match (<a href="https://prudentreviews.com/carbon-steel-cookware-pros-and-cons/" target="_blank" rel="noopener">Prudent Reviews &mdash; Pros and Cons</a>; <a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">America's Test Kitchen</a>). For a home cook who sears, saut&eacute;s, and fries eggs, it is one of the best value buys in the kitchen. For someone who simmers tomato sauce nightly or refuses to hand-wash, it is the wrong tool &mdash; acidic foods strip seasoning and the pan must never see a dishwasher (<a href="https://www.stratacookware.com/post/the-do-s-and-don-ts-how-to-clean-carbon-steel-cookware" target="_blank" rel="noopener">Strata Cookware &mdash; Cleaning</a>).</p>
 
     <p><strong>The picks, in brief:</strong></p>
@@ -1285,29 +1307,33 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.
     </ul>
   </section>
 
-</article>
-</main>
+  </main>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>
+    <span>Ticket CSP-2026-06 &mdash; Carbon Steel Pans Buying Guide</span>
+    <span>Research date 2026-06-21</span>
+    <span>9 parallel research agents &middot; 90 sources</span>
+    <span>Method: publish-report workflow</span>
+  </div>
+
+</div>
+
+<button id="toTop" aria-label="Back to top" title="Back to top">&#8593;</button>
 
 <script>
 // Restrained vanilla JS — degrades gracefully if disabled.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // TOC collapse toggle (keyboard-accessible button)
-  var btn = document.getElementById('toc-btn');
-  var body = document.getElementById('toc-body');
-  if (btn && body) {
-    // Collapse by default on small screens.
-    if (window.matchMedia('(max-width: 767px)').matches) {
-      btn.setAttribute('aria-expanded', 'false');
-      body.hidden = true;
-    }
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      body.hidden = open;
+  // Close the mobile TOC after navigation.
+  var tocSwitch = document.getElementById('toc-switch');
+  document.querySelectorAll('.carbon-toc a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (tocSwitch && window.matchMedia('(max-width: 999px)').matches) tocSwitch.checked = false;
     });
-  }
+  });
 
   // Scroll affordance: flag tables that actually overflow.
   function flagScroll() {
@@ -1321,6 +1347,18 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.
   }
   flagScroll();
   window.addEventListener('resize', flagScroll);
+
+  // To-top button.
+  var toTop = document.getElementById('toTop');
+  var onScroll = function () {
+    if (window.scrollY > 700) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   // Subtle scroll reveal.
   var reveals = document.querySelectorAll('.reveal');
@@ -1340,6 +1378,5 @@ code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.
   }
 })();
 </script>
-  <script src="/assets/report-chat.js" defer data-reports-lab-chat></script>
 </body>
 </html>

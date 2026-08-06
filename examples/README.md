@@ -6,7 +6,7 @@ synthetic fixture. It shows the whole pipeline in one place:
 | File | What it is |
 | --- | --- |
 | `source.md` | The research markdown the `deep-dive` skill produced — ~7,800 words, 9 subtopics, 90+ sources consulted |
-| `report.html` | The published field packet the `publish-report` workflow built and polished from it — 111KB, self-contained |
+| `report.html` | The published field packet the `publish-report` workflow built and polished from it — 120KB, self-contained |
 | `meta.json` | The sidecar the library index reads |
 
 Open `report.html` in a browser to see the house visual standard: stamped hero,

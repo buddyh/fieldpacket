@@ -1,14 +1,16 @@
 ---
 name: fieldpacket
-description: Use when creating, publishing, indexing, verifying, rescuing, or exporting Fieldpacket research reports — including deep-dive reports, markdown-to-HTML publishing via the publish-report workflow, library index rebuilds, report verification, and report PDFs.
+description: Use for the research-to-report workflow — researching a topic into a deep-dive report and publishing it as a Fieldpacket field packet. Covers publishing markdown to HTML via the publish-report workflow, library index rebuilds, report verification, rescuing partial publishes, serving the library, and report PDFs.
 ---
 
 # Fieldpacket
 
-Use this skill for reports published into a Fieldpacket library.
+Fieldpacket is the **research-to-report workflow**: research a topic properly,
+then publish the result as a designed, self-contained field packet in the
+user's library.
 
-Fieldpacket is **agent-driven**: you do the research and design each report's
-HTML against the house standard. The CLI is the deterministic half — it builds
+It is **agent-driven** — you do the research and you design each report's HTML
+against the house standard. The CLI is the deterministic half — it builds
 the library index, serves it, renders PDFs, and verifies the result. There are
 no API keys; your coding-agent session is the engine.
 

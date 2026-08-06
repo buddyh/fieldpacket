@@ -25,6 +25,31 @@ TypeScript CLI is the deterministic half: index, serve, PDF, verify.
   your library ──▶ fieldpacket serve ──▶ fieldpacket pdf
 ```
 
+## What it looks like
+
+A published report — the stamped hero leads with the single most useful finding,
+then KPI stamps, ticket metadata, and a sticky numbered TOC:
+
+![A published field packet](docs/images/report.png)
+
+Further down: comparison matrices, verdict cards, and itemized figures with
+dotted leaders — components chosen to fit the content, not decoration.
+
+![Decision components inside a report](docs/images/report-detail.png)
+
+Your library — live search, tag chips with counts, and a cards/compact/list
+density toggle, all client-side and working with JavaScript off:
+
+![The library index](docs/images/library.png)
+
+The same report at 390px. Wide comparison tables stay usable instead of
+overflowing, because the polish pass rejects any report where they don't:
+
+<img src="docs/images/report-mobile.png" alt="The report on mobile" width="330">
+
+*Every image above is generated from the real report in [`examples/`](examples/)
+by [`scripts/screenshots.mjs`](scripts/screenshots.mjs) — nothing is mocked up.*
+
 ## The research half
 
 The `deep-dive` skill is the front end, and it does the heavy lifting:

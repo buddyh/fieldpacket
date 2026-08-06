@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making AI Coding Agents Design Genuinely Good Web UI — 2026 Field Guide</title>
+<meta name="description" content="A 2026 field guide to the skills, tools, MCP servers, prompts, and workflows that lift agent-generated UI from generic to distinctive. 10 parallel research agents, 95 sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2118;
+    --paper:#ECE3D0;
+    --surface:#FBF8F1;
+    --barn:#9E2B25;
+    --pine:#33453A;
+    --brass:#C8943B;
+    --brass-text:#8A5A12;
+    --hair:rgba(43,33,24,0.16);
+    --hair-strong:rgba(43,33,24,0.32);
+    --shadow:0 1px 0 rgba(43,33,24,0.06), 0 12px 28px -18px rgba(43,33,24,0.45);
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Newsreader", Georgia, serif;
+    --mono:"Space Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(43,33,24,0.035) 38px, rgba(43,33,24,0.035) 39px);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+  }
+  p, li, dd, h1, h2, h3, .fig-label{overflow-wrap:break-word;}
+  a{color:var(--barn); text-decoration:none; border-bottom:1px solid rgba(158,43,37,0.35);}
+  a:hover{border-bottom-color:var(--barn);}
+  a:focus-visible{outline:3px solid var(--brass); outline-offset:2px; border-radius:2px;}
+  ::selection{background:var(--brass); color:var(--ink);}
+
+  .shell{max-width:1180px; margin:0 auto; padding:0 clamp(14px,4vw,40px) 80px; display:grid; grid-template-columns:1fr; gap:0;}
+  @media (min-width:1000px){
+    .shell{grid-template-columns:250px minmax(0,1fr); column-gap:48px; align-items:start;}
+    .topbar, .hero, .footer-note{grid-column:1 / -1;}
+  }
+
+  .star8{display:inline-block; line-height:0; color:var(--barn); vertical-align:middle;}
+  .star8 svg{display:block;}
+
+  /* TOP BAR */
+  .topbar{
+    margin-top:18px; border:2px solid var(--ink); background:var(--surface);
+    padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; box-shadow:var(--shadow);
+  }
+  .topbar .brandmark{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--pine);}
+  .topbar .meta-chip{color:var(--ink); opacity:0.82;}
+  .topbar .meta-chip b{color:var(--barn); font-weight:700;}
+  .topbar .spacer{flex:1 1 auto;}
+
+  /* HERO */
+  .hero{margin-top:22px; position:relative; border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); overflow:hidden;}
+  .ticket-perf{position:absolute; left:0; right:0; height:14px; background-image:radial-gradient(circle at 7px 50%, var(--paper) 4px, transparent 4.5px); background-size:14px 14px; background-repeat:repeat-x;}
+  .ticket-perf.top{top:-7px;}
+  .ticket-perf.bottom{bottom:-7px;}
+  .hero-inner{padding:clamp(22px,4.5vw,46px) clamp(18px,4vw,46px);}
+  .hero-eyebrow{font-family:var(--mono); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--pine); display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
+  .hero-eyebrow .rule{height:2px; background:var(--ink); flex:1 1 40px; opacity:0.5;}
+  .hero h1{font-family:var(--display); font-weight:800; font-size:clamp(2rem,5.6vw,3.7rem); line-height:1.0; letter-spacing:-0.025em; margin:0 0 16px; color:var(--ink); max-width:22ch;}
+  .hero h1 em{font-style:normal; color:var(--barn);}
+  .hero-thesis{font-size:clamp(1.05rem,2.4vw,1.28rem); line-height:1.5; max-width:64ch; margin:0 0 22px; color:var(--ink);}
+  .hero-thesis b{font-weight:600; box-shadow:inset 0 -0.55em 0 rgba(200,148,59,0.32);}
+  .doc-strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-family:var(--mono); font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--pine); border-top:2px dashed var(--hair-strong); border-bottom:2px dashed var(--hair-strong); padding:9px 0; margin:0 0 24px;}
+  .doc-strip .stampno{color:var(--barn); font-weight:700;}
+  .doc-strip .spacer{flex:1 1 auto;}
+  .doc-strip .paid{border:2px solid var(--barn); color:var(--barn); padding:2px 8px; transform:rotate(-3deg); font-weight:700;}
+
+  /* STAMP GRID */
+  .stamp-row{display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:26px;}
+  @media (min-width:560px){.stamp-row{grid-template-columns:1fr 1fr;}}
+  @media (min-width:860px){.stamp-row{grid-template-columns:repeat(5,1fr);}}
+  .stamp{border:2px solid var(--ink); background:var(--paper); padding:15px 16px; position:relative;}
+  .stamp .lab{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--pine); margin-bottom:8px;}
+  .stamp .fig{font-family:var(--display); font-weight:800; font-size:clamp(1.35rem,4vw,1.85rem); letter-spacing:-0.02em; line-height:1; color:var(--barn);}
+  .stamp .sub{font-family:var(--mono); font-size:0.64rem; color:var(--ink); opacity:0.72; margin-top:8px; letter-spacing:0.03em; line-height:1.35;}
+
+  /* TICKET META */
+  .ticket-meta{border-top:2px dashed var(--hair-strong); padding-top:18px; display:grid; gap:12px 22px; grid-template-columns:1fr; font-family:var(--mono); font-size:0.78rem; letter-spacing:0.02em;}
+  @media (min-width:620px){.ticket-meta{grid-template-columns:repeat(2,1fr);}}
+  @media (min-width:900px){.ticket-meta{grid-template-columns:repeat(3,1fr);}}
+  .ticket-meta dt{text-transform:uppercase; font-size:0.6rem; letter-spacing:0.14em; color:var(--pine); margin-bottom:3px;}
+  .ticket-meta dd{margin:0; color:var(--ink);}
+
+  /* TOC */
+  .toc{font-family:var(--mono); margin-top:26px;}
+  @media (min-width:1000px){.toc{position:sticky; top:18px; max-height:calc(100vh - 36px); overflow:auto; padding-right:6px;}}
+  .toc-head{font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--pine); display:flex; align-items:center; gap:8px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px;}
+  .toc ol{list-style:none; margin:0; padding:0; counter-reset:toc;}
+  .toc li{counter-increment:toc;}
+  .toc a{display:flex; gap:8px; align-items:baseline; padding:7px 4px; font-size:0.74rem; line-height:1.25; color:var(--ink); border-bottom:1px dotted var(--hair); border-left:3px solid transparent;}
+  .toc a::before{content:counter(toc,decimal-leading-zero); color:var(--brass-text); font-weight:700; font-size:0.64rem; flex:0 0 auto;}
+  .toc a:hover{background:rgba(200,148,59,0.12);}
+  .toc a.active{border-left-color:var(--barn); color:var(--barn); background:rgba(158,43,37,0.06);}
+  .toc-toggle{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;}
+  @media (max-width:999px){
+    .toc{border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow);}
+    .toc-head{cursor:pointer; margin:0; padding:12px 14px; border-bottom:2px solid var(--ink); user-select:none;}
+    .toc-head .chev{margin-left:auto; transition:transform .2s ease;}
+    .toc-body{display:none; padding:6px 12px 10px;}
+    #toc-switch:checked ~ .toc-body{display:block;}
+    #toc-switch:checked ~ .toc-head .chev{transform:rotate(180deg);}
+    #toc-switch:focus-visible ~ .toc-head{outline:3px solid var(--brass); outline-offset:-3px;}
+  }
+  @media (min-width:1000px){.toc-toggle, .toc-head .chev{display:none;} .toc-head{pointer-events:none;}}
+
+  /* SECTIONS */
+  main{min-width:0;}
+  section{margin-top:54px; scroll-margin-top:18px;}
+  @media (max-width:999px){section{scroll-margin-top:80px;}}
+  .sec-head{display:flex; align-items:flex-start; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:20px;}
+  .sec-num{font-family:var(--mono); font-weight:700; font-size:0.82rem; color:var(--brass-text); padding-top:0.55em; letter-spacing:0.04em;}
+  .sec-head h2{font-family:var(--display); font-weight:700; font-size:clamp(1.42rem,3.4vw,2.1rem); letter-spacing:-0.02em; line-height:1.07; margin:0; color:var(--ink); flex:1 1 auto;}
+  .sec-head .star8{margin-top:0.4em;}
+  .sec-lede{font-size:1.05rem; margin:0 0 18px; color:var(--ink);}
+  .sec-lede b{font-weight:600;}
+  p{margin:0 0 1.05em;}
+  strong{font-weight:600;}
+  code{font-family:var(--mono); font-size:0.85em; background:rgba(43,33,24,0.06); padding:0.1em 0.34em; border-radius:3px; border:1px solid var(--hair); white-space:nowrap;}
+  @media (max-width:640px){ code{white-space:normal; overflow-wrap:anywhere; word-break:break-word;} }
+  h3{font-family:var(--display); font-weight:700; font-size:1.18rem; letter-spacing:-0.01em; margin:1.5em 0 0.6em; color:var(--pine); display:flex; align-items:center; gap:9px;}
+
+  /* CALLOUTS */
+  .note{border-left:4px solid var(--pine); background:var(--surface); padding:14px 18px; margin:0 0 1.4em; box-shadow:var(--shadow);}
+  .note.warn{border-left-color:var(--barn);}
+  .note.tip{border-left-color:var(--brass);}
+  .note p:last-child{margin-bottom:0;}
+  .note .tag{font-family:var(--mono); font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--pine); display:block; margin-bottom:5px; font-weight:700;}
+  .note.warn .tag{color:var(--barn);}
+  .note.tip .tag{color:var(--brass-text);}
+
+  /* STAR-BULLET LISTS */
+  ul.starlist{padding-left:0; list-style:none; margin:0 0 1.2em;}
+  ul.starlist li{position:relative; padding-left:30px; margin-bottom:12px;}
+  ul.starlist li::before{content:""; position:absolute; left:1px; top:0.46em; width:14px; height:14px; background:var(--barn); clip-path:polygon(50% 0%, 65% 18%, 86% 14%, 82% 35%, 100% 50%, 82% 65%, 86% 86%, 65% 82%, 50% 100%, 35% 82%, 14% 86%, 18% 65%, 0% 50%, 18% 35%, 14% 14%, 35% 18%);}
+  .lead-name{font-family:var(--display); font-weight:700; color:var(--pine); letter-spacing:-0.005em;}
+  .tagm{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.03em; color:var(--brass-text); white-space:nowrap;}
+
+  /* LAYER STACK (timeline / phase blocks) */
+  .layers{display:grid; gap:14px; margin:0 0 1.4em;}
+  .layer-item{border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); padding:16px 18px; position:relative; display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-items:start;}
+  .layer-item .lnum{grid-row:1 / span 3; font-family:var(--display); font-weight:800; font-size:clamp(1.6rem,4vw,2.4rem); color:var(--brass-text); line-height:0.9; border-right:2px solid var(--hair-strong); padding-right:16px; align-self:stretch; display:flex; align-items:center;}
+  .layer-item .lname{font-family:var(--display); font-weight:700; font-size:1.12rem; color:var(--ink); letter-spacing:-0.01em;}
+  .layer-item .lmeta{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--pine); margin:3px 0 6px;}
+  .layer-item .lflag{font-size:0.95rem; color:var(--ink);}
+  .layer-item .lflag b{font-weight:600; color:var(--pine);}
+
+  /* ESTIMATE-TICKET FIGURE LIST */
+  .ticket-list{border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); padding:6px 18px 14px; margin:0 0 1.4em;}
+  .fig-cat{font-family:var(--mono); font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--pine); font-weight:700; margin:16px 0 6px; padding-bottom:5px; border-bottom:2px solid var(--hair-strong); display:flex; align-items:center; gap:8px;}
+  .fig-cat:first-child{margin-top:10px;}
+  .fig-row{display:flex; align-items:baseline; gap:6px; padding:6px 0; line-height:1.35;}
+  .fig-label{flex:0 1 auto; font-size:0.98rem; color:var(--ink);}
+  .fig-row .leader{flex:1 1 auto; border-bottom:2px dotted var(--hair-strong); transform:translateY(-4px); min-width:18px;}
+  .fig-val{flex:0 0 auto; font-family:var(--mono); font-weight:700; font-size:0.9rem; color:var(--barn); white-space:nowrap; text-align:right;}
+  .src-note{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.03em; color:var(--brass-text); margin-top:3px;}
+
+  /* RANKED / SCORECARD GRID */
+  .rank-grid{display:grid; grid-template-columns:1fr; gap:16px; margin:0 0 1.4em;}
+  @media (min-width:720px){.rank-grid{grid-template-columns:repeat(3,1fr);}}
+  .rank-card{border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); padding:16px 18px; display:flex; flex-direction:column;}
+  .rank-head{display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:2px solid var(--hair-strong); padding-bottom:10px; margin-bottom:10px;}
+  .rank-name{font-family:var(--display); font-weight:800; font-size:1.2rem; color:var(--ink); letter-spacing:-0.01em;}
+  .rank-badge{font-family:var(--mono); font-size:0.6rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper); background:var(--pine); padding:3px 8px; white-space:nowrap;}
+  .rank-badge.barn{background:var(--barn);}
+  .rank-metrics{list-style:none; margin:0 0 10px; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .rank-metrics li{display:flex; align-items:baseline; gap:6px; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.02em;}
+  .rank-metrics .rlab{color:var(--pine); text-transform:uppercase; font-size:0.6rem; letter-spacing:0.1em; flex:0 0 auto;}
+  .rank-metrics .rdot{flex:1 1 auto; border-bottom:1px dotted var(--hair-strong); transform:translateY(-3px);}
+  .rank-metrics .rval{color:var(--barn); font-weight:700; flex:0 0 auto;}
+  .rank-card p{font-size:0.94rem; margin:0;}
+  .verdict{margin-top:auto; padding-top:10px; border-top:2px dashed var(--hair-strong); font-family:var(--mono); font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--brass-text); font-weight:700;}
+
+  /* BEST-FOR / AVOID-IF PANELS */
+  .panels{display:grid; grid-template-columns:1fr; gap:16px; margin:0 0 1.4em;}
+  @media (min-width:640px){.panels{grid-template-columns:1fr 1fr;}}
+  .panel{border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); padding:16px 18px;}
+  .panel h3{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid var(--hair-strong); display:flex; align-items:center; gap:8px; font-weight:700; color:var(--ink);}
+  .panel.best h3{color:var(--pine);}
+  .panel.avoid h3{color:var(--barn);}
+  .panel ul{list-style:none; margin:0; padding:0;}
+  .panel li{position:relative; padding-left:22px; margin-bottom:9px; font-size:0.96rem; line-height:1.4;}
+  .panel.best li::before{content:"\2713"; position:absolute; left:0; top:0; color:var(--pine); font-weight:700;}
+  .panel.avoid li::before{content:"\00D7"; position:absolute; left:0; top:-1px; color:var(--barn); font-weight:700; font-size:1.15em;}
+  .panel li:last-child{margin-bottom:0;}
+
+  /* TABLES */
+  .table-block{margin:0 0 1.4em;}
+  .table-cap{font-family:var(--mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--pine); margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .scroll-hint{font-family:var(--mono); font-size:0.62rem; letter-spacing:0.08em; color:var(--barn); display:none; align-items:center; gap:5px; margin-left:auto;}
+  .scroll-hint::before{content:"\2194"; font-size:0.85rem;}
+  @media (max-width:760px){.scroll-hint{display:inline-flex;}}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); scrollbar-width:thin; scrollbar-color:var(--brass) var(--paper);}
+  .table-wrap::-webkit-scrollbar{height:10px;}
+  .table-wrap::-webkit-scrollbar-track{background:var(--paper);}
+  .table-wrap::-webkit-scrollbar-thumb{background:var(--brass); border-radius:6px;}
+  .table-wrap:focus-visible{outline:3px solid var(--brass); outline-offset:2px;}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:0.92rem;}
+  thead th{font-family:var(--mono); font-weight:700; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; text-align:left; background:var(--pine); color:var(--paper); padding:11px 12px; vertical-align:bottom; position:sticky; top:0; border-right:1px solid rgba(236,227,208,0.18);}
+  tbody td{padding:11px 12px; border-bottom:1px solid var(--hair); border-right:1px solid var(--hair); vertical-align:top;}
+  tbody tr:nth-child(even){background:rgba(43,33,24,0.028);}
+  tbody tr:hover{background:rgba(200,148,59,0.1);}
+  tbody td strong{color:var(--pine);}
+  @media (max-width:760px){
+    table th.sticky-col, table td.sticky-col{position:sticky; left:0; z-index:2; background:var(--surface); border-right:2px solid var(--ink); box-shadow:2px 0 0 rgba(43,33,24,0.06); max-width:44vw; min-width:132px;}
+    tbody tr:nth-child(even) td.sticky-col{background:#f3ecdd;}
+    thead th.sticky-col{z-index:5; background:var(--pine);}
+  }
+
+  /* CHECKLIST */
+  .checklist{list-style:none; margin:0 0 1.2em; padding:0; display:grid; gap:11px; counter-reset:ck;}
+  .checklist li{counter-increment:ck; display:grid; grid-template-columns:auto auto 1fr; gap:12px; align-items:start; border:2px solid var(--ink); background:var(--surface); box-shadow:var(--shadow); padding:13px 16px;}
+  .checklist input[type="checkbox"]{appearance:none; -webkit-appearance:none; width:22px; height:22px; border:2px solid var(--ink); background:var(--paper); cursor:pointer; flex:0 0 auto; margin:1px 0 0; display:grid; place-content:center; border-radius:2px;}
+  .checklist input[type="checkbox"]::after{content:""; width:12px; height:12px; transform:scale(0); transition:transform .12s ease; background:var(--barn); clip-path:polygon(50% 0%, 65% 18%, 86% 14%, 82% 35%, 100% 50%, 82% 65%, 86% 86%, 65% 82%, 50% 100%, 35% 82%, 14% 86%, 18% 65%, 0% 50%, 18% 35%, 14% 14%, 35% 18%);}
+  .checklist input[type="checkbox"]:checked::after{transform:scale(1);}
+  .checklist input[type="checkbox"]:focus-visible{outline:3px solid var(--brass); outline-offset:2px;}
+  .checklist .ck-num{font-family:var(--mono); font-weight:700; font-size:0.8rem; color:var(--brass-text); padding-top:2px;}
+  .checklist .ck-body{font-size:0.98rem; line-height:1.45;}
+  .checklist .ck-body b{font-weight:600; color:var(--pine);}
+
+  /* DIVIDER */
+  .divider{display:flex; align-items:center; gap:14px; margin:40px 0 0; color:var(--hair-strong);}
+  .divider .line{flex:1 1 auto; height:2px; background:var(--hair-strong);}
+  .divider .star8{color:var(--brass);}
+
+  /* SOURCES / AUDIT TRAIL */
+  .src-intro{font-family:var(--mono); font-size:0.72rem; letter-spacing:0.03em; color:var(--pine); margin-bottom:18px;}
+  .src-group{margin-bottom:22px;}
+  .src-group h3{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--barn); border-bottom:2px solid var(--hair-strong); padding-bottom:7px; margin:0 0 10px; display:block;}
+  ol.src-list{list-style:none; margin:0; padding:0; counter-reset:src;}
+  ol.src-list li{counter-increment:src; position:relative; padding-left:38px; margin-bottom:10px; font-size:0.9rem; line-height:1.4;}
+  ol.src-list li::before{content:counter(src,decimal-leading-zero); position:absolute; left:0; top:0.1em; font-family:var(--mono); font-weight:700; font-size:0.68rem; color:var(--brass-text);}
+  ol.src-list a{font-family:var(--display); font-weight:600; letter-spacing:-0.005em;}
+  ol.src-list .desc{color:var(--ink); opacity:0.82;}
+
+  /* TO TOP */
+  #toTop{position:fixed; right:18px; bottom:18px; z-index:40; width:46px; height:46px; border:2px solid var(--ink); background:var(--barn); color:var(--paper); cursor:pointer; border-radius:50%; font-size:1.2rem; line-height:1; display:none; place-items:center; box-shadow:var(--shadow); opacity:0; transition:opacity .25s ease;}
+  #toTop.show{display:grid; opacity:1;}
+  #toTop:focus-visible{outline:3px solid var(--brass); outline-offset:3px;}
+
+  .footer-note{margin-top:60px; border-top:2px solid var(--ink); padding-top:18px; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.04em; color:var(--ink); opacity:0.85; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;}
+  .footer-note .star8{color:var(--brass);}
+
+  /* REVEAL */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none;}}
+
+  /* PRINT */
+  @media print{
+    body{background:#fff; font-size:11pt; color:#000;}
+    .toc, #toTop, .scroll-hint, .toc-toggle{display:none !important;}
+    .shell{display:block; max-width:none; padding:0;}
+    .hero, .table-wrap, .note, .ticket-list, .stamp, .layer-item, .rank-card, .panel, .checklist li{box-shadow:none;}
+    .table-wrap{overflow:visible;}
+    table{min-width:0; font-size:9pt;}
+    thead th{background:#33453A !important; color:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    section{page-break-inside:avoid; margin-top:24px;}
+    a{color:#000; border:none;}
+    a[href^="http"]::after{content:" (" attr(href) ")"; font-family:var(--mono); font-size:8pt; color:#555; word-break:break-all;}
+    ol.src-list a[href^="http"]::after{content:"";}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar reveal">
+    <span class="brandmark">
+      <span class="star8" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>
+      Agent Design Field Guide &mdash; Job Ticket
+    </span>
+    <span class="spacer"></span>
+    <span class="meta-chip">Base&nbsp;<b>Claude Code / Cursor / v0</b></span>
+    <span class="meta-chip">Dated&nbsp;<b>2026&#8209;07&#8209;07</b></span>
+    <span class="meta-chip">Sources&nbsp;<b>95</b></span>
+    <span class="meta-chip">Category&nbsp;<b>Deep Dive</b></span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero reveal">
+    <span class="ticket-perf top" aria-hidden="true"></span>
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span>2026 Field Guide</span><span class="rule"></span><span>10-Agent Parallel Deep-Dive</span></div>
+      <h1>Making AI Coding Agents Design <em>Genuinely Good</em> Web UI</h1>
+      <p class="hero-thesis">By mid-2026, &ldquo;why does everything an AI builds look the same?&rdquo; has an empirically grounded answer and a mature toolkit of fixes. The load-bearing tension of the whole field: <b>the same curated stack that guarantees baseline quality is what produces the generic look.</b> Every serious resource here is a mechanism for re-introducing controlled variance without losing that reliability &mdash; and the single highest-leverage move is simply giving the agent <em>eyes</em>.</p>
+
+      <div class="doc-strip">
+        <span class="stampno">Ticket No. ADW&#8209;2026&#8209;07</span>
+        <span>Rev 07.07</span>
+        <span class="spacer"></span>
+        <span class="paid" aria-label="Verdict stamp">Taste = the bottleneck</span>
+      </div>
+
+      <div class="stamp-row">
+        <div class="stamp"><div class="lab">Highest-leverage move</div><div class="fig">+17.8%</div><div class="sub">Visual feedback loop, 3 CITL cycles</div></div>
+        <div class="stamp"><div class="lab">Root cause</div><div class="fig">Typicality bias</div><div class="sub">RLHF mode collapse, &alpha;&nbsp;&asymp;&nbsp;0.57&ndash;0.65</div></div>
+        <div class="stamp"><div class="lab">Slop prevalence</div><div class="fig">22% heavy</div><div class="sub">of 1,590 Show HN pages (+32% mild)</div></div>
+        <div class="stamp"><div class="lab">The toolkit</div><div class="fig">6 layers</div><div class="sub">Skills &rarr; context &rarr; libs &rarr; MCP &rarr; prompt &rarr; loop</div></div>
+        <div class="stamp"><div class="lab">Sources audited</div><div class="fig">95</div><div class="sub">across 10 parallel subtopics</div></div>
+      </div>
+
+      <dl class="ticket-meta">
+        <div><dt>Method</dt><dd>10 parallel research agents, adversarial cross-check</dd></div>
+        <div><dt>Scope</dt><dd>Landscape survey of the 6-layer resource stack</dd></div>
+        <div><dt>Research date</dt><dd>2026-07-07</dd></div>
+        <div><dt>Sources</dt><dd>90+ unique / 95 audit-trail links</dd></div>
+        <div><dt>Audience</dt><dd>Builders using coding agents for real UI</dd></div>
+        <div><dt>Verdict</dt><dd>Tools raise the floor; judgment sets the ceiling</dd></div>
+      </dl>
+    </div>
+    <span class="ticket-perf bottom" aria-hidden="true"></span>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc reveal" aria-label="Table of contents">
+    <input class="toc-toggle" type="checkbox" id="toc-switch" aria-label="Toggle table of contents">
+    <label class="toc-head" for="toc-switch"><span class="star8" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Contents<span class="chev" aria-hidden="true">&#9662;</span></label>
+    <div class="toc-body">
+      <ol>
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#background">Why AI Design Looks the Same</a></li>
+        <li><a href="#resource-stack">The Resource Stack: A Layered Model</a></li>
+        <li><a href="#layer-1">Layer 1 &mdash; Design Skills &amp; System Prompts</a></li>
+        <li><a href="#layer-2">Layer 2 &mdash; Context Files &amp; Tokens</a></li>
+        <li><a href="#layer-3">Layer 3 &mdash; The shadcn Substrate</a></li>
+        <li><a href="#layer-4">Layer 4 &mdash; MCP Servers &amp; Integrations</a></li>
+        <li><a href="#layer-5">Layer 5 &mdash; Prompting Techniques</a></li>
+        <li><a href="#layer-6">Layer 6 &mdash; Visual Feedback Loops</a></li>
+        <li><a href="#generators">The Generators: v0, Lovable, Bolt</a></li>
+        <li><a href="#workflows">Real End-to-End Workflows</a></li>
+        <li><a href="#community">Community, Creators &amp; Learning</a></li>
+        <li><a href="#comparative">Comparative Analysis</a></li>
+        <li><a href="#data-evidence">Data &amp; Evidence Summary</a></li>
+        <li><a href="#limitations">Limitations &amp; Open Questions</a></li>
+        <li><a href="#future">Future Outlook</a></li>
+        <li><a href="#conclusions">Conclusions &amp; Recommendations</a></li>
+        <li><a href="#sources">Sources / Audit Trail</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 01 EXECUTIVE SUMMARY -->
+    <section id="executive-summary" class="reveal">
+      <div class="sec-head"><span class="sec-num">01</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Executive Summary</h2></div>
+      <p class="sec-lede">The sameness &mdash; permanent dark themes, blue-to-purple gradients, a centered hero above three rounded feature cards, Inter everywhere &mdash; is a <b>statistical artifact</b>, not a taste failure of any one model.</p>
+      <p>An April 2026 study of 1,590 Show HN landing pages found 22% were &ldquo;heavy slop&rdquo; (4+ recognizable tells) and another 32% mildly so (<a href="https://adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Adrian Krebs</a>). The purple has a named origin: in August 2025 Tailwind's creator Adam Wathan publicly &ldquo;apologized for making every button in Tailwind UI <code>bg-indigo-500</code> five years ago, leading to every AI generated UI on earth also being indigo&rdquo; (<a href="https://x.com/adamwathan/status/1953510802159219096" target="_blank" rel="noopener">Adam Wathan on X</a>). The academic root cause is &ldquo;typicality bias&rdquo; in human preference data, which drives RLHF mode collapse toward the median of the training distribution (<a href="https://arxiv.org/html/2510.01171" target="_blank" rel="noopener">Verbalized Sampling, arXiv 2510.01171</a>).</p>
+      <p>The central, load-bearing tension of this entire field: <strong>the same curated stack that guarantees baseline quality is what produces the generic look.</strong> Standardizing agents on React + Tailwind + shadcn/ui is why their output is coherent and buildable &mdash; and simultaneously why so much of it is interchangeable (<a href="https://www.nngroup.com/articles/ai-design-tools-update-2/" target="_blank" rel="noopener">NN/g</a>; <a href="https://freedesignmd.com/blog/shadcn-looks-generic" target="_blank" rel="noopener">freedesignmd</a>). Every serious resource in 2026 is, in effect, a mechanism for re-introducing controlled variance without losing that reliability.</p>
+
+      <h3><span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>The six layers &mdash; and why you stack them</h3>
+      <p>Those mechanisms cluster into six layers, and the strongest results come from stacking them:</p>
+      <ul class="starlist">
+        <li><strong>Design skills / system prompts</strong> that make the agent <em>commit to an aesthetic before writing CSS</em> &mdash; Anthropic's <code>frontend-design</code> skill (565K+ installs), the <code>&lt;frontend_aesthetics&gt;</code> cookbook block that bans Inter/Roboto and purple-on-white gradients, Paul Bakaus's community <code>impeccable</code> (~35.8K stars), Vercel's linting <code>web-design-guidelines</code>, and Emil Kowalski's taste-encoding skills (<a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>; <a href="https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics" target="_blank" rel="noopener">Claude Cookbook</a>; <a href="https://impeccable.style/" target="_blank" rel="noopener">impeccable.style</a>; <a href="https://emilkowal.ski/ui/agents-with-taste" target="_blank" rel="noopener">emilkowal.ski</a>).</li>
+        <li><strong>Context files</strong> &mdash; Google Labs' <code>DESIGN.md</code> (open-sourced April 21, 2026, 70K+ stars in weeks), W3C DTCG design tokens, and brand-in-a-skill patterns &mdash; that give the agent a persistent, project-specific source of truth (<a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">google-labs-code/design.md</a>).</li>
+        <li><strong>Component libraries</strong>, above all shadcn/ui (~118K stars), whose &ldquo;open code&rdquo; model agents can read and edit directly (<a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn-ui/ui</a>).</li>
+        <li><strong>MCP servers</strong> that hand agents real design context &mdash; Figma's official Dev Mode MCP, Framelink, shadcn's MCP, 21st.dev Magic, and browser MCPs for visual QA.</li>
+        <li><strong>Prompting techniques</strong> &mdash; commit-first briefs, reference <em>remixing</em> (&ldquo;Linear &times; Notion&rdquo;), and aggressive negative prompting.</li>
+        <li><strong>Visual feedback loops</strong> &mdash; the render &rarr; screenshot &rarr; critique &rarr; iterate cycle, the single highest-leverage move, with measured quality gains up to <strong>17.8%</strong> across three refinement cycles in Amazon's critic-in-the-loop research (<a href="https://arxiv.org/abs/2604.05839v1" target="_blank" rel="noopener">arXiv 2604.05839</a>).</li>
+      </ul>
+      <div class="note tip">
+        <span class="tag">The meta-theme every source converges on</span>
+        <p><strong>Taste is the new bottleneck.</strong> When shipping is trivial, judgment differentiates (<a href="https://aakashgupta.medium.com/ai-is-turning-every-new-app-into-the-same-boring-product-184d8eef5525" target="_blank" rel="noopener">Aakash Gupta</a>; <a href="https://www.designative.info/2026/02/01/taste-is-the-new-bottleneck-design-strategy-and-judgment-in-the-age-of-agents-and-vibe-coding/" target="_blank" rel="noopener">Designative</a>). Tools raise the floor; a human (or a human-authored constraint set) still sets the ceiling. Anyone can adopt this today: install a design skill, drop in a DESIGN.md with your tokens, ground the agent in a component library, and &mdash; most importantly &mdash; give it eyes.</p>
+      </div>
+    </section>
+
+    <!-- 02 BACKGROUND -->
+    <section id="background" class="reveal">
+      <div class="sec-head"><span class="sec-num">02</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Background: Why AI Design Looks the Same</h2></div>
+      <p class="sec-lede">To fix generic output you have to understand that it is <b>the correct behavior of a probability machine.</b></p>
+      <p>As one widely-cited explainer puts it, &ldquo;LLMs that generate UI code aren't choosing aesthetics. They're predicting the most likely next token given billions of public code samples&rdquo; (<a href="https://dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh" target="_blank" rel="noopener">Alan West, DEV.to</a>). Because public front-end code is dominated by Tailwind UI, shadcn/ui, and Vercel templates, the statistical median <em>is</em> indigo-on-white with a centered hero.</p>
+      <p>The academic backing landed in October 2025. Zhang et al.'s &ldquo;Verbalized Sampling&rdquo; argues mode collapse is &ldquo;an inherent property of preference data itself,&rdquo; formalizing a <em>typicality bias</em> where human raters reward familiar outputs (measured &alpha;&nbsp;&asymp;&nbsp;0.57&ndash;0.65 across preference datasets, p &lt; 10&#8315;&sup1;&#8308;), which &ldquo;sharpens the learned policy distribution, collapsing it toward the mode&rdquo; (<a href="https://arxiv.org/html/2510.01171" target="_blank" rel="noopener">arXiv 2510.01171</a>). A companion result shows even chat templates induce diversity collapse (<a href="https://arxiv.org/html/2505.18949v1" target="_blank" rel="noopener">arXiv 2505.18949</a>). Worse, the loop is self-reinforcing: AI-generated purple sites re-enter training data, teaching the next model that purple is even more &ldquo;normal&rdquo; (<a href="https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website" target="_blank" rel="noopener">prg.sh</a>).</p>
+      <p>By 2026 the &ldquo;AI slop&rdquo; look had a fixed, detectable vocabulary. 925studios lists four canonical tells: Inter font, a blue-to-purple gradient, &ldquo;three rounded-corner feature cards in a single row with soft shadows and thin-line icons,&rdquo; and weightless headlines like &ldquo;Build faster. Ship smarter.&rdquo; (<a href="https://www.925studios.co/blog/ai-slop-design-tells" target="_blank" rel="noopener">925studios</a>). Superdesign pins exact hex values on the gradient (<code>#6366F1</code>, <code>#8B5CF6</code>, <code>#A855F7</code>) (<a href="https://superdesign.dev/blog/why-ai-design-looks-generic" target="_blank" rel="noopener">Superdesign</a>). Krebs' study operationalized 16 <em>deterministically detectable</em> patterns &mdash; &ldquo;VibeCode Purple,&rdquo; badges above the H1, colored left borders on cards, numbered 1-2-3 step rows, emoji navigation &mdash; memorably calling the colored left border &ldquo;almost as reliable a sign of AI-generated design as em-dashes for text&rdquo; (<a href="https://adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Krebs</a>).</p>
+      <div class="note">
+        <span class="tag">The subtler mechanism</span>
+        <p>Agents don't only default to safe <em>colors</em>, they &ldquo;build only what's easy to implement,&rdquo; so &ldquo;striking directions &mdash; tilted layouts, glass surfaces, 3D elements &mdash; get rounded to safe, buildable structures&rdquo; (<a href="https://superdesign.dev/blog/why-ai-design-looks-generic" target="_blank" rel="noopener">Superdesign</a>). Generic is what a probability machine does &ldquo;when you ask it to be a taste director, an explorer, and an engineer all at once, then ship its first guess.&rdquo; This single sentence explains why almost every fix below works by <em>separating those jobs</em> or <em>constraining</em> one of them.</p>
+      </div>
+      <p>Two honest caveats frame the whole topic.</p>
+      <div class="panels">
+        <div class="panel best">
+          <h3><span class="star8" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Generic is not always bad</h3>
+          <ul>
+            <li>Krebs, whose own study defined the tells, concludes the patterns are &ldquo;uninspired rather than inherently problematic.&rdquo;</li>
+            <li>He compares AI slop to the pre-AI Bootstrap-template era &mdash; a familiar, self-correcting cycle (<a href="https://adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Krebs</a>).</li>
+            <li>For a throwaway prototype, speed may rightly beat distinctiveness.</li>
+          </ul>
+        </div>
+        <div class="panel avoid">
+          <h3><span class="star8" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Where sameness bites</h3>
+          <ul>
+            <li>High-stakes, trust-sensitive, or competitive contexts, where interchangeable design erodes credibility.</li>
+            <li>Customer-facing surfaces that need to signal a distinct identity.</li>
+            <li>&ldquo;We don't want a beige internet&rdquo; (<a href="https://www.wheelsupcollective.com/post/we-dont-want-a-beige-internet" target="_blank" rel="noopener">Wheels Up Collective</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 RESOURCE STACK -->
+    <section id="resource-stack" class="reveal">
+      <div class="sec-head"><span class="sec-num">03</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>The Resource Stack: A Layered Mental Model</h2></div>
+      <p class="sec-lede">The most useful way to organize the 2026 toolkit is as <b>six independent layers</b> you can adopt individually or stack. Each targets a different point in the generation process.</p>
+      <div class="layers">
+        <div class="layer-item"><span class="lnum">1</span><div><div class="lname">Skills / System Prompts</div><div class="lmeta">Acts during generation</div></div><div class="lflag"><b>What it does:</b> injects aesthetic <em>judgment</em> and anti-patterns. <b>Flagships:</b> frontend-design, <code>&lt;frontend_aesthetics&gt;</code>, Impeccable, Emil Kowalski skills, Vercel web-design-guidelines.</div></div>
+        <div class="layer-item"><span class="lnum">2</span><div><div class="lname">Context Files</div><div class="lmeta">Before generation, every turn</div></div><div class="lflag"><b>What it does:</b> persistent project source-of-truth (tokens, brand). <b>Flagships:</b> DESIGN.md, DTCG tokens, AGENTS.md, brand-guidelines skill.</div></div>
+        <div class="layer-item"><span class="lnum">3</span><div><div class="lname">Component Libraries</div><div class="lmeta">Acts during generation</div></div><div class="lflag"><b>What it does:</b> a finite, buildable vocabulary to compose. <b>Flagships:</b> shadcn/ui, Tailwind, Radix, 21st.dev, Origin UI.</div></div>
+        <div class="layer-item"><span class="lnum">4</span><div><div class="lname">MCP Servers</div><div class="lmeta">Acts during generation</div></div><div class="lflag"><b>What it does:</b> real design context + live capabilities. <b>Flagships:</b> Figma Dev Mode MCP, shadcn MCP, Magic MCP, Playwright MCP.</div></div>
+        <div class="layer-item"><span class="lnum">5</span><div><div class="lname">Prompting Technique</div><div class="lmeta">At the prompt</div></div><div class="lflag"><b>What it does:</b> commits direction, anchors references, bans defaults. <b>Flagships:</b> commit-first briefs, reference remix, negative prompting.</div></div>
+        <div class="layer-item"><span class="lnum">6</span><div><div class="lname">Visual Feedback Loops</div><div class="lmeta">After generation, iteratively</div></div><div class="lflag"><b>What it does:</b> lets the agent <em>see</em> and critique its own output. <b>Flagships:</b> Playwright/Chrome DevTools MCP, vision critique, design-review subagents.</div></div>
+      </div>
+      <div class="note warn">
+        <span class="tag">The empirical lesson repeated across sources</span>
+        <p><strong>No single layer is sufficient.</strong> A fresh, accurate shadcn component (Layer 3/4) still inherits the generic look unless the token layer is customized (Layer 2) <em>and</em> the aesthetic is committed (Layer 1 or 5) <em>and</em> the result is visually checked (Layer 6). The rest of this report walks each layer, then shows how practitioners chain them.</p>
+      </div>
+    </section>
+
+    <!-- 04 LAYER 1 -->
+    <section id="layer-1" class="reveal">
+      <div class="sec-head"><span class="sec-num">04</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 1 &mdash; Design Skills and System Prompts</h2></div>
+      <p class="sec-lede">The breakout primitive of 2025&ndash;2026 is the <b>design skill</b>: a small, installable instruction file (a <code>SKILL.md</code>, a <code>.cursorrules</code>, an <code>AGENTS.md</code> block) that loads aesthetic judgment into the agent on demand.</p>
+      <p><strong>Anthropic's <code>frontend-design</code> skill</strong> is the reference implementation. Its actual <code>SKILL.md</code> frames the agent as &ldquo;the design lead at a small studio known for giving every client a visual identity that could not be mistaken for anyone else's,&rdquo; demanding &ldquo;one real aesthetic risk you can justify&rdquo; (<a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>). It calibrates against three recurring AI &ldquo;looks&rdquo; to avoid (cream + serif + terracotta; near-black + acid-green; broadsheet/hairline) and prescribes a two-pass process: brainstorm a compact token system (4&ndash;6 named hex values, 2+ type roles, ASCII wireframes, one &ldquo;signature&rdquo; element), then critique it against the brief and revise anything that &ldquo;reads like the generic default.&rdquo; It even closes with Coco Chanel's rule &mdash; before leaving the house, remove one accessory. Reported adoption ranges from ~300K to 565K+ installs depending on source and metric, on a skill of only ~1,300 tokens (<a href="https://dmaya.ai/blog/claude-code-frontend-design-skill" target="_blank" rel="noopener">dMaya</a>; <a href="https://thomas-wiegold.com/blog/claude-code-frontend-design-plugin/" target="_blank" rel="noopener">thomas-wiegold</a>).</p>
+      <div class="note tip">
+        <span class="tag">A correction our research surfaced</span>
+        <p>The widely-quoted explicit font bans (Inter, Roboto, Arial, Space Grotesk) actually live in Anthropic's <strong>Cookbook <code>&lt;frontend_aesthetics&gt;</code> block</strong>, designed to paste into any system prompt &mdash; not in the current shipped skill (<a href="https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics" target="_blank" rel="noopener">Claude Cookbook</a>). Bloggers routinely conflate the two. The Cookbook block is the more prescriptive artifact: it recommends impact fonts by mood (Editorial: Playfair Display, Fraunces; Startup: Clash Display, Satoshi; Code: JetBrains Mono), weight extremes (&ldquo;100/200 vs 800/900, not 400 vs 600&rdquo;), and 3&times;+ size jumps, and it warns that the model <em>still</em> converges even after correction (&ldquo;You still tend to converge... Space Grotesk, for example&rdquo;).</p>
+      </div>
+      <p>Anthropic ships a companion suite: <strong>web-artifacts-builder</strong> (React 18 + Tailwind 3.4.1 + shadcn/ui, explicitly warning against &ldquo;excessive centered layouts, purple gradients, uniform rounded corners, Inter font&rdquo;), <strong>theme-factory</strong> (10 named preset themes), <strong>brand-guidelines</strong> (encodes Anthropic's own palette &mdash; Dark <code>#141413</code>, Orange <code>#d97757</code> &mdash; as a template teams copy for their brand), and <strong>canvas-design</strong> (<a href="https://github.com/anthropics/skills/tree/main/skills" target="_blank" rel="noopener">anthropics/skills</a>).</p>
+      <p><strong>Vercel Labs</strong> reframes design quality as <em>linting</em>: its <code>web-design-guidelines</code> skill (in <code>vercel-labs/agent-skills</code>, ~27K stars) audits UI against 100+ interface rules &mdash; ARIA, focus states, touch targets, reduced-motion, heading hierarchy &mdash; and outputs terse <code>file:line</code> findings, loaded via <code>AGENTS.md</code> so it applies <em>during</em> generation (<a href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">vercel-labs/agent-skills</a>; <a href="https://snyk.io/articles/top-claude-skills-ui-ux-engineers/" target="_blank" rel="noopener">Snyk</a>).</p>
+      <p>The <strong>community anti-slop layer</strong> is led by <strong>Impeccable</strong> from Paul Bakaus (jQuery UI's creator), ~35.8K stars: it splits work into <em>brand</em> vs <em>product</em> modes &ldquo;reflecting how senior designers actually think,&rdquo; with 23 commands (<code>typeset</code>, <code>colorize</code>, <code>bolder</code>, <code>quieter</code>, <code>delight</code>) and 27 deterministic anti-pattern rules catching gradient text, side-stripe borders, and purple palettes; installs with <code>npx skills add pbakaus/impeccable</code> (<a href="https://impeccable.style/" target="_blank" rel="noopener">impeccable.style</a>; <a href="https://composio.dev/content/top-design-skills" target="_blank" rel="noopener">Composio</a>). <strong>Emil Kowalski</strong> (design engineer at Linear, creator of Sonner and Vaul) published <code>emilkowalski/skills</code> (~5.2K stars), whose thesis &mdash; &ldquo;almost every 'taste' decision has a logical reason if you look close enough&rdquo; &mdash; turns easing curves and durations into strict rules (micro-interactions 100&ndash;150ms, animate only transform/opacity, entries at 0.95 scale + 0 opacity, respect <code>prefers-reduced-motion</code>) (<a href="https://emilkowal.ski/ui/agents-with-taste" target="_blank" rel="noopener">emilkowal.ski</a>; <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">GitHub</a>). shadcn himself endorsed it: &ldquo;design engineering&hellip; is mostly deciding what <em>not</em> to animate&hellip; Speed beats delight&rdquo; (<a href="https://x.com/shadcn/status/2014318190306750695" target="_blank" rel="noopener">x.com/shadcn</a>).</p>
+      <p>The IDE-native equivalents are <strong><code>.cursor/rules</code></strong> (legacy <code>.cursorrules</code>) and <strong><code>.windsurfrules</code></strong>; <code>PatrickJS/awesome-cursorrules</code> (~40K stars) is the canonical registry, and commentators call rules encoding tokens, spacing scale, and &ldquo;patterns to avoid&rdquo; &ldquo;the single biggest quality lever&rdquo; (<a href="https://github.com/PatrickJS/awesome-cursorrules" target="_blank" rel="noopener">awesome-cursorrules</a>; <a href="https://www.intodesignsystems.com/cursor-for-designers" target="_blank" rel="noopener">Into Design Systems</a>). Windsurf enforces a 12,000-character budget on rules (<a href="https://design.dev/guides/windsurf-rules/" target="_blank" rel="noopener">design.dev</a>).</p>
+      <div class="note warn">
+        <span class="tag">The honest limit &mdash; from the skill's own critics</span>
+        <p>A skill &ldquo;raises the floor, not the ceiling.&rdquo; dMaya identifies four things <code>frontend-design</code> structurally cannot fix &mdash; cross-screen consistency (&ldquo;each invocation is a fresh context&rdquo;), reading your existing brand, its own recognizable <em>monotony at scale</em>, and lack of review infrastructure (<a href="https://dmaya.ai/blog/claude-code-frontend-design-skill" target="_blank" rel="noopener">dMaya</a>). And without direction, the skill returns &ldquo;the improved average&rdquo; (<a href="https://wmedia.es/en/tips/claude-code-frontend-design-skill" target="_blank" rel="noopener">wmedia</a>).</p>
+      </div>
+    </section>
+
+    <!-- 05 LAYER 2 -->
+    <section id="layer-2" class="reveal">
+      <div class="sec-head"><span class="sec-num">05</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 2 &mdash; Context Files: DESIGN.md, Tokens &amp; Brand Systems</h2></div>
+      <p class="sec-lede">If skills inject judgment, context files inject <b>your</b> specifics &mdash; persistently, every turn. The consensus principle: &ldquo;Drift in AI-generated UI is usually a context problem, not a model problem&rdquo; (<a href="https://atomize.tools/blog/figma-design-tokens-vibe-coding/" target="_blank" rel="noopener">atomize.tools</a>).</p>
+      <p><strong>DESIGN.md</strong> is the breakout format. Google Labs open-sourced it on <strong>April 21, 2026</strong>; it pairs YAML front-matter tokens with Markdown prose rationale, ships a CLI (<code>lint</code>, <code>diff</code>, <code>export</code> to Tailwind/DTCG), and drew <strong>70,000+ GitHub stars within weeks</strong> (<a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">google-labs-code/design.md</a>; <a href="https://www.stork.ai/blog/googles-file-that-fixes-ai-design" target="_blank" rel="noopener">Stork.AI</a>). Its power is the dual layer: not just <code>#007bff</code> but the prose &ldquo;This blue is the primary accent, conveying clarity and trustworthiness&rdquo; &mdash; giving the agent <em>judgment</em>, not raw values. A community <code>awesome-design-md</code> ships Stripe/Linear/Notion/Vercel templates. There is even a heavier competitor, <code>designtoken.md</code> (~150 lines of deterministic markdown token <em>tables</em>), and the <code>awesome-claude-design</code> catalog of 60+ brand DESIGN.md files across nine aesthetic families (<a href="https://github.com/rohitg00/awesome-claude-design" target="_blank" rel="noopener">rohitg00/awesome-claude-design</a>). Predating and paralleling this, the community &ldquo;DESIGN.md pattern&rdquo; &mdash; a design-system doc the agent reads first, with a canonical 9-section structure ending in a <em>rejection clause</em> &mdash; is now cross-tool standard (<a href="https://www.theadpharm.com/insights/claude-design-without-the-ai-slop-look" target="_blank" rel="noopener">The Adpharm</a>).</p>
+      <p>Underneath sits the <strong>W3C Design Tokens (DTCG) format</strong>, which stabilized in 2025 (<code>$value</code>/<code>$type</code>, draft 2025.10), making token files portable across Figma, Style Dictionary, and agents (<a href="https://www.designtokens.org/tr/drafts/format/" target="_blank" rel="noopener">designtokens.org</a>). The production-grade pipeline: Figma variables &rarr; DTCG JSON (via Tokens Studio) &rarr; Style Dictionary build &rarr; CSS custom properties (<code>--ds-*</code>) &rarr; an <strong>AGENTS.md</strong> at root that hard-bans hardcoded values (&ldquo;Never hard-code hex values&hellip; Always reference the semantic layer&rdquo;) (<a href="https://atomize.tools/blog/figma-design-tokens-vibe-coding/" target="_blank" rel="noopener">atomize.tools</a>). The before/after is literal: <code>style={{backgroundColor:"#2563EB"}}</code> becomes <code>className="btn-primary"</code> referencing <code>var(--ds-background-interactive-primary)</code>. As Alan West puts it, &ldquo;when AI sees <code>--button-primary-bg</code>, it understands the purpose; when it sees <code>#EC681E</code>, it has to guess&rdquo; (<a href="https://dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh" target="_blank" rel="noopener">DEV.to</a>), and teams enforce it with ESLint rules like <code>/bg-(indigo|violet|purple)-600/</code> plus pre-commit hooks (<a href="https://www.braingrid.ai/blog/design-system-optimized-for-ai-coding" target="_blank" rel="noopener">Braingrid</a>).</p>
+      <p><strong>Anthropic's <code>theme-factory</code> and <code>brand-guidelines</code> skills</strong> demonstrate the generative and the encoded ends of this: theme-factory turns brand color + audience + mood into a full primitive &rarr; semantic &rarr; component token hierarchy with OKLCH-expanded 10-step scales and shadows <em>tinted toward the primary hue</em>, WCAG AA verified (<a href="https://collectivebrain.de/en/skills/theme-factory/" target="_blank" rel="noopener">collectivebrain.de</a>); brand-guidelines hardcodes exact hex + fonts so every artifact is on-brand (<a href="https://claude.com/resources/use-cases/package-your-brand-guidelines-in-a-skill" target="_blank" rel="noopener">claude.com</a>). <strong>tweakcn</strong> is the dominant shadcn theme generator (OKLCH + HSL, Tailwind v4, image/text-to-theme, &ldquo;a theme inspired by Supabase&rdquo;), with output pasteable straight into Cursor/v0/Claude and its own MCP added December 21, 2025 (<a href="https://tweakcn.com/ai" target="_blank" rel="noopener">tweakcn.com/ai</a>). Color-system tools feed the token source: <strong>Radix Colors</strong> (12-step semantic scale, APCA contrast, auto dark mode) and <strong>Huemint</strong> (ML context-aware palettes) are ideal constraints to hand an agent (<a href="https://www.radix-ui.com/colors" target="_blank" rel="noopener">radix-ui.com/colors</a>; <a href="https://huemint.com/" target="_blank" rel="noopener">huemint.com</a>).</p>
+      <div class="note warn">
+        <span class="tag">One of the most important findings in this report</span>
+        <p><strong>Values without meaning are thin context.</strong> A June 2026 study of 50 design systems found only ~15 include token <code>$description</code> fields; in a &ldquo;trap test,&rdquo; 2 of 3 runs used a brand red for a destructive delete button &mdash; and adding <code>$description</code> fixed both runs (<a href="https://learn.thedesignsystem.guide/p/50-design-token-files-one-problem" target="_blank" rel="noopener">thedesignsystem.guide</a>). Tokens must carry <em>usage meaning</em>, not just hex, or the agent still guesses.</p>
+      </div>
+    </section>
+
+    <!-- 06 LAYER 3 -->
+    <section id="layer-3" class="reveal">
+      <div class="sec-head"><span class="sec-num">06</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 3 &mdash; Component Libraries: The shadcn Substrate</h2></div>
+      <p class="sec-lede">The single most consequential grounding decision is <b>which component library the agent composes.</b></p>
+      <p><strong>shadcn/ui</strong> (~118K stars, ~9.3K forks) won for AI codegen for a specific reason: it ships components as <em>source code copied into your repo</em> (&ldquo;Open Source. Open Code.&rdquo;), which agents can read, diff, and edit directly instead of navigating opaque <code>node_modules</code> abstractions (<a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn-ui/ui</a>). Refine's analysis frames the advantage as &ldquo;direct code manipulation&rdquo;: changing <code>bg-blue-500</code> to <code>bg-green-500</code> is &ldquo;a straightforward text manipulation task for an AI,&rdquo; whereas Material UI, Ant Design, and Chakra hide styling behind CSS-in-JS the model must reason about indirectly (<a href="https://refine.dev/blog/shadcn-blog/" target="_blank" rel="noopener">refine.dev</a>). Tailwind's atomic classes reinforce this by mapping one-to-one to CSS properties &mdash; an explicit, greppable surface.</p>
+      <p>The thesis practitioners repeat: agents are far more reliable at <em>composition</em> than <em>invention</em>. Told to assemble a curated library, an agent selects from a finite vocabulary of accessible primitives with stable APIs; hand-rolling CSS, it drifts into arbitrary blues and inconsistent spacing. An ecosystem of shadcn-compatible block libraries feeds this &mdash; Magic UI (~20.8K stars), Origin UI (~9.7K, 484 components), Aceternity UI (200+ motion blocks), Tailark, Skiper UI, Kokonut UI, Cult UI &mdash; with tweakcn as the token layer on top (<a href="https://adminlte.io/blog/shadcn-ui-block-libraries/" target="_blank" rel="noopener">adminlte.io</a>).</p>
+      <div class="note tip">
+        <span class="tag">The &ldquo;shadcn trap&rdquo; &mdash; and the fix</span>
+        <p>Because agents reach for the most common pattern, an unmodified shadcn install (slate/zinc, Inter, 8px radius) makes every AI app &ldquo;competent and forgettable.&rdquo; The recommended fix is to edit ~5 CSS tokens <em>first</em> (neutral scale, radius, fonts, one saturated accent, one signature element), document them in a <code>design.md</code>, then let the agent build &mdash; so the default pattern is <em>yours</em> (<a href="https://freedesignmd.com/blog/shadcn-looks-generic" target="_blank" rel="noopener">freedesignmd</a>).</p>
+      </div>
+      <div class="note warn">
+        <span class="tag">A second real hazard</span>
+        <p><strong>Tailwind v4 breaks agents</strong> trained on v3 &mdash; they still run <code>npx tailwindcss init -p</code> and create obsolete config, so practitioners must &ldquo;trust the docs before you trust the generated setup&rdquo; (<a href="https://www.benjaminlooi.dev/blog/tailwindcss-v4-breaks-coding-ai-agents" target="_blank" rel="noopener">benjaminlooi.dev</a>).</p>
+      </div>
+    </section>
+
+    <!-- 07 LAYER 4 -->
+    <section id="layer-4" class="reveal">
+      <div class="sec-head"><span class="sec-num">07</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 4 &mdash; MCP Servers and Design Integrations</h2></div>
+      <p class="sec-lede">Model Context Protocol servers give agents real design <b>capabilities</b> rather than guesses. Two stories dominate: pixel/token-accurate Figma import, and live visual feedback.</p>
+      <p><strong>Figma's official Dev Mode MCP server</strong> launched in beta June 4, 2025, exposing <code>get_code</code> (React/Tailwind by default), a screenshot tool, and &mdash; crucially &mdash; <code>get_variable_defs</code>, which surfaces design-token names with their code syntax, turning &ldquo;guessing&rdquo; into token-accurate output (<a href="https://www.figma.com/blog/introducing-figma-mcp-server/" target="_blank" rel="noopener">figma.com</a>). It went <strong>remote (no desktop app) on September 23, 2025</strong> with Anthropic, Cursor, Windsurf, and VS Code as launch partners, and added write/&ldquo;Make&rdquo; capabilities plus Code Connect so the agent gets &ldquo;the exact path to the code file&rdquo; rather than grepping the repo (<a href="https://www.figma.com/blog/design-context-everywhere-you-build/" target="_blank" rel="noopener">figma.com</a>). Note the nuance: despite &ldquo;GA 2025&rdquo; shorthand, Figma's docs still call it beta (<a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank" rel="noopener">developers.figma.com</a>). The dominant third-party alternative, <strong>Framelink / GLips Figma-Context-MCP</strong> (~15.3K stars, 100K+ downloads/month), translates the verbose Figma REST API into &ldquo;only the most relevant layout and styling information&rdquo; (<a href="https://github.com/glips/figma-context-mcp" target="_blank" rel="noopener">GitHub</a>).</p>
+      <div class="note warn">
+        <span class="tag">Supply-chain surface</span>
+        <p>Framelink shipped a real RCE (<strong>CVE-2025-53967</strong>, CVSS 7.5, fixed Sept 2025), a reminder that single-maintainer design MCPs are a supply-chain surface (<a href="https://www.endorlabs.com/learn/cve-2025-53967-remote-code-execution-in-framelink-figma-mcp-server" target="_blank" rel="noopener">Endor Labs</a>).</p>
+      </div>
+      <p><strong>Component/registry MCPs</strong> prevent reinvention. The <strong>shadcn MCP</strong> (CLI 3.0, August 2025) lets an agent browse/search/install from public, private, or company registries via natural language (&ldquo;add a login form&rdquo;), with namespaced components (<code>@acme/button</code>) and bearer-token private registries (<a href="https://ui.shadcn.com/docs/changelog/2025-08-cli-3-mcp" target="_blank" rel="noopener">ui.shadcn.com</a>). The measurable gap: with the MCP, Claude Code built a working Kanban board using accurate APIs; without it, agents invent props like <code>&lt;Button loading={true}&gt;</code> that don't exist (<a href="https://blog.logrocket.com/ai-shadcn-components/" target="_blank" rel="noopener">LogRocket</a>). <strong>21st.dev Magic MCP</strong> (~5.3K stars) is &ldquo;v0 inside your IDE&rdquo; &mdash; type <code>/ui &lt;description&gt;</code> to generate multi-variant components against a marketplace (<a href="https://github.com/21st-dev/magic-mcp" target="_blank" rel="noopener">GitHub</a>). <strong>Storybook MCP</strong> (Early Access Dec 2025) serves a machine-readable Component Manifest with design-token bindings plus a self-healing test loop (<a href="https://storybook.js.org/blog/storybook-mcp-sneak-peek/" target="_blank" rel="noopener">storybook.js.org</a>).</p>
+      <p><strong>Browser MCPs</strong> power the feedback loop (Layer 6). <strong>Playwright MCP</strong> (22 tools) lets the agent <em>act</em>, defaulting to accessibility-tree snapshots (deterministic, ~4&times; cheaper in tokens) with an optional <code>--caps=vision</code> for real screenshots; <strong>Chrome DevTools MCP</strong> (26 tools, maintained by Google's Chrome team) lets the agent <em>observe</em> &mdash; console, network, and Core Web Vitals (<a href="https://mcp.directory/blog/chrome-devtools-mcp-vs-playwright-mcp-2026" target="_blank" rel="noopener">mcp.directory</a>; <a href="https://stevekinney.com/writing/driving-vs-debugging-the-browser" target="_blank" rel="noopener">Steve Kinney</a>). A notable 2026 walk-back: Microsoft's own Playwright README now suggests coding agents &ldquo;might benefit from using the CLI+SKILLS instead&rdquo; of the MCP, because streaming screenshots into context is ~4&times; more expensive than a disk-based CLI. <strong>Reference MCPs</strong> close the loop back to inspiration: <strong>Mobbin's MCP</strong> (600K+ real product screens) and <strong>Refero</strong> (130K+ screenshots) let agents pull real production UI live instead of hallucinating (<a href="https://mobbin.com/mcp" target="_blank" rel="noopener">mobbin.com/mcp</a>).</p>
+    </section>
+
+    <!-- 08 LAYER 5 -->
+    <section id="layer-5" class="reveal">
+      <div class="sec-head"><span class="sec-num">08</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 5 &mdash; Prompting Techniques for Non-Generic UI</h2></div>
+      <p class="sec-lede">Even with skills and context files, the prompt itself steers heavily. Four patterns dominate.</p>
+      <h3><span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Commit-first</h3>
+      <p>The core mechanism of the whole design-skill movement is forcing the model to <em>pick and commit to an aesthetic direction before writing any CSS</em>, via a four-question frame: purpose, tone, constraints, differentiation (<a href="https://claude.com/blog/improving-frontend-design-through-skills" target="_blank" rel="noopener">claude.com</a>). Counter-intuitively, <em>over</em>-specification backfires: a pixel-exact brief (&ldquo;1200px container, H1 64px Inter Bold&rdquo;) removes creative space and produces slop, while principle-based direction (&ldquo;editorial magazine, not SaaS; pair Fraunces with a geometric sans; one warm earth tone + one sharp accent&rdquo;) produces variance (<a href="https://thomas-wiegold.com/blog/claude-code-frontend-design-plugin/" target="_blank" rel="noopener">thomas-wiegold</a>).</p>
+      <h3><span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Reference anchoring and remixing</h3>
+      <p>Naming a brand injects an entire trained distribution the model already knows &mdash; practitioners call &ldquo;make it feel like Linear&rdquo; the &ldquo;highest-leverage trick,&rdquo; worth &ldquo;more design information than three paragraphs of description&rdquo; (<a href="https://www.questera.ai/blogs/ai-prompts-beautiful-ui-designs" target="_blank" rel="noopener">Questera</a>). The sharper move is to <em>remix two</em> references (&ldquo;Linear &times; Notion,&rdquo; &ldquo;Stripe &times; A24&rdquo;) to force triangulation rather than copying (<a href="https://superdesign.dev/blog/ui-design-prompts" target="_blank" rel="noopener">Superdesign</a>). The counter-argument matters: cloning form without content fails &mdash; &ldquo;the moment you separate Stripe's form from Stripe's content, the magic evaporates&rdquo; (<a href="https://www.eleken.co/blog-posts/making-it-like-stripe" target="_blank" rel="noopener">Eleken</a>).</p>
+      <h3><span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Negative prompting as first-class</h3>
+      <p>&ldquo;Silence in your design system = Claude defaults,&rdquo; so practitioners write explicit bans: &ldquo;No blues or purples,&rdquo; &ldquo;No pill shapes,&rdquo; &ldquo;No three-column feature grid,&rdquo; &ldquo;No animated status indicators&rdquo; (<a href="https://www.mindstudio.ai/blog/claude-design-avoid-ai-slop-design-system" target="_blank" rel="noopener">MindStudio</a>).</p>
+      <div class="note warn">
+        <span class="tag">Negation is a moving target</span>
+        <p>Ban Inter and the model converges on Space Grotesk; ban that and it finds another default. The fix is <strong>named alternatives</strong>, not just prohibitions (<a href="https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics" target="_blank" rel="noopener">Claude Cookbook</a>).</p>
+      </div>
+      <h3><span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Reference-image, persona, and multi-pass</h3>
+      <p>&ldquo;Paste a picture, not paragraphs of adjectives,&rdquo; then constrain what to copy (&ldquo;match the spacing rhythm, type pairings, density, and shadow treatment&rdquo;) (<a href="https://superdesign.dev/blog/ui-design-prompts" target="_blank" rel="noopener">Superdesign</a>). Persona prompting (&ldquo;You are a Senior Product Designer at a Fintech Unicorn&rdquo;) appears across named frameworks like <strong>PROMPT</strong> (Platform, Role, Output, Mood, Patterns, Technical) (<a href="https://gendesigns.ai/blog/ai-prompts-for-ui-design-complete-framework" target="_blank" rel="noopener">GenDesigns</a>). Iteration is the payoff phase: a <strong>3-pass</strong> structure (Pass 1 spacing/hierarchy, Pass 2 type/color/borders, Pass 3 states + AA contrast) plus a critique pass naming anti-patterns to catch (<a href="https://superdesign.dev/blog/ui-design-prompts" target="_blank" rel="noopener">Superdesign</a>). Inline comments/tweaks reportedly cover ~95% of adjustments, reserving re-prompts for structural change (<a href="https://www.theadpharm.com/insights/claude-design-without-the-ai-slop-look" target="_blank" rel="noopener">The Adpharm</a>).</p>
+    </section>
+
+    <!-- 09 LAYER 6 -->
+    <section id="layer-6" class="reveal">
+      <div class="sec-head"><span class="sec-num">09</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Layer 6 &mdash; Visual Feedback Loops and Design-Review Agents</h2></div>
+      <p class="sec-lede">The single highest-leverage move for agent UI quality in 2026 is the <b>render &rarr; screenshot &rarr; critique &rarr; iterate</b> loop, because the same model that writes correct CSS <em>cannot reliably judge its own rendered output</em> &mdash; visual verification must come from <em>outside</em> the generating step (<a href="https://www.aidesigner.ai/blog/claude-code-frontend-design" target="_blank" rel="noopener">aidesigner.ai</a>; <a href="https://superdesign.dev/blog/claude-code-ui-design" target="_blank" rel="noopener">superdesign.dev</a>).</p>
+      <p>Anthropic's own <code>frontend-design</code> skill encodes it: &ldquo;critique your own work as you build, taking screenshots if your environment supports it &mdash; a picture is worth 1000 tokens&rdquo; (<a href="https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>).</p>
+      <p>The evidence is now quantified, not folklore. Amazon's <strong>critic-in-the-loop (CITL)</strong> pipeline &mdash; LLM generates HTML/CSS &rarr; Selenium renders &rarr; Claude 4.5 Sonnet visual-critic identifies issues &rarr; code-critic translates to edits &rarr; improver revises &rarr; multi-dimensional VLM-as-Judge scores &mdash; reports <strong>up to 17.8% quality improvement over three cycles</strong>, <strong>86% of tasks improving</strong> after at least one cycle, and a multi-dimensional judge reaching <strong>69.5% human agreement vs 48.5%</strong> for single-dimensional scoring (<a href="https://arxiv.org/abs/2604.05839v1" target="_blank" rel="noopener">arXiv 2604.05839</a>). Microsoft Research Asia pushed the loop into <em>training</em>: <strong>AesCoder-4B</strong>, trained with an agentic aesthetic reward (GPT-5 scoring screenshots + WebVoyager interaction feeding GRPO RL), <strong>beats GPT-4o and GPT-4.1</strong> and rivals 480B&ndash;685B models, with its OpenDesign benchmark hitting <strong>0.98 Spearman correlation with human Design Arena votes</strong> (<a href="https://arxiv.org/html/2510.23272v1" target="_blank" rel="noopener">arXiv 2510.23272</a>).</p>
+      <p>In practice the loop is a tight three-stage cycle with a steep, shallow-tailed return curve: the first pass closes ~70% of the gap, the second ~25%, and beyond two&ndash;three iterations you hit diminishing pixel-level returns needing a human eye &mdash; &ldquo;three rounds and under ten minutes&rdquo; (<a href="https://www.aidesigner.ai/blog/claude-code-frontend-design" target="_blank" rel="noopener">aidesigner.ai</a>). Prompt specificity is load-bearing: &ldquo;make it look better&rdquo; fails; &ldquo;compare result.png to the reference &mdash; list what differs in typography hierarchy, palette, spacing rhythm; fix the deltas&rdquo; works. Practitioners report UI tasks dropping from <strong>10&ndash;15 iterations to 2&ndash;3</strong> once the agent can see (<a href="https://luca-becker.me/blog/level-up-agentic-coding-mcp-2-playwright/" target="_blank" rel="noopener">luca-becker.me</a>). A sharper variant uses Playwright <code>page.evaluate()</code> to extract computed styles and feed <em>exact numeric deltas</em> (&ldquo;heading 28px &rarr; 24px, gap 4px &rarr; 8px&rdquo;) plus Pixelmatch diffing against a target (<a href="https://vadim.blog/pixel-perfect-playwright-figma-mcp/" target="_blank" rel="noopener">vadim.blog</a>; <a href="https://egghead.io/ai-driven-design-workflow-playwright-mcp-screenshots-visual-diffs-and-cursor-rules~aulxx" target="_blank" rel="noopener">egghead</a>).</p>
+      <div class="note tip">
+        <span class="tag">The design-review subagent pattern</span>
+        <p>A complementary pattern is a <em>read-only</em> reviewer (no Edit/Write access) that gets only the artifact plus an explicit rubric, scores it, and kicks specific deltas back &mdash; usually capped at 3&ndash;5 iterations. Cross-context review research argues the reviewer must be a <em>fresh</em> session because the author is a biased judge of its own work (<a href="https://arxiv.org/pdf/2603.12123" target="_blank" rel="noopener">arXiv 2603.12123</a>). Purpose-built &ldquo;agents that can see&rdquo; &mdash; <strong>uisentinel</strong> (WCAG checks, layout measurement, JSON fixes), <strong>Stagewise</strong>, <strong>Onlook</strong>, <strong>Superdesign</strong> &mdash; emerged specifically to close this loop (<a href="https://github.com/mhjabreel/uisentinel" target="_blank" rel="noopener">uisentinel</a>). Anthropic's own <strong>Claude in Chrome</strong> extension is the lowest-friction way to give an agent eyes.</p>
+      </div>
+    </section>
+
+    <!-- 10 GENERATORS -->
+    <section id="generators" class="reveal">
+      <div class="sec-head"><span class="sec-num">10</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>The Generators: v0, Lovable, Bolt &amp; the Design-to-Code Category</h2></div>
+      <p class="sec-lede">A parallel category is the products <b>purpose-built</b> to generate good-looking UI. Their common trick is <b>opinionated constraint</b>: nearly every leader standardizes on React + Tailwind + shadcn/ui, so output is consistent rather than random. And they are <em>composite systems</em>, not raw LLM calls.</p>
+      <div class="rank-grid">
+        <div class="rank-card">
+          <div class="rank-head"><span class="rank-name">Vercel v0</span><span class="rank-badge">Reference product</span></div>
+          <ul class="rank-metrics">
+            <li><span class="rlab">Users</span><span class="rdot"></span><span class="rval">4M+</span></li>
+            <li><span class="rlab">Apps</span><span class="rdot"></span><span class="rval">100M+</span></li>
+            <li><span class="rlab">Revenue</span><span class="rdot"></span><span class="rval">$100M&rarr;$180M+</span></li>
+            <li><span class="rlab">Context</span><span class="rdot"></span><span class="rval">512K tok</span></li>
+          </ul>
+          <p>Three-part pipeline: retrieval-grounding + a frontier LLM + a streaming &ldquo;AutoFix&rdquo; post-processor, shipped as a model family (v0-1.5-sm/md/lg), trained on React/Tailwind/shadcn best practices &mdash; &ldquo;a conscientious junior engineer who follows the house style.&rdquo;</p>
+          <div class="verdict">Verdict &mdash; polished first draft, house style</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-head"><span class="rank-name">Lovable</span><span class="rank-badge barn">$6.6B</span></div>
+          <ul class="rank-metrics">
+            <li><span class="rlab">Series B</span><span class="rdot"></span><span class="rval">$330M</span></li>
+            <li><span class="rlab">ARR</span><span class="rdot"></span><span class="rval">~$500M</span></li>
+            <li><span class="rlab">Dated</span><span class="rdot"></span><span class="rval">Dec 2025</span></li>
+            <li><span class="rlab">Community</span><span class="rdot"></span><span class="rval">~160K</span></li>
+          </ul>
+          <p>Raised a $330M Series B at a $6.6B valuation (Dec 2025), reaching ~$500M ARR &mdash; the fastest-scaling full-app vibe-coding generator, with a large Discord builder community.</p>
+          <div class="verdict">Verdict &mdash; full-app, rough material to refine</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-head"><span class="rank-name">Bolt.new</span><span class="rank-badge">WebContainers</span></div>
+          <ul class="rank-metrics">
+            <li><span class="rlab">ARR</span><span class="rdot"></span><span class="rval">$40M</span></li>
+            <li><span class="rlab">Users</span><span class="rdot"></span><span class="rval">7M+</span></li>
+            <li><span class="rlab">As of</span><span class="rdot"></span><span class="rval">Mar 2025</span></li>
+            <li><span class="rlab">Runtime</span><span class="rdot"></span><span class="rval">StackBlitz</span></li>
+          </ul>
+          <p>Hit $40M ARR by March 2025 and 7M+ users on StackBlitz's WebContainers &mdash; in-browser runtime, no local setup, fast to a working preview.</p>
+          <div class="verdict">Verdict &mdash; instant in-browser prototypes</div>
+        </div>
+      </div>
+      <p>v0 sits on Vercel's $300M Series F at $9.3B (<a href="https://skywork.ai/blog/vercel-v0-review-2025-ai-ui-code-generation-nextjs/" target="_blank" rel="noopener">Skywork</a>; <a href="https://sacra.com/c/vercel/" target="_blank" rel="noopener">Sacra</a>). Lovable's raise is via <a href="https://techcrunch.com/2025/12/18/vibe-coding-startup-lovable-raises-330m-at-a-6-6b-valuation/" target="_blank" rel="noopener">TechCrunch</a>; Bolt's traction via <a href="https://sacra.com/c/bolt-new/" target="_blank" rel="noopener">Sacra</a>.</p>
+      <p>The <strong>Figma-to-code cluster</strong> is where non-generic quality is most deliberately engineered. <strong>Builder.io Visual Copilot 2.0</strong> integrates three contexts &mdash; design (Figma tokens), code (your components), business (real APIs) &mdash; via a 2M-data-point model &rarr; Mitosis compiler &rarr; fine-tuned LLM (<a href="https://www.builder.io/blog/visual-copilot-2" target="_blank" rel="noopener">Builder.io</a>). <strong>Figma Make</strong> (Config 2025, May 7) turns a file/image/prompt into a coded prototype &ldquo;maintaining design intent&rdquo; (<a href="https://www.figma.com/blog/config-2025-recap/" target="_blank" rel="noopener">Figma</a>). <strong>Subframe</strong>, <strong>Polymet</strong>, and <strong>Magic Patterns</strong> import real design systems so generation stays on-brand. <strong>Google Stitch</strong> (I/O 2025, on Gemini 2.5 &rarr; Gemini 3 by Dec 2025) generates from prompts/sketches/screenshots (<a href="https://blog.google/technology/google-labs/stitch-gemini-3/" target="_blank" rel="noopener">Google</a>). The developer-in-the-loop wing &mdash; <strong>Onlook</strong> (&ldquo;Cursor for Designers,&rdquo; open source), <strong>Tempo</strong>, <strong>Framer</strong> ($2B valuation) &mdash; edits real codebases visually. Screenshot-to-code is table stakes: <code>abi/screenshot-to-code</code> has ~71K+ stars (<a href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">GitHub</a>).</p>
+      <div class="note warn">
+        <span class="tag">The contrarian anchor</span>
+        <p>NN/g's 2025 verdict: AI design tools are only &ldquo;marginally better&rdquo; year-over-year, producing &ldquo;generic&rdquo; layouts with &ldquo;poor information and visual hierarchy,&rdquo; and &ldquo;no genAI tool effectively supports design systems&rdquo; (<a href="https://www.nngroup.com/articles/ai-design-tools-update-2/" target="_blank" rel="noopener">NN/g</a>). And the &ldquo;curated stack&rdquo; cuts both ways: standardizing on shadcn/Tailwind is <em>exactly why so many AI sites look the same.</em> The market is also consolidating &mdash; the unfunded Motiff is shutting down June 23, 2026 (<a href="https://tracxn.com/d/companies/motiff/__9UB1rzimCLwp1rAUNjubr_-YsgCGdWlHCJX0du5f9wE" target="_blank" rel="noopener">Tracxn</a>).</p>
+      </div>
+    </section>
+
+    <!-- 11 WORKFLOWS -->
+    <section id="workflows" class="reveal">
+      <div class="sec-head"><span class="sec-num">11</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Putting It Together: Real End-to-End Workflows</h2></div>
+      <p class="sec-lede">Five repeatable pipelines recur across practitioner write-ups.</p>
+      <div class="layers">
+        <div class="layer-item"><span class="lnum">1</span><div><div class="lname">Figma MCP &rarr; agent &rarr; Playwright self-verify</div><div class="lmeta">The canonical loop</div></div><div class="lflag">Five mandatory steps: extract real tokens via <code>get_variable_defs</code> (&ldquo;real values, never eyeballed&rdquo;) &rarr; map Figma elements to your component library (&ldquo;a lookup table &mdash; LLMs are excellent at lookups&rdquo;) &rarr; implement with project components only &rarr; boot the dev server, resize to the Figma frame, screenshot via Playwright, compare and fix &rarr; report tokens mapped and diff outcomes (<a href="https://medium.com/@aliafsah1988/how-to-turn-claude-code-into-a-figma-to-react-pipeline-that-visually-verifies-its-own-work-030246f600a9" target="_blank" rel="noopener">Ali Afsah-Noudeh</a>). Reported fidelity is honest: Claude Code ~65&ndash;70%, Kombai 75&ndash;80%, teams shipping 40&ndash;60% faster but with ~1.7&times; more issues (<a href="https://vadim.blog/pixel-perfect-playwright-figma-mcp/" target="_blank" rel="noopener">vadim.blog</a>).</div></div>
+        <div class="layer-item"><span class="lnum">2</span><div><div class="lname">The two-model split</div><div class="lmeta">Art-director + implementer</div></div><div class="lflag">The clearest 2026 consensus: a single agent should not both design and build, because &ldquo;Claude Code is a superb front-end engineer and a blind designer&rdquo; (<a href="https://superdesign.dev/blog/figma-to-claude-code" target="_blank" rel="noopener">superdesign.dev</a>). A &ldquo;vibe design&rdquo; tool (dMaya, AIDesigner, Stitch, v0/Lovable) owns the aesthetic/multi-screen phase and exports clean HTML; the coding agent handles only framework conversion (<a href="https://dmaya.ai/blog/claude-code-frontend-design-skill" target="_blank" rel="noopener">dMaya</a>).</div></div>
+        <div class="layer-item"><span class="lnum">3</span><div><div class="lname">Prototype-first &rarr; export &rarr; refine</div><div class="lmeta">Three-layer flow</div></div><div class="lflag">An <em>Exploration layer</em> (Stitch, Claude Artifacts &mdash; &ldquo;no setup, no commitment&rdquo;), a <em>Build layer</em> (Lovable/v0, treated as &ldquo;rough material&rdquo;), a <em>Precision layer</em> (Claude Code + Figma MCP, or Cursor). The load-bearing instruction: &ldquo;treat AI-generated output as a high-fidelity wireframe with incorrect design decisions embedded in it&rdquo; (<a href="https://muz.li/blog/vibe-design-in-2026-what-ai-generated-ui-means-for-your-work/" target="_blank" rel="noopener">Muzli</a>).</div></div>
+        <div class="layer-item"><span class="lnum">4</span><div><div class="lname">Multi-agent design-review gate</div><div class="lmeta">Fast check + deep review</div></div><div class="lflag">A fast <em>Visual Check</em> after each feature plus a deep <em>Design Review subagent</em> at PR time, checking 375/768/desktop viewports against a written design-principles doc &mdash; catching, e.g., a mobile sidebar clustering bug at 375px, fixing it, and re-verifying with a fresh screenshot (<a href="https://lilys.ai/en/notes/claude-code-20251028/claude-code-self-correcting-designer-playwright-mcp" target="_blank" rel="noopener">lilys.ai</a>).</div></div>
+        <div class="layer-item"><span class="lnum">5</span><div><div class="lname">Reference-scrape &rarr; clone-and-adapt</div><div class="lmeta">Five-agent slash-command pipeline</div></div><div class="lflag">A five-agent pipeline (<code>/analyze-site</code>, <code>/clone-page</code>, <code>/verify</code>, <code>/grind</code>, <code>/review</code>) that extracts real tokens and rebuilds them as atomic components &mdash; targeting structure, &ldquo;not pixel-perfect clones&rdquo; (<a href="https://dev.to/vadim7j7/i-built-a-website-cloner-with-ai-agents-and-its-kinda-scary-good-gb9" target="_blank" rel="noopener">dev.to</a>). Addy Osmani's 2026 workflow front-loads a <code>spec.md</code>, uses Chrome DevTools MCP to &ldquo;give the agent eyes,&rdquo; and plays &ldquo;model musical chairs&rdquo; when one stalls (<a href="https://addyosmani.com/blog/ai-coding-workflow/" target="_blank" rel="noopener">addyosmani.com</a>).</div></div>
+      </div>
+      <div class="note warn">
+        <span class="tag">The recurring pitfalls</span>
+        <p>Input quality dominates prompt cleverness (&ldquo;a loose Figma file gives it <code>w-[37px]</code> to copy&rdquo;), the plumbing is flaky (Playwright losing context after viewport resize, Figma MCP silently failing), and confusing an impressive prototype with production is the classic failure (<a href="https://luca-becker.me/blog/level-up-agentic-coding-mcp-2-playwright/" target="_blank" rel="noopener">luca-becker.me</a>; <a href="https://www.idlen.io/blog/how-to-build-multi-tool-vibe-coding-workflow-claude-cursor-lovable/" target="_blank" rel="noopener">idlen.io</a>).</p>
+      </div>
+    </section>
+
+    <!-- 12 COMMUNITY -->
+    <section id="community" class="reveal">
+      <div class="sec-head"><span class="sec-num">12</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Community, Creators, and Where to Learn</h2></div>
+      <p class="sec-lede">The people and hubs that set the taste, package the techniques, and teach the workflow.</p>
+      <p><strong>Design engineers on X</strong> are the source of truth: <strong>Emil Kowalski</strong> (@emilkowalski, Linear) whose &ldquo;Agents with Taste&rdquo; essay launched the movement; <strong>shadcn</strong> (@shadcn); <strong>Jhey Tompkins</strong> (@jh3yy) for CSS; <strong>Guillermo Rauch</strong> (@rauchg) for the v0 aesthetic; <strong>Rauno Freiberg</strong> (Vercel) as a reference-quality practitioner. On tooling: <strong>Lee Robinson</strong> (@leerob, now Cursor), <strong>Boris Cherny</strong> (@bcherny) and <strong>Thariq Shihipar</strong> (@trq212) at Claude Code, and design-forward AI-product leads <strong>Ammaar Reshi</strong> (@ammaar) and <strong>Karina Nguyen</strong> (@karinanguyen_) (<a href="https://pasqualepillitteri.it/en/news/3633/ai-x-twitter-accounts-to-follow-2026" target="_blank" rel="noopener">Pasquale Pillitteri</a>).</p>
+      <p><strong>YouTube</strong> splits into vibe-coding creators &mdash; <strong>Riley Brown</strong> (~256K subs, cofounder of Vibecode), <strong>Greg Isenberg</strong>, <strong>Cody Schneider</strong>, <strong>Conner Ardman</strong> &mdash; and opinionated explainers like <strong>Fireship</strong> (4.2M) (<a href="https://developereducators.com/channel/rileybrownai/" target="_blank" rel="noopener">developereducators.com</a>). <strong>GitHub hubs</strong> package the techniques: <code>emilkowalski/skills</code>, <code>PatrickJS/awesome-cursorrules</code>, <code>ComposioHQ/awesome-claude-skills</code> (1000+), <code>rohitg00/awesome-claude-code-toolkit</code> (600+), and Hongkiat's catalog of design skills (oklch-skill, swiss-design-skill, <code>hue</code>, UI/UX Pro Max) (<a href="https://www.hongkiat.com/blog/ai-skills-coding-agent-design/" target="_blank" rel="noopener">Hongkiat</a>).</p>
+      <p><strong>Reference culture is now agent plumbing.</strong> The canon &mdash; Awwwards, Godly.website, Land-book, Mobbin, Refero, SiteInspire &mdash; is increasingly piped into agents via MCP; the recommended discipline is &ldquo;deconstruct before you generate&rdquo; rather than blindly cloning (<a href="https://evangelineng.substack.com/p/mobbin-mcp-claude-code-generate-prototypes" target="_blank" rel="noopener">Evangeline</a>). <strong>Newsletters/courses:</strong> Victor Dibia's &ldquo;Designing with AI,&rdquo; Into Design Systems (Sil Borm&uuml;ller), Emil Kowalski's paid animations.dev course, and Cursor Learn. <strong>Communities</strong> cluster on Reddit (r/vibecoding, r/cursor, r/ClaudeAI) and Discord (Lovable's ~160K builders).</p>
+      <div class="note warn">
+        <span class="tag">A sharp warning</span>
+        <p>Skill/awesome-list inflation (1800+, 1000+, 600+) is a low-signal glut &mdash; many &ldquo;skills&rdquo; are thin Cursor-rule conversions &mdash; and reference tools can <em>deepen</em> sameness by pushing agents toward the most-copied SaaS patterns (<a href="https://evangelineng.substack.com/p/mobbin-mcp-claude-code-generate-prototypes" target="_blank" rel="noopener">Evangeline</a>).</p>
+      </div>
+    </section>
+
+    <!-- 13 COMPARATIVE ANALYSIS -->
+    <section id="comparative" class="reveal">
+      <div class="sec-head"><span class="sec-num">13</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Comparative Analysis: Which Resource for Which Need</h2></div>
+      <div class="table-block">
+        <div class="table-cap"><span class="star8" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Decision matrix<span class="scroll-hint">scroll</span></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Which resource for which need, scrollable table">
+          <table>
+            <thead>
+              <tr><th class="sticky-col">If you want to&hellip;</th><th>Reach for</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sticky-col"><strong>Stop generic output with near-zero setup</strong></td><td><code>frontend-design</code> skill or the <code>&lt;frontend_aesthetics&gt;</code> prompt block</td><td>Commit-first aesthetic + anti-slop guidance, ~1,300 tokens, one install</td></tr>
+              <tr><td class="sticky-col"><strong>Enforce your brand across every generation</strong></td><td>DESIGN.md + DTCG tokens + AGENTS.md ban on hardcoded values</td><td>Persistent, project-specific source of truth read every turn</td></tr>
+              <tr><td class="sticky-col"><strong>Reliable, editable components</strong></td><td>shadcn/ui + shadcn MCP</td><td>Open-code, agent-editable, real APIs (no hallucinated props)</td></tr>
+              <tr><td class="sticky-col"><strong>Pixel/token-accurate Figma implementation</strong></td><td>Figma Dev Mode MCP (<code>get_variable_defs</code>) + Playwright verify</td><td>Real tokens + component paths, then visual diff</td></tr>
+              <tr><td class="sticky-col"><strong>The biggest single quality jump</strong></td><td>Visual feedback loop (screenshot &rarr; critique &rarr; iterate)</td><td>Measured +17.8% over 3 cycles; 10&ndash;15 &rarr; 2&ndash;3 iterations</td></tr>
+              <tr><td class="sticky-col"><strong>A fast, polished first draft</strong></td><td>v0 / Lovable / Bolt</td><td>Composite systems (retrieval + AutoFix) on a curated stack</td></tr>
+              <tr><td class="sticky-col"><strong>Distinctive, non-generic art direction</strong></td><td>Two-model split: vibe-design tool art-directs, agent implements</td><td>Separates the &ldquo;taste director&rdquo; job from the &ldquo;engineer&rdquo; job</td></tr>
+              <tr><td class="sticky-col"><strong>Codified motion / interaction taste</strong></td><td>Emil Kowalski's skills / Impeccable</td><td>Strict, reasoned rules (durations, easing, anti-patterns)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>Two structural trade-offs recur.</p>
+      <div class="panels">
+        <div class="panel best">
+          <h3><span class="star8" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Reliability vs distinctiveness</h3>
+          <ul>
+            <li>Template-driven generators (v0) trade a more generic result for a higher chance of first-try polish (<a href="https://blog.tooljet.com/v0-vs-cursor/" target="_blank" rel="noopener">ToolJet</a>).</li>
+            <li>Distinctiveness costs a human-authored constraint set and iteration.</li>
+          </ul>
+        </div>
+        <div class="panel avoid">
+          <h3><span class="star8" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Token cost vs visual fidelity</h3>
+          <ul>
+            <li>Accessibility-tree snapshots are ~4&times; cheaper but &ldquo;text-only.&rdquo;</li>
+            <li>Genuine <em>design</em> critique requires explicit (costlier) screenshots (<a href="https://mcp.directory/blog/chrome-devtools-mcp-vs-playwright-mcp-2026" target="_blank" rel="noopener">mcp.directory</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 DATA & EVIDENCE -->
+    <section id="data-evidence" class="reveal">
+      <div class="sec-head"><span class="sec-num">14</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Data and Evidence Summary</h2></div>
+      <p class="sec-lede">The load-bearing figures, itemized like a field estimate.</p>
+      <div class="ticket-list">
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Slop prevalence &mdash; 1,590 Show HN pages</div>
+        <div class="fig-row"><span class="fig-label">Heavy slop (4+ tells)</span><span class="leader"></span><span class="fig-val">22%</span></div>
+        <div class="fig-row"><span class="fig-label">Mild slop</span><span class="leader"></span><span class="fig-val">32%</span></div>
+        <div class="fig-row"><span class="fig-label">Top tell &mdash; dark theme</span><span class="leader"></span><span class="fig-val">34%</span></div>
+        <div class="fig-row"><span class="fig-label">Top tell &mdash; gradients</span><span class="leader"></span><span class="fig-val">27%</span></div>
+        <div class="fig-row"><span class="fig-label">Top tell &mdash; icon grids</span><span class="leader"></span><span class="fig-val">22%</span></div>
+        <div class="src-note">Source: <a href="https://adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Krebs</a></div>
+
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Root cause</div>
+        <div class="fig-row"><span class="fig-label">Typicality bias &alpha;</span><span class="leader"></span><span class="fig-val">0.57&ndash;0.65</span></div>
+        <div class="fig-row"><span class="fig-label">Significance</span><span class="leader"></span><span class="fig-val">p &lt; 10&#8315;&sup1;&#8308;</span></div>
+        <div class="fig-row"><span class="fig-label">Verbalized Sampling &mdash; creative diversity</span><span class="leader"></span><span class="fig-val">1.6&ndash;2.1&times;</span></div>
+        <div class="src-note">Source: <a href="https://arxiv.org/html/2510.01171" target="_blank" rel="noopener">arXiv 2510.01171</a></div>
+
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Visual loop, measured</div>
+        <div class="fig-row"><span class="fig-label">Quality gain over 3 CITL cycles</span><span class="leader"></span><span class="fig-val">+17.8%</span></div>
+        <div class="fig-row"><span class="fig-label">Tasks improved after &ge;1 cycle</span><span class="leader"></span><span class="fig-val">86%</span></div>
+        <div class="fig-row"><span class="fig-label">Judge&ndash;human agreement (multi vs single)</span><span class="leader"></span><span class="fig-val">69.5% / 48.5%</span></div>
+        <div class="fig-row"><span class="fig-label">AesCoder-4B &mdash; OpenDesign vs human votes</span><span class="leader"></span><span class="fig-val">0.98 Spearman</span></div>
+        <div class="fig-row"><span class="fig-label">Iteration collapse with browser MCP</span><span class="leader"></span><span class="fig-val">10&ndash;15 &rarr; 2&ndash;3</span></div>
+        <div class="src-note">Sources: <a href="https://arxiv.org/abs/2604.05839v1" target="_blank" rel="noopener">arXiv 2604.05839</a>, <a href="https://arxiv.org/html/2510.23272v1" target="_blank" rel="noopener">arXiv 2510.23272</a>, <a href="https://luca-becker.me/blog/level-up-agentic-coding-mcp-2-playwright/" target="_blank" rel="noopener">luca-becker.me</a></div>
+
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Adoption</div>
+        <div class="fig-row"><span class="fig-label">shadcn/ui stars</span><span class="leader"></span><span class="fig-val">~118K</span></div>
+        <div class="fig-row"><span class="fig-label">frontend-design skill installs</span><span class="leader"></span><span class="fig-val">300K&ndash;565K</span></div>
+        <div class="fig-row"><span class="fig-label">DESIGN.md stars (in weeks)</span><span class="leader"></span><span class="fig-val">70K+</span></div>
+        <div class="fig-row"><span class="fig-label">Framelink downloads / month</span><span class="leader"></span><span class="fig-val">100K+</span></div>
+        <div class="fig-row"><span class="fig-label">awesome-cursorrules stars</span><span class="leader"></span><span class="fig-val">~40K</span></div>
+
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Market</div>
+        <div class="fig-row"><span class="fig-label">Lovable valuation</span><span class="leader"></span><span class="fig-val">$6.6B</span></div>
+        <div class="fig-row"><span class="fig-label">Vercel valuation</span><span class="leader"></span><span class="fig-val">$9.3B</span></div>
+        <div class="fig-row"><span class="fig-label">Framer valuation</span><span class="leader"></span><span class="fig-val">~$2B</span></div>
+        <div class="fig-row"><span class="fig-label">v0 revenue</span><span class="leader"></span><span class="fig-val">$180M+</span></div>
+        <div class="fig-row"><span class="fig-label">MCP SDK downloads / month</span><span class="leader"></span><span class="fig-val">~97M</span></div>
+        <div class="fig-row"><span class="fig-label">MCP servers by end of 2025</span><span class="leader"></span><span class="fig-val">10,000+</span></div>
+
+        <div class="fig-cat"><span class="star8" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>Fidelity / quality &amp; token meaning</div>
+        <div class="fig-row"><span class="fig-label">Design-to-code fidelity</span><span class="leader"></span><span class="fig-val">65&ndash;80%</span></div>
+        <div class="fig-row"><span class="fig-label">Team speedup</span><span class="leader"></span><span class="fig-val">40&ndash;60% faster</span></div>
+        <div class="fig-row"><span class="fig-label">AI code &mdash; relative issue rate</span><span class="leader"></span><span class="fig-val">~1.7&times;</span></div>
+        <div class="fig-row"><span class="fig-label">Design systems carrying <code>$description</code></span><span class="leader"></span><span class="fig-val">15 of 50</span></div>
+        <div class="src-note">Sources: <a href="https://vadim.blog/pixel-perfect-playwright-figma-mcp/" target="_blank" rel="noopener">vadim.blog</a>, <a href="https://learn.thedesignsystem.guide/p/50-design-token-files-one-problem" target="_blank" rel="noopener">thedesignsystem.guide</a></div>
+      </div>
+    </section>
+
+    <!-- 15 LIMITATIONS -->
+    <section id="limitations" class="reveal">
+      <div class="sec-head"><span class="sec-num">15</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Limitations, Criticisms &amp; Open Questions</h2></div>
+      <p class="sec-lede">The honest boundaries of everything above.</p>
+      <ul class="starlist">
+        <li><strong>Skills raise the floor, not the ceiling.</strong> They can't fix cross-screen consistency, read your brand from blank, or escape their <em>own</em> emerging signature (bold serifs, dramatic gradients becoming the new sameness) (<a href="https://dmaya.ai/blog/claude-code-frontend-design-skill" target="_blank" rel="noopener">dMaya</a>).</li>
+        <li><strong>The curated-stack paradox is unresolved.</strong> The mechanism that guarantees baseline quality (shadcn/Tailwind) is the mechanism that produces the generic look. No tool has squared this; the only answer is human-authored constraint.</li>
+        <li><strong>Negation is a moving target.</strong> Ban one default font/color and the model finds the next; prohibitions need named alternatives (<a href="https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics" target="_blank" rel="noopener">Claude Cookbook</a>).</li>
+        <li><strong>Self-critique is inherently weak;</strong> gains require an <em>external</em> anchor (reference image or fresh reviewer). Even self-improvement (10.8%) trailed the full external critic (17.8%) (<a href="https://arxiv.org/abs/2604.05839v1" target="_blank" rel="noopener">arXiv 2604.05839</a>).</li>
+        <li><strong>Diminishing returns past 2&ndash;3 iterations;</strong> pixel-perfect polish still needs a human eye &mdash; the loop raises the floor more than the ceiling.</li>
+        <li><strong>Supply-chain and churn risk:</strong> a real RCE in Framelink (CVE-2025-53967), Superdesign's IDE extension deprecated, Motiff shutting down &mdash; this tooling churns monthly.</li>
+        <li><strong>Vendor-motivated sources:</strong> many &ldquo;best of&rdquo; lists are marketing; the neutral anchors are the arXiv papers and independent voices (Krebs, Kowalski, Wathan).</li>
+        <li><strong>Open question:</strong> whether models trained with aesthetic reward (AesCoder-style) eventually make most of this scaffolding unnecessary &mdash; or whether taste is irreducibly human and the scaffolding is permanent.</li>
+      </ul>
+    </section>
+
+    <!-- 16 FUTURE -->
+    <section id="future" class="reveal">
+      <div class="sec-head"><span class="sec-num">16</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Future Outlook</h2></div>
+      <p class="sec-lede">Three trend lines are visible.</p>
+      <ul class="starlist">
+        <li><strong>Aesthetics as a trainable objective.</strong> AesCoder-4B shows aesthetic reward feedback can bake taste into weights, using computer-use <em>interaction</em> as part of the signal &mdash; pointing toward models that need less external scaffolding (<a href="https://arxiv.org/html/2510.23272v1" target="_blank" rel="noopener">arXiv 2510.23272</a>).</li>
+        <li><strong>Standardization of the context file.</strong> DESIGN.md's explosive adoption (Google-backed, 70K+ stars in weeks) suggests a settling toward a portable, agent-legible design-source-of-truth format, though DESIGN.md, designtoken.md, and raw DTCG still compete for the same root-file slot.</li>
+        <li><strong>The split-role workflow hardening into product.</strong> The &ldquo;art-director model + implementer model&rdquo; pattern is being productized (dMaya, AIDesigner, Google offloading visual exploration to image models like Nano Banana Pro before the coding agent implements) (<a href="https://superdesign.dev/blog/why-ai-design-looks-generic" target="_blank" rel="noopener">Superdesign</a>).</li>
+      </ul>
+      <div class="note tip">
+        <span class="tag">The consistent meta-prediction</span>
+        <p>As generation commoditizes, <strong>judgment, systems thinking, and craft become the differentiator</strong> &mdash; a16z's Design Engineer Fellowship thesis that &ldquo;vibe coding gets you to 80% fast; judgment&hellip; [is] the whole game&rdquo; (<a href="https://www.designative.info/2026/02/01/taste-is-the-new-bottleneck-design-strategy-and-judgment-in-the-age-of-agents-and-vibe-coding/" target="_blank" rel="noopener">Designative</a>).</p>
+      </div>
+    </section>
+
+    <!-- 17 CONCLUSIONS -->
+    <section id="conclusions" class="reveal">
+      <div class="sec-head"><span class="sec-num">17</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Conclusions and Recommendations</h2></div>
+      <p class="sec-lede">The adoption checklist &mdash; tick these off in order.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1" aria-label="Give the agent eyes first"><span class="ck-num">01</span><span class="ck-body"><b>Give the agent eyes first.</b> If you do one thing, wire up the screenshot &rarr; critique &rarr; iterate loop (Claude in Chrome, or Playwright/Chrome DevTools MCP). It's the highest-measured-leverage move and it collapses iteration counts.</span></li>
+        <li><input type="checkbox" id="c2" aria-label="Install a design skill"><span class="ck-num">02</span><span class="ck-body"><b>Install a design skill.</b> <code>frontend-design</code> (or the <code>&lt;frontend_aesthetics&gt;</code> cookbook block) for a near-zero-cost floor lift; add Impeccable or Emil Kowalski's skills for stricter, reasoned taste.</span></li>
+        <li><input type="checkbox" id="c3" aria-label="Write a DESIGN.md with meaning"><span class="ck-num">03</span><span class="ck-body"><b>Write a DESIGN.md / token file with <em>meaning</em>, not just values.</b> Custom colors (not the Tailwind default), one signature element, and <code>$description</code> usage rules on every token. This is what makes output <em>yours</em> instead of &ldquo;the improved average.&rdquo;</span></li>
+        <li><input type="checkbox" id="c4" aria-label="Ground the agent in a component library"><span class="ck-num">04</span><span class="ck-body"><b>Ground the agent in a component library</b> &mdash; shadcn/ui + its MCP &mdash; so it composes real, editable primitives instead of hand-rolling CSS or hallucinating props.</span></li>
+        <li><input type="checkbox" id="c5" aria-label="Commit to a direction and remix references"><span class="ck-num">05</span><span class="ck-body"><b>Commit to a direction and remix references.</b> Principle-based briefs beat pixel-exact ones; &ldquo;Linear &times; Notion&rdquo; beats &ldquo;clean and modern&rdquo; (&ldquo;the oatmeal of prompts&rdquo;).</span></li>
+        <li><input type="checkbox" id="c6" aria-label="Separate the jobs"><span class="ck-num">06</span><span class="ck-body"><b>Separate the jobs.</b> For anything that needs to look genuinely distinctive, let one tool art-direct and the coding agent implement &mdash; don't ask one first-guess to be taste director, explorer, and engineer at once.</span></li>
+        <li><input type="checkbox" id="c7" aria-label="Right-size the effort"><span class="ck-num">07</span><span class="ck-body"><b>Right-size the effort.</b> Skip the pixel-perfect loop for internal tools and throwaway prototypes; reserve the full stack for customer-facing, trust-sensitive, or competitive surfaces.</span></li>
+        <li><input type="checkbox" id="c8" aria-label="Keep a human in the loop for taste"><span class="ck-num">08</span><span class="ck-body"><b>Keep a human in the loop for taste.</b> Every serious source agrees: tools raise the floor; the ceiling is still set by judgment. Be the director, not the approver.</span></li>
+      </ul>
+      <div class="note">
+        <span class="tag">What to watch</span>
+        <p>Aesthetic-reward-trained models (do they obsolete the scaffolding?), whether DESIGN.md becomes the standard context format, and the maturation of split-role art-director/implementer products.</p>
+      </div>
+    </section>
+
+    <div class="divider"><span class="line"></span><span class="star8" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><span class="line"></span></div>
+
+    <!-- 18 SOURCES -->
+    <section id="sources" class="reveal">
+      <div class="sec-head"><span class="sec-num">18</span><span class="star8" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span><h2>Sources / Audit Trail</h2></div>
+      <p class="src-intro">95 sources across 10 subtopics &mdash; neutral anchors (arXiv papers, Krebs, Kowalski, Wathan) weighted above vendor marketing.</p>
+
+      <div class="src-group">
+        <h3>The generic-AI-design problem &amp; taste</h3>
+        <ol class="src-list">
+          <li><a href="https://adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Adrian Krebs &mdash; Design Slop study</a> &mdash; <span class="desc">empirical 1,590-page study; 16 detectable tells.</span></li>
+          <li><a href="https://arxiv.org/html/2510.01171" target="_blank" rel="noopener">Verbalized Sampling (arXiv 2510.01171)</a> &mdash; <span class="desc">typicality bias / RLHF mode collapse root cause.</span></li>
+          <li><a href="https://arxiv.org/html/2505.18949v1" target="_blank" rel="noopener">The Price of Format: Diversity Collapse (arXiv 2505.18949)</a> &mdash; <span class="desc">chat-template-induced collapse.</span></li>
+          <li><a href="https://x.com/adamwathan/status/1953510802159219096" target="_blank" rel="noopener">Adam Wathan on X</a> &mdash; <span class="desc">the indigo-500 apology.</span></li>
+          <li><a href="https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website" target="_blank" rel="noopener">prg.sh &mdash; Why Your AI Keeps Building the Same Purple Website</a> &mdash; <span class="desc">median/feedback-loop explainer.</span></li>
+          <li><a href="https://www.925studios.co/blog/ai-slop-design-tells" target="_blank" rel="noopener">925studios &mdash; AI Slop design tells</a> &mdash; <span class="desc">four-tell taxonomy.</span></li>
+          <li><a href="https://dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh" target="_blank" rel="noopener">Alan West &mdash; Fix the AI-generated look</a> &mdash; <span class="desc">token/ESLint counter-strategies.</span></li>
+          <li><a href="https://aakashgupta.medium.com/ai-is-turning-every-new-app-into-the-same-boring-product-184d8eef5525" target="_blank" rel="noopener">Aakash Gupta &mdash; Same Boring Product</a> &mdash; <span class="desc">taste-as-differentiator.</span></li>
+          <li><a href="https://www.designative.info/2026/02/01/taste-is-the-new-bottleneck-design-strategy-and-judgment-in-the-age-of-agents-and-vibe-coding/" target="_blank" rel="noopener">Designative &mdash; Taste Is the New Bottleneck</a> &mdash; <span class="desc">judgment thesis.</span></li>
+          <li><a href="https://www.wheelsupcollective.com/post/we-dont-want-a-beige-internet" target="_blank" rel="noopener">Wheels Up Collective &mdash; Beige Internet</a> &mdash; <span class="desc">when sameness matters.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Skills &amp; system prompts</h3>
+        <ol class="src-list">
+          <li><a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">Anthropic frontend-design SKILL.md</a> &mdash; <span class="desc">the flagship anti-slop skill.</span></li>
+          <li><a href="https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics" target="_blank" rel="noopener">Claude Cookbook &mdash; Prompting for frontend aesthetics</a> &mdash; <span class="desc">the <code>&lt;frontend_aesthetics&gt;</code> block + font bans.</span></li>
+          <li><a href="https://claude.com/blog/improving-frontend-design-through-skills" target="_blank" rel="noopener">Anthropic &mdash; Improving frontend design through Skills</a> &mdash; <span class="desc">commit-first rationale.</span></li>
+          <li><a href="https://dmaya.ai/blog/claude-code-frontend-design-skill" target="_blank" rel="noopener">dMaya &mdash; What 565K installs fix (and 4 they don't)</a> &mdash; <span class="desc">the sharpest limitations critique + two-model split.</span></li>
+          <li><a href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">vercel-labs/agent-skills</a> &mdash; <span class="desc">web-design-guidelines linter.</span></li>
+          <li><a href="https://impeccable.style/" target="_blank" rel="noopener">impeccable.style</a> &mdash; <span class="desc">Paul Bakaus's brand/product anti-slop framework.</span></li>
+          <li><a href="https://emilkowal.ski/ui/agents-with-taste" target="_blank" rel="noopener">Emil Kowalski &mdash; Agents with Taste</a> &mdash; <span class="desc">codifying taste into skills.</span></li>
+          <li><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">emilkowalski/skills</a> &mdash; <span class="desc">the design-engineer skills repo.</span></li>
+          <li><a href="https://github.com/PatrickJS/awesome-cursorrules" target="_blank" rel="noopener">PatrickJS/awesome-cursorrules</a> &mdash; <span class="desc">canonical Cursor rules registry.</span></li>
+          <li><a href="https://snyk.io/articles/top-claude-skills-ui-ux-engineers/" target="_blank" rel="noopener">Snyk &mdash; Top Claude Skills for UI/UX Engineers</a> &mdash; <span class="desc">named skills + star counts.</span></li>
+          <li><a href="https://composio.dev/content/top-design-skills" target="_blank" rel="noopener">Composio &mdash; Top Design Skills</a> &mdash; <span class="desc">Impeccable + community landscape.</span></li>
+          <li><a href="https://thomas-wiegold.com/blog/claude-code-frontend-design-plugin/" target="_blank" rel="noopener">thomas-wiegold &mdash; frontend-design plugin</a> &mdash; <span class="desc">bad-vs-good prompts, honest limits.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Context files, tokens, theming</h3>
+        <ol class="src-list">
+          <li><a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">google-labs-code/design.md</a> &mdash; <span class="desc">the DESIGN.md spec.</span></li>
+          <li><a href="https://www.stork.ai/blog/googles-file-that-fixes-ai-design" target="_blank" rel="noopener">Stork.AI &mdash; Google's file that fixes AI design</a> &mdash; <span class="desc">DESIGN.md adoption + rationale.</span></li>
+          <li><a href="https://atomize.tools/blog/figma-design-tokens-vibe-coding/" target="_blank" rel="noopener">atomize.tools &mdash; DTCG + AGENTS.md workflow</a> &mdash; <span class="desc">full token pipeline, before/after code.</span></li>
+          <li><a href="https://learn.thedesignsystem.guide/p/50-design-token-files-one-problem" target="_blank" rel="noopener">thedesignsystem.guide &mdash; 50 token files, one problem</a> &mdash; <span class="desc">why token <em>meaning</em> matters.</span></li>
+          <li><a href="https://www.designtokens.org/tr/drafts/format/" target="_blank" rel="noopener">designtokens.org &mdash; DTCG Format Module 2025.10</a> &mdash; <span class="desc">the token spec.</span></li>
+          <li><a href="https://collectivebrain.de/en/skills/theme-factory/" target="_blank" rel="noopener">collectivebrain.de &mdash; Theme Factory skill</a> &mdash; <span class="desc">brand&rarr;tokens generation.</span></li>
+          <li><a href="https://claude.com/resources/use-cases/package-your-brand-guidelines-in-a-skill" target="_blank" rel="noopener">claude.com &mdash; Package your brand guidelines in a skill</a> &mdash; <span class="desc">brand-in-a-skill.</span></li>
+          <li><a href="https://tweakcn.com/ai" target="_blank" rel="noopener">tweakcn.com/ai</a> &mdash; <span class="desc">image/text-to-shadcn-theme generator.</span></li>
+          <li><a href="https://www.radix-ui.com/colors" target="_blank" rel="noopener">radix-ui.com/colors</a> &mdash; <span class="desc">structured 12-step color system.</span></li>
+          <li><a href="https://huemint.com/" target="_blank" rel="noopener">huemint.com</a> &mdash; <span class="desc">ML context-aware palettes.</span></li>
+          <li><a href="https://github.com/rohitg00/awesome-claude-design" target="_blank" rel="noopener">rohitg00/awesome-claude-design</a> &mdash; <span class="desc">60+ brand DESIGN.md files.</span></li>
+          <li><a href="https://www.theadpharm.com/insights/claude-design-without-the-ai-slop-look" target="_blank" rel="noopener">The Adpharm &mdash; Claude Design without the AI-slop look</a> &mdash; <span class="desc">DESIGN.md 9-section pattern.</span></li>
+          <li><a href="https://www.mindstudio.ai/blog/claude-design-avoid-ai-slop-design-system" target="_blank" rel="noopener">MindStudio &mdash; avoid AI slop (design system)</a> &mdash; <span class="desc">&ldquo;silence = defaults.&rdquo;</span></li>
+          <li><a href="https://www.braingrid.ai/blog/design-system-optimized-for-ai-coding" target="_blank" rel="noopener">Braingrid &mdash; Design systems for AI coding</a> &mdash; <span class="desc">token architecture + ESLint enforcement.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Component libraries</h3>
+        <ol class="src-list">
+          <li><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn-ui/ui</a> &mdash; <span class="desc">the open-code library.</span></li>
+          <li><a href="https://refine.dev/blog/shadcn-blog/" target="_blank" rel="noopener">refine.dev &mdash; why shadcn for AI</a> &mdash; <span class="desc">direct-code-manipulation thesis.</span></li>
+          <li><a href="https://freedesignmd.com/blog/shadcn-looks-generic" target="_blank" rel="noopener">freedesignmd &mdash; the shadcn trap</a> &mdash; <span class="desc">the 5-token fingerprint fix.</span></li>
+          <li><a href="https://www.benjaminlooi.dev/blog/tailwindcss-v4-breaks-coding-ai-agents" target="_blank" rel="noopener">benjaminlooi.dev &mdash; Tailwind v4 breaks agents</a> &mdash; <span class="desc">v4 failure modes.</span></li>
+          <li><a href="https://adminlte.io/blog/shadcn-ui-block-libraries/" target="_blank" rel="noopener">adminlte.io &mdash; shadcn block libraries</a> &mdash; <span class="desc">comparative library table.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>MCP servers</h3>
+        <ol class="src-list">
+          <li><a href="https://www.figma.com/blog/introducing-figma-mcp-server/" target="_blank" rel="noopener">Figma &mdash; Introducing the Dev Mode MCP server</a> &mdash; <span class="desc">tools + accuracy rationale.</span></li>
+          <li><a href="https://www.figma.com/blog/design-context-everywhere-you-build/" target="_blank" rel="noopener">Figma &mdash; Design Context Everywhere You Build</a> &mdash; <span class="desc">remote server launch.</span></li>
+          <li><a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank" rel="noopener">developers.figma.com &mdash; MCP server docs</a> &mdash; <span class="desc">beta status, write/Make capabilities.</span></li>
+          <li><a href="https://github.com/glips/figma-context-mcp" target="_blank" rel="noopener">GLips/Figma-Context-MCP (Framelink)</a> &mdash; <span class="desc">the community workhorse.</span></li>
+          <li><a href="https://www.endorlabs.com/learn/cve-2025-53967-remote-code-execution-in-framelink-figma-mcp-server" target="_blank" rel="noopener">Endor Labs &mdash; CVE-2025-53967</a> &mdash; <span class="desc">Framelink RCE.</span></li>
+          <li><a href="https://ui.shadcn.com/docs/changelog/2025-08-cli-3-mcp" target="_blank" rel="noopener">shadcn/ui &mdash; CLI 3.0 &amp; MCP</a> &mdash; <span class="desc">registry MCP.</span></li>
+          <li><a href="https://blog.logrocket.com/ai-shadcn-components/" target="_blank" rel="noopener">LogRocket &mdash; AI + shadcn components</a> &mdash; <span class="desc">MCP vs no-MCP test.</span></li>
+          <li><a href="https://github.com/21st-dev/magic-mcp" target="_blank" rel="noopener">21st-dev/magic-mcp</a> &mdash; <span class="desc">&ldquo;v0 in your IDE.&rdquo;</span></li>
+          <li><a href="https://storybook.js.org/blog/storybook-mcp-sneak-peek/" target="_blank" rel="noopener">Storybook &mdash; MCP sneak peek</a> &mdash; <span class="desc">Component Manifest + self-healing loop.</span></li>
+          <li><a href="https://mcp.directory/blog/chrome-devtools-mcp-vs-playwright-mcp-2026" target="_blank" rel="noopener">mcp.directory &mdash; Chrome DevTools vs Playwright MCP (2026)</a> &mdash; <span class="desc">act vs observe, token costs.</span></li>
+          <li><a href="https://stevekinney.com/writing/driving-vs-debugging-the-browser" target="_blank" rel="noopener">Steve Kinney &mdash; Driving vs Debugging the Browser</a> &mdash; <span class="desc">snapshot/vision caps.</span></li>
+          <li><a href="https://mobbin.com/mcp" target="_blank" rel="noopener">Mobbin MCP</a> &mdash; <span class="desc">real screens as references.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Prompting techniques</h3>
+        <ol class="src-list">
+          <li><a href="https://superdesign.dev/blog/ui-design-prompts" target="_blank" rel="noopener">Superdesign &mdash; 11 UI design prompts</a> &mdash; <span class="desc">screenshot/remix/negative prompting.</span></li>
+          <li><a href="https://gendesigns.ai/blog/ai-prompts-for-ui-design-complete-framework" target="_blank" rel="noopener">GenDesigns &mdash; PROMPT framework</a> &mdash; <span class="desc">generic-vs-specific worked example.</span></li>
+          <li><a href="https://lovable.dev/blog/2025-01-16-lovable-prompting-handbook" target="_blank" rel="noopener">Lovable &mdash; Prompting Handbook</a> &mdash; <span class="desc">hierarchical/meta-prompting.</span></li>
+          <li><a href="https://www.eleken.co/blog-posts/making-it-like-stripe" target="_blank" rel="noopener">Eleken &mdash; &ldquo;Make it like Stripe&rdquo;</a> &mdash; <span class="desc">the case against pure imitation.</span></li>
+          <li><a href="https://www.questera.ai/blogs/ai-prompts-beautiful-ui-designs" target="_blank" rel="noopener">Questera &mdash; AI prompts for beautiful UI</a> &mdash; <span class="desc">reference-anchoring leverage.</span></li>
+          <li><a href="https://blog.tooljet.com/v0-vs-cursor/" target="_blank" rel="noopener">ToolJet &mdash; v0 vs Cursor</a> &mdash; <span class="desc">templates trade distinctiveness for polish.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Visual feedback &amp; review</h3>
+        <ol class="src-list">
+          <li><a href="https://arxiv.org/abs/2604.05839v1" target="_blank" rel="noopener">arXiv 2604.05839 &mdash; Vision-Guided Iterative Refinement</a> &mdash; <span class="desc">Amazon CITL, +17.8%.</span></li>
+          <li><a href="https://arxiv.org/html/2510.23272v1" target="_blank" rel="noopener">arXiv 2510.23272 &mdash; Code Aesthetics with Agentic Reward</a> &mdash; <span class="desc">AesCoder-4B.</span></li>
+          <li><a href="https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">Anthropic frontend-design SKILL.md (claude-code)</a> &mdash; <span class="desc">&ldquo;picture is worth 1000 tokens.&rdquo;</span></li>
+          <li><a href="https://claude.com/blog/improving-frontend-design-through-skills" target="_blank" rel="noopener">claude.com &mdash; Improving frontend design through Skills</a> &mdash; <span class="desc">before/after.</span></li>
+          <li><a href="https://www.aidesigner.ai/blog/claude-code-frontend-design" target="_blank" rel="noopener">aidesigner.ai &mdash; Design beautiful UIs with Claude Code</a> &mdash; <span class="desc">the loop, 70/25 economics.</span></li>
+          <li><a href="https://superdesign.dev/blog/claude-code-ui-design" target="_blank" rel="noopener">superdesign.dev &mdash; Design good UI with Claude Code</a> &mdash; <span class="desc">why self-review fails.</span></li>
+          <li><a href="https://tweag.github.io/agentic-coding-handbook/WORKFLOW_VISUAL_FEEDBACK/" target="_blank" rel="noopener">tweag &mdash; Agentic Coding Handbook: Visual Feedback</a> &mdash; <span class="desc">the generate&rarr;critique&rarr;correct loop.</span></li>
+          <li><a href="https://github.com/mhjabreel/uisentinel" target="_blank" rel="noopener">uisentinel</a> &mdash; <span class="desc">give AI &ldquo;eyes&rdquo; + WCAG.</span></li>
+          <li><a href="https://arxiv.org/pdf/2603.12123" target="_blank" rel="noopener">arXiv 2603.12123 &mdash; Cross-Context Review</a> &mdash; <span class="desc">the fresh-reviewer principle.</span></li>
+          <li><a href="https://www.mindstudio.ai/blog/claude-outcomes-feature-rubric-grading-agent-powerpoint-quality" target="_blank" rel="noopener">MindStudio &mdash; Claude Outcomes rubric grading</a> &mdash; <span class="desc">+10.1% rubric review.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Generators &amp; design-to-code</h3>
+        <ol class="src-list">
+          <li><a href="https://skywork.ai/blog/vercel-v0-review-2025-ai-ui-code-generation-nextjs/" target="_blank" rel="noopener">Skywork &mdash; Vercel v0 Review 2025</a> &mdash; <span class="desc">AutoFix, model family.</span></li>
+          <li><a href="https://sacra.com/c/vercel/" target="_blank" rel="noopener">Sacra &mdash; Vercel</a> &mdash; <span class="desc">v0 traction/revenue.</span></li>
+          <li><a href="https://techcrunch.com/2025/12/18/vibe-coding-startup-lovable-raises-330m-at-a-6-6b-valuation/" target="_blank" rel="noopener">TechCrunch &mdash; Lovable $330M</a> &mdash; <span class="desc">funding.</span></li>
+          <li><a href="https://sacra.com/c/bolt-new/" target="_blank" rel="noopener">Sacra &mdash; Bolt.new</a> &mdash; <span class="desc">WebContainers, ARR.</span></li>
+          <li><a href="https://www.builder.io/blog/visual-copilot-2" target="_blank" rel="noopener">Builder.io &mdash; Visual Copilot 2.0</a> &mdash; <span class="desc">three-context integration.</span></li>
+          <li><a href="https://www.figma.com/blog/config-2025-recap/" target="_blank" rel="noopener">Figma &mdash; Config 2025 recap</a> &mdash; <span class="desc">Figma Make.</span></li>
+          <li><a href="https://blog.google/technology/google-labs/stitch-gemini-3/" target="_blank" rel="noopener">Google &mdash; Stitch + Gemini 3</a> &mdash; <span class="desc">Stitch.</span></li>
+          <li><a href="https://github.com/onlook-dev/onlook" target="_blank" rel="noopener">Onlook</a> &mdash; <span class="desc">&ldquo;Cursor for Designers.&rdquo;</span></li>
+          <li><a href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">abi/screenshot-to-code</a> &mdash; <span class="desc">71K+ stars.</span></li>
+          <li><a href="https://www.nngroup.com/articles/ai-design-tools-update-2/" target="_blank" rel="noopener">NN/g &mdash; AI Design Tools Marginally Better</a> &mdash; <span class="desc">contrarian anchor.</span></li>
+          <li><a href="https://tracxn.com/d/companies/motiff/__9UB1rzimCLwp1rAUNjubr_-YsgCGdWlHCJX0du5f9wE" target="_blank" rel="noopener">Tracxn &mdash; Motiff</a> &mdash; <span class="desc">consolidation signal.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>End-to-end workflows</h3>
+        <ol class="src-list">
+          <li><a href="https://medium.com/@aliafsah1988/how-to-turn-claude-code-into-a-figma-to-react-pipeline-that-visually-verifies-its-own-work-030246f600a9" target="_blank" rel="noopener">Ali Afsah-Noudeh &mdash; Figma&rarr;React self-verifying pipeline</a> &mdash; <span class="desc">the canonical loop.</span></li>
+          <li><a href="https://vadim.blog/pixel-perfect-playwright-figma-mcp/" target="_blank" rel="noopener">vadim.blog &mdash; Pixel-Perfect Playwright + Figma MCP</a> &mdash; <span class="desc">numeric-delta loop, fidelity benchmarks.</span></li>
+          <li><a href="https://superdesign.dev/blog/figma-to-claude-code" target="_blank" rel="noopener">superdesign.dev &mdash; Figma to Claude Code</a> &mdash; <span class="desc">&ldquo;blind designer&rdquo; thesis.</span></li>
+          <li><a href="https://muz.li/blog/vibe-design-in-2026-what-ai-generated-ui-means-for-your-work/" target="_blank" rel="noopener">Muzli &mdash; Vibe Design in 2026</a> &mdash; <span class="desc">three-layer pipeline.</span></li>
+          <li><a href="https://dev.to/vadim7j7/i-built-a-website-cloner-with-ai-agents-and-its-kinda-scary-good-gb9" target="_blank" rel="noopener">dev.to &mdash; Website Cloner with AI Agents</a> &mdash; <span class="desc">reference-clone pipeline.</span></li>
+          <li><a href="https://www.idlen.io/blog/how-to-build-multi-tool-vibe-coding-workflow-claude-cursor-lovable/" target="_blank" rel="noopener">idlen.io &mdash; Multi-tool vibe coding workflow</a> &mdash; <span class="desc">handoff hygiene.</span></li>
+          <li><a href="https://addyosmani.com/blog/ai-coding-workflow/" target="_blank" rel="noopener">addyosmani.com &mdash; LLM coding workflow 2026</a> &mdash; <span class="desc">spec-first, &ldquo;give the agent eyes.&rdquo;</span></li>
+          <li><a href="https://lilys.ai/en/notes/claude-code-20251028/claude-code-self-correcting-designer-playwright-mcp" target="_blank" rel="noopener">lilys.ai &mdash; Self-Correcting Designer (Playwright MCP)</a> &mdash; <span class="desc">review-subagent tiers.</span></li>
+          <li><a href="https://luca-becker.me/blog/level-up-agentic-coding-mcp-2-playwright/" target="_blank" rel="noopener">luca-becker.me &mdash; Stop Describing UI Issues</a> &mdash; <span class="desc">10&ndash;15&rarr;2&ndash;3 iterations, pitfalls.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-group">
+        <h3>Community &amp; learning</h3>
+        <ol class="src-list">
+          <li><a href="https://www.hongkiat.com/blog/ai-skills-coding-agent-design/" target="_blank" rel="noopener">Hongkiat &mdash; 10 AI Skills for design taste</a> &mdash; <span class="desc">design-skill catalog.</span></li>
+          <li><a href="https://pasqualepillitteri.it/en/news/3633/ai-x-twitter-accounts-to-follow-2026" target="_blank" rel="noopener">Pasquale Pillitteri &mdash; AI X accounts to follow 2026</a> &mdash; <span class="desc">the who's-who.</span></li>
+          <li><a href="https://evangelineng.substack.com/p/mobbin-mcp-claude-code-generate-prototypes" target="_blank" rel="noopener">Evangeline &mdash; Mobbin MCP + Claude Code</a> &mdash; <span class="desc">deconstruct-don't-mimic.</span></li>
+          <li><a href="https://www.intodesignsystems.com/blog/vibe-coding-tools-ai-design-systems" target="_blank" rel="noopener">Into Design Systems &mdash; Vibe coding stack</a> &mdash; <span class="desc">resources roundup.</span></li>
+          <li><a href="https://github.com/rohitg00/awesome-claude-code-toolkit" target="_blank" rel="noopener">rohitg00/awesome-claude-code-toolkit</a> &mdash; <span class="desc">600+ agents/skills/rules.</span></li>
+          <li><a href="https://developereducators.com/channel/rileybrownai/" target="_blank" rel="noopener">developereducators.com &mdash; Riley Brown channel</a> &mdash; <span class="desc">top vibe-coding YouTuber.</span></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <span class="star8" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="16" height="16"/><rect x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/></g></svg></span>
+    <span>Ticket ADW-2026-07 &mdash; Agent Web Design Field Guide</span>
+    <span>Research date 2026-07-07</span>
+    <span>10 parallel research agents &middot; 95 sources</span>
+    <span>Method: publish-report workflow</span>
+  </div>
+
+</div>
+
+<button id="toTop" aria-label="Back to top" title="Back to top">&#8593;</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.04});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  // Active TOC highlight
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  tocLinks.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var sec = document.getElementById(id);
+    if(sec){ map[id] = a; }
+  });
+  var sections = Object.keys(map).map(function(id){ return document.getElementById(id); });
+  if('IntersectionObserver' in window && sections.length){
+    var current = null;
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          if(current){ current.classList.remove('active'); }
+          var lnk = map[e.target.id];
+          if(lnk){ lnk.classList.add('active'); current = lnk; }
+        }
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+
+  // Close mobile TOC after click
+  var tocSwitch = document.getElementById('toc-switch');
+  tocLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      if(tocSwitch && window.matchMedia('(max-width:999px)').matches){ tocSwitch.checked = false; }
+    });
+  });
+
+  // To-top button
+  var toTop = document.getElementById('toTop');
+  var onScroll = function(){
+    if(window.scrollY > 700){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+})();
+</script>
+  <script src="/assets/report-chat.js" defer data-reports-lab-chat></script>
+</body>
+</html>

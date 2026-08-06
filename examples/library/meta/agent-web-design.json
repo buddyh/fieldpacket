@@ -1,0 +1,16 @@
+{
+  "slug": "agent-web-design",
+  "title": "Making AI Coding Agents Design Genuinely Good Web UI",
+  "subtitle": "A 2026 field guide to the skills, tools, MCP servers, prompts, and workflows that lift agent-generated UI from generic to distinctive",
+  "date": "2026-07-07",
+  "tags": [
+    "ai",
+    "web design",
+    "coding agents",
+    "deep dive",
+    "2026"
+  ],
+  "summary": "Deep dive (10 parallel research agents, 100+ sources) on how people get Claude Code, Cursor, v0 and friends to produce non-generic web design in 2026 \u2014 design skills, DESIGN.md/tokens, shadcn, Figma/browser MCP servers, prompting, and the measured visual-feedback loop.",
+  "sources": 95,
+  "method": "publish-report workflow"
+}

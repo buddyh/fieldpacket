@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing Desks for a Power-User Monitor Setup — Deep Dive</title>
+<meta name="description" content="Stability-first picks for a 40-inch ultrawide + vertical 27-inch rig you stand at all day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --ink: #2B2118;
+  --paper: #ECE3D0;
+  --surface: #FBF8F1;
+  --barn: #9E2B25;
+  --pine: #33453A;
+  --brass: #C8943B;
+  --brass-text: #8A5A12;
+  --hair: rgba(43,33,24,.15);
+  --hair-med: rgba(43,33,24,.28);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+a { color: var(--barn); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--brass-text); }
+a:focus-visible { outline: 2px solid var(--barn); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; }
+
+/* ── Layout ────────────────────────────────────────────────── */
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: clamp(14px, 4vw, 42px) clamp(14px, 4vw, 42px) 80px;
+}
+
+/* ── Barn Star SVG Motif ───────────────────────────────────── */
+.star { display: inline-block; vertical-align: middle; width: 1em; height: 1em; }
+
+/* ── Job Ticket / Hero ─────────────────────────────────────── */
+.ticket {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 rgba(43,33,24,.13);
+  margin-bottom: 28px;
+}
+.ticket-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+}
+.ticket-strip span { white-space: nowrap; }
+.hero { padding: clamp(18px, 4vw, 44px); }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  display: flex;
+  align-items: center;
+  gap: .5ch;
+  margin-bottom: .5rem;
+}
+h1.report-title {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 5.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0 0 .45em;
+  color: var(--ink);
+}
+.lede {
+  font-size: 1.13rem;
+  color: rgba(43,33,24,.72);
+  max-width: 68ch;
+  margin: 0 0 1.4rem;
+}
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid var(--hair-med);
+  padding-top: 1rem;
+  margin-top: .5rem;
+}
+.meta-item {
+  flex: 1 1 180px;
+  padding: .5rem 1.2rem .5rem 0;
+  border-right: 1px solid var(--hair);
+  margin-right: 1.2rem;
+}
+.meta-item:last-child { border-right: none; margin-right: 0; }
+.meta-label {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  display: block;
+  margin-bottom: .15rem;
+}
+.meta-value {
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ── Finding Banner ────────────────────────────────────────── */
+.finding-banner {
+  background: var(--pine);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: .8ch;
+  border-top: 2px solid rgba(255,255,255,.12);
+}
+.finding-banner strong { color: #d4eedf; }
+
+/* ── TOC ───────────────────────────────────────────────────── */
+#toc-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hair-med);
+  border-top: 1px solid var(--hair);
+  box-shadow: 0 2px 8px rgba(43,33,24,.07);
+}
+#toc-toggle {
+  display: none;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  padding: 11px 18px;
+  text-align: left;
+  align-items: center;
+  gap: .6ch;
+}
+#toc-toggle:focus-visible { outline: 2px solid var(--barn); outline-offset: -2px; }
+.toc-inner {
+  padding: 10px clamp(14px,4vw,42px);
+}
+#toc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+#toc-nav li { white-space: nowrap; }
+#toc-nav li::after {
+  content: "·";
+  color: var(--hair-med);
+  padding: 0 .6ch;
+  font-family: var(--mono);
+}
+#toc-nav li:last-child::after { content: ""; }
+#toc-nav a {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  text-decoration: none;
+  padding: 3px 2px;
+}
+#toc-nav a:hover { color: var(--barn); }
+#toc-nav a:focus-visible { outline: 2px solid var(--barn); border-radius: 2px; }
+
+/* ── Main Content Panel ────────────────────────────────────── */
+.content {
+  background: var(--surface);
+  border: 1px solid var(--hair-med);
+  padding: clamp(18px, 4vw, 44px);
+  box-shadow: 4px 4px 0 rgba(43,33,24,.07);
+}
+.content > * + * { margin-top: 1em; }
+
+/* ── Section Headings ──────────────────────────────────────── */
+h2 {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 2.4rem 0 .6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hair-med);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: .55ch;
+}
+h2.first-section { margin-top: 0; }
+h3 {
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 1.6rem 0 .45rem;
+  color: var(--pine);
+}
+h4 {
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  margin: 1.4rem 0 .4rem;
+}
+
+/* ── Body text ─────────────────────────────────────────────── */
+p { margin: 0 0 .8em; max-width: 78ch; }
+ul, ol { margin: .5em 0 .9em 1.4em; padding: 0; max-width: 74ch; }
+li { margin-bottom: .3em; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ── Blockquote / Callout ──────────────────────────────────── */
+blockquote {
+  border-left: 4px solid var(--barn);
+  margin: 1.5rem 0;
+  padding: .7rem 1.2rem;
+  background: rgba(158,43,37,.055);
+  color: rgba(43,33,24,.82);
+  border-radius: 0 4px 4px 0;
+}
+blockquote p { margin-bottom: .3em; }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote strong { color: var(--barn); }
+
+/* ── Divider ───────────────────────────────────────────────── */
+hr {
+  border: 0;
+  border-top: 1px solid var(--hair-med);
+  margin: 2.2rem 0;
+}
+.star-rule {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  margin: 2rem 0;
+  color: var(--hair-med);
+  font-size: .9rem;
+}
+.star-rule::before, .star-rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--hair-med);
+}
+
+/* ── Tables ────────────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.2rem 0 1.4rem;
+  border: 1px solid var(--hair-med);
+  background: #fffdf8;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+.table-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 28px;
+  background: linear-gradient(to right, transparent, rgba(251,248,241,.85));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.table-wrap.has-scroll::after { opacity: 1; }
+.scroll-hint {
+  display: none;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  padding: 5px 10px;
+  background: rgba(200,148,59,.1);
+  border-bottom: 1px solid var(--hair);
+  user-select: none;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .92rem;
+}
+th, td {
+  border-bottom: 1px solid var(--hair);
+  padding: 9px 13px;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--paper);
+  background: var(--pine);
+  white-space: nowrap;
+}
+tr:nth-child(even) td { background: rgba(236,227,208,.32); }
+td strong { font-weight: 700; }
+
+/* Wide tables: sticky first column on small screens */
+.table-wrap.sticky-first th:first-child,
+.table-wrap.sticky-first td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 1;
+  border-right: 2px solid var(--hair-med);
+  min-width: 120px;
+}
+.table-wrap.sticky-first th:first-child {
+  background: var(--pine);
+}
+
+/* ── Estimate Ticket (pricing rows) ───────────────────────── */
+.estimate {
+  background: var(--surface);
+  border: 1px solid var(--hair-med);
+  border-left: 4px solid var(--brass);
+  padding: .8rem 1rem;
+  margin: 1rem 0;
+  font-family: var(--mono);
+  font-size: .84rem;
+}
+.estimate-row {
+  display: flex;
+  align-items: baseline;
+  gap: .5ch;
+  padding: .25rem 0;
+  border-bottom: 1px dotted var(--hair);
+}
+.estimate-row:last-child { border-bottom: none; }
+.est-label { flex: 1; color: rgba(43,33,24,.7); }
+.est-dots {
+  flex: 1 1 2rem;
+  border-bottom: 2px dotted var(--hair-med);
+  margin: 0 .3ch .25em;
+  min-width: 2rem;
+}
+.est-price {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.est-winner { color: var(--pine); }
+.est-note { font-size: .76rem; color: var(--brass-text); margin-top: .5rem; }
+
+/* ── Bottom-Line Picks Card ────────────────────────────────── */
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 1.2rem 0;
+}
+.pick-card {
+  background: var(--surface);
+  border: 1px solid var(--hair-med);
+  border-top: 3px solid var(--pine);
+  padding: 1rem 1.1rem;
+}
+.pick-card.barn-top { border-top-color: var(--barn); }
+.pick-card.brass-top { border-top-color: var(--brass); }
+.pick-label {
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  margin-bottom: .3rem;
+}
+.pick-name {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: .2rem;
+}
+.pick-price {
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-bottom: .4rem;
+}
+.pick-why {
+  font-size: .9rem;
+  line-height: 1.5;
+  color: rgba(43,33,24,.75);
+}
+
+/* ── Criteria list ─────────────────────────────────────────── */
+.criteria-list {
+  list-style: none;
+  margin: .5em 0 .9em 0;
+  padding: 0;
+  counter-reset: criteria;
+}
+.criteria-list li {
+  counter-increment: criteria;
+  display: flex;
+  align-items: baseline;
+  gap: .6ch;
+  padding: .35rem 0;
+  border-bottom: 1px dotted var(--hair);
+}
+.criteria-list li:last-child { border-bottom: none; }
+.criteria-list li::before {
+  content: counter(criteria, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--brass-text);
+  min-width: 2.2ch;
+  flex-shrink: 0;
+}
+
+/* ── Don't-buy callout ─────────────────────────────────────── */
+.skip-list td:first-child {
+  font-weight: 700;
+  color: var(--barn);
+}
+
+/* ── Sources ───────────────────────────────────────────────── */
+.sources-section { font-size: .92rem; }
+.sources-section h3 { margin-top: 1.4rem; }
+.sources-section ul {
+  list-style: none;
+  margin: .4em 0 .8em 0;
+  padding: 0;
+}
+.sources-section li {
+  padding: .2rem 0;
+  border-bottom: 1px dotted var(--hair);
+  word-break: break-all;
+}
+.sources-section li:last-child { border-bottom: none; }
+.sources-section a { font-family: var(--mono); font-size: .78rem; word-break: break-all; }
+
+/* ── Inline code ───────────────────────────────────────────── */
+code {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: rgba(200,148,59,.12);
+  padding: .1em .3em;
+  border-radius: 3px;
+}
+
+/* ── Load animation ────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .ticket { animation: fadeUp .4s ease both; }
+  .content { animation: fadeUp .45s .08s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .wrap { padding: 12px 12px 64px; }
+  .content { padding: 16px; }
+  #toc-toggle { display: flex; }
+  .toc-inner { padding: 0 16px 10px; }
+  #toc-nav { flex-direction: column; gap: 2px; align-items: flex-start; }
+  #toc-nav li::after { display: none; }
+  #toc-nav[hidden] { display: none; }
+  .meta-item { flex: 1 1 100%; border-right: none; border-bottom: 1px solid var(--hair); padding-bottom: .5rem; margin-right: 0; }
+  .meta-item:last-child { border-bottom: none; }
+  .scroll-hint { display: block; }
+
+  /* Card-stack transform for wide tables on mobile */
+  .table-wrap.card-stack-mobile table,
+  .table-wrap.card-stack-mobile thead,
+  .table-wrap.card-stack-mobile tbody,
+  .table-wrap.card-stack-mobile th,
+  .table-wrap.card-stack-mobile td,
+  .table-wrap.card-stack-mobile tr {
+    display: block;
+  }
+  .table-wrap.card-stack-mobile thead { display: none; }
+  .table-wrap.card-stack-mobile tr {
+    border: 1px solid var(--hair-med);
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .table-wrap.card-stack-mobile td {
+    border-bottom: 1px dotted var(--hair);
+    padding: 8px 10px;
+    display: flex;
+    gap: .6ch;
+  }
+  .table-wrap.card-stack-mobile td::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--brass-text);
+    min-width: 96px;
+    flex-shrink: 0;
+    padding-top: .1em;
+  }
+  .table-wrap.card-stack-mobile td:last-child { border-bottom: none; }
+  .picks-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Print ─────────────────────────────────────────────────── */
+@media print {
+  body { background: #fff; font-size: 14px; }
+  #toc-wrapper { position: static; box-shadow: none; }
+  .ticket, .content { box-shadow: none; }
+  .table-wrap { overflow: visible; }
+  .table-wrap::after { display: none; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: .78em; color: #666; word-break: break-all; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ── Job Ticket Header ── -->
+<section class="ticket" aria-label="Report header">
+  <div class="ticket-strip">
+    <span>Fieldpacket</span>
+    <span>Deep Dive &#x2022; Product Research</span>
+    <span>2026-06-21</span>
+  </div>
+  <div class="hero">
+    <div class="eyebrow">
+      <!-- 8-pt Pennsylvania Dutch barn star -->
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="var(--brass)">
+        <polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/>
+      </svg>
+      Product Research &mdash; Standing Desks
+    </div>
+    <h1 class="report-title">Standing Desks for a Power-User Monitor Setup &mdash; Deep Dive</h1>
+    <p class="lede">Stability-first picks for a 40-inch ultrawide + vertical 27-inch rig you stand at all day. Based on ~80 sources including instrumented lab tests.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Key Finding</span>
+        <span class="meta-value">Desky Dual wins wobble test (2.1 mm)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Best Value</span>
+        <span class="meta-value">FlexiSpot E7 Pro &bull; $600&ndash;750</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Date</span>
+        <span class="meta-value">June 21, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Sources</span>
+        <span class="meta-value">62 distinct links</span>
+      </div>
+    </div>
+  </div>
+  <div class="finding-banner" aria-label="Key finding">
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="#d4eedf"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    <strong>The Uplift V2 is not the stability leader.</strong> Independent lab testing ranks it mid-pack &mdash; the FlexiSpot E7 Pro (3-stage, 440 lb) and Desky Dual (2.1 mm measured deflection) are both measurably better for this exact load.
+  </div>
+</section>
+
+<!-- ── Sticky TOC ── -->
+<div id="toc-wrapper" role="navigation" aria-label="Table of contents">
+  <button id="toc-toggle" aria-expanded="false" aria-controls="toc-nav">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect y="1" width="12" height="1.5" fill="currentColor" rx="1"/><rect y="5.25" width="12" height="1.5" fill="currentColor" rx="1"/><rect y="9.5" width="12" height="1.5" fill="currentColor" rx="1"/></svg>
+    Contents
+  </button>
+  <div class="toc-inner">
+    <ul id="toc-nav" role="list">
+      <li><a href="#bluf">Bottom Line</a></li>
+      <li><a href="#methodology">Methodology</a></li>
+      <li><a href="#footprint">Footprint Math</a></li>
+      <li><a href="#physics">Wobble Physics</a></li>
+      <li><a href="#desks">Desk Field</a></li>
+      <li><a href="#arms">Monitor Arms</a></li>
+      <li><a href="#cables">Cable Mgmt</a></li>
+      <li><a href="#who">Who Should Buy</a></li>
+      <li><a href="#dialing">Dialing Out Wobble</a></li>
+      <li><a href="#caveats">Caveats</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── Main Content ── -->
+<article class="content">
+
+<!-- ── Bottom Line Up Front ── -->
+<section id="bluf">
+  <h2 class="first-section">
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Bottom Line Up Front
+  </h2>
+  <div class="picks-grid">
+    <div class="pick-card">
+      <div class="pick-label">Best overall stability / value</div>
+      <div class="pick-name">FlexiSpot E7 Pro</div>
+      <div class="pick-price">~$600&ndash;$750 configured, 72&times;30</div>
+      <div class="pick-why">440-lb capacity, C-frame (no knee crossbar), 15-yr frame warranty, &lt;4&nbsp;mm reported deflection at height with dual monitors. Best stability-per-dollar for this exact load.</div>
+    </div>
+    <div class="pick-card barn-top">
+      <div class="pick-label">Most stable measured</div>
+      <div class="pick-name">Desky Dual</div>
+      <div class="pick-price">~$700&ndash;$950 configured, 72&times;30 hardwood</div>
+      <div class="pick-why">Won the 2026 max-height wobble test (<strong>2.1&nbsp;mm deflection</strong> at 125&nbsp;cm under 30&nbsp;kg). 3-stage legs, ultra-wide feet. Newer brand; 10-yr warranty.</div>
+    </div>
+    <div class="pick-card brass-top">
+      <div class="pick-label">Safe default / resale</div>
+      <div class="pick-name">Uplift V2 (or V2-Commercial)</div>
+      <div class="pick-price">~$700&ndash;$900, 72&times;30</div>
+      <div class="pick-why">The "nobody got fired for buying it" option: huge top/finish catalog, lifetime-class frame warranty, strong resale. Stability is <em>good, not best</em> &mdash; see the caveat below.</div>
+    </div>
+    <div class="pick-card">
+      <div class="pick-label">Best looking (budget-secondary)</div>
+      <div class="pick-name">Ergonofis Sway</div>
+      <div class="pick-price">~$1,995&ndash;$2,495, 30&times;72 solid wood</div>
+      <div class="pick-why">360-lb capacity, genuine solid-wood heirloom top, 10-yr frame warranty. Pay for craft, not extra stability.</div>
+    </div>
+    <div class="pick-card">
+      <div class="pick-label">Magnetic ecosystem</div>
+      <div class="pick-name">Secretlab MAGNUS Pro XL</div>
+      <div class="pick-price">~$949&ndash;$1,099</div>
+      <div class="pick-why">Native magnetic cable tray + integrated power column. <strong>Only the XL</strong> (70&times;31.5&Prime;) is deep enough; the cheaper Evo is too shallow at 25.2&Prime;.</div>
+    </div>
+  </div>
+
+  <p><strong>Monitor arms matter as much as the desk.</strong> For this load, run <strong>two independent single arms</strong> &mdash; a heavy-duty arm for the ultrawide (Ergotron HX, ~42&nbsp;lb rating, ~$300) and a 360&deg;-rotating arm for the portrait 27&Prime; (VIVO V101G1, ~$180&ndash;$220). A single dual-pole arm concentrates all the leverage on one clamp and makes wobble worse.</p>
+
+  <!-- Estimate Ticket -->
+  <div class="estimate" aria-label="Pricing estimate">
+    <div class="estimate-row">
+      <span class="est-label">FlexiSpot E7 Pro (72&times;30 configured)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price est-winner">$600&ndash;$750</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">Desky Dual (72&times;30 hardwood)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">$700&ndash;$950</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">Uplift V2 / Commercial (72&times;30)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">$700&ndash;$900</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">Ergonofis Sway (solid wood, 72&Prime;)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">$1,995&ndash;$2,495</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">MAGNUS Pro XL</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">$949&ndash;$1,099</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">Ergotron HX (ultrawide arm)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">~$290&ndash;$400</span>
+    </div>
+    <div class="estimate-row">
+      <span class="est-label">VIVO V101G1 (portrait arm)</span>
+      <span class="est-dots" aria-hidden="true"></span>
+      <span class="est-price">~$180&ndash;$220</span>
+    </div>
+    <div class="est-note">Prices are US estimates as of June 2026. Verify at checkout &mdash; standing-desk brands run near-constant sales.</div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ── Methodology ── -->
+<section id="methodology">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--brass)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Methodology &amp; How to Read This
+  </h2>
+  <p>This report synthesizes four parallel research tracks &mdash; desk frames &amp; stability, premium/design desks &amp; cable management, monitor arms for this exact load, and ergonomics/wobble physics + real-world owner reports &mdash; across ~80 distinct sources (manufacturer specs, lab-test reviews with actual deflection numbers, ergonomics authorities, and owner forums). Sources are listed at the end and linked inline where a claim depends on current pricing, specs, or measurement.</p>
+  <p><strong>Where sources disagree, we say so.</strong> Standing-desk stability is measured differently by different reviewers (BTOD&rsquo;s WobbleMeter score, millimeter deflection under a load at a set height, subjective &ldquo;tap and count seconds to settle&rdquo;), so cross-brand numbers are <em>directional</em>, not perfectly comparable. We flag anecdote vs. measured data throughout.</p>
+  <p><strong>The decision criteria, ranked for this setup:</strong></p>
+  <ol class="criteria-list" aria-label="Decision criteria ranked">
+    <li><strong>Stability at full standing height (44&ndash;48&Prime;) under cantilevered load</strong> &mdash; the whole game.</li>
+    <li><strong>Weight-capacity headroom</strong> &mdash; you want to run at ~15&ndash;20% of rated capacity, not 50%.</li>
+    <li><strong>Top depth &ge;30&Prime; and width ~70&ndash;72&Prime;</strong> &mdash; fit + viewing distance + arm clearance.</li>
+    <li><strong>Warranty</strong> (frame + motor) &mdash; 6&ndash;8 hrs/day is accelerated wear.</li>
+    <li><strong>Cable management</strong> &mdash; nice, and cheaply replicated; rarely a true differentiator.</li>
+    <li><strong>Aesthetics / materials</strong> &mdash; real, but never buy looks over stability for this load.</li>
+    <li><strong>Value</strong> &mdash; capability per dollar, including the arms you&rsquo;ll need anyway.</li>
+  </ol>
+
+  <blockquote>
+    <p><strong>What changed from the earlier short version of this report:</strong> the previous pass leaned on the conventional wisdom that the Uplift V2 is &ldquo;best-in-class&rdquo; for stability. Independent lab testing tells a more nuanced story &mdash; the V2 measures <em>mid-pack</em>, the <strong>FlexiSpot E7 Pro is now a 440-lb 3-stage frame</strong>, and the <strong>Desky Dual topped the 2026 max-height wobble test</strong>. This deep dive reflects measured data, flags where reviewers disagree, and is honest about uncertainty.</p>
+  </blockquote>
+</section>
+
+<hr>
+
+<!-- ── Part 1: Footprint ── -->
+<section id="footprint">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 1 &mdash; The Footprint Math (why 72&Prime; &times; 30&Prime;)
+  </h2>
+  <p>Before any product, size the surface. Get this wrong and no frame saves you.</p>
+
+  <h3>Width: you need ~70&ndash;72&Prime;</h3>
+  <div class="table-wrap" role="region" aria-label="Width math table">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all columns &rarr;</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Width consumed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>40&Prime; ultrawide (21:9) screen</td><td>37&ndash;38&Prime;</td></tr>
+        <tr><td>27&Prime; monitor in portrait</td><td>12&ndash;13&Prime;</td></tr>
+        <tr><td>Monitor-arm hardware + cable routing</td><td>4&ndash;6&Prime;</td></tr>
+        <tr><td>Lateral breathing room (keyboard/mouse/comfort)</td><td>6&ndash;8&Prime;</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>~67&ndash;72&Prime;</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A 60&Prime; desk leaves the portrait monitor and arms fighting for ~22&Prime; of margin &mdash; cramped. At <strong>70&ndash;72&Prime;</strong> the ultrawide can sit centered (or slightly offset) with the portrait 27&Prime; mounted up and to one side, arms clear, and your elbows in a natural position. Width also helps stability: it lets you keep mass toward the center of the frame instead of cantilevered at the ends.</p>
+
+  <h3>Depth: 30&Prime; minimum, 36&Prime; if you can</h3>
+  <p>OSHA&rsquo;s computer-workstation guidance puts the minimum desk depth at <strong>30&Prime; (76&nbsp;cm)</strong> for a reason, and it stacks up cleanly for this rig:</p>
+  <ul>
+    <li><strong>Behind the screen:</strong> a monitor-arm clamp + the arm&rsquo;s rear travel needs ~4&ndash;6&Prime; of clearance behind the desk&rsquo;s back edge.</li>
+    <li><strong>Viewing distance:</strong> a 40&Prime; ultrawide wants <strong>~31&ndash;39&Prime; (80&ndash;100&nbsp;cm)</strong> eye-to-screen to keep head rotation inside a comfortable &plusmn;15&ndash;30&deg; cone. A 30&Prime; top gets you ~31&ndash;33&Prime;; a 36&Prime; top gets you the ideal 35&ndash;39&Prime;.</li>
+    <li><strong>Keyboard zone:</strong> 4&ndash;8&Prime; in front for hands/wrists.</li>
+  </ul>
+  <p><strong>Net:</strong> 30&Prime; deep is the floor, 36&Prime; is more comfortable for an ultrawide. This single spec eliminates several otherwise-attractive desks &mdash; most notably the <strong>Secretlab MAGNUS Evo at 25.2&Prime;</strong> and the standard MAGNUS Pro at 27.6&Prime; (the <strong>Pro XL at 31.5&Prime;</strong> clears it).</p>
+</section>
+
+<hr>
+
+<!-- ── Part 2: Physics ── -->
+<section id="physics">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--brass)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 2 &mdash; The Physics of Standing-Height Wobble
+  </h2>
+  <p>Understanding <em>why</em> desks wobble at height is what lets you cut through marketing.</p>
+
+  <h3>It&rsquo;s a lever-arm problem</h3>
+  <p>Raise the desk and you lengthen the moment arm between the floor and the work surface. A tiny horizontal nudge at the base is <strong>amplified</strong> at the top: ~0.5&nbsp;mm of play down low can become 2&ndash;3&nbsp;mm of sway at the surface. Type on the front edge at full height and you&rsquo;re feeding a rotational force into a tall lever.</p>
+
+  <h3>2-stage vs. 3-stage legs</h3>
+  <ul>
+    <li><strong>2-stage legs</strong> (two telescoping segments, one overlap zone) are nearly fully extended at 46&Prime;+, leaving minimal segment overlap &mdash; that&rsquo;s where flex creeps in. (Uplift V2, FlexiSpot E7 standard, Fully Jarvis are 2-stage.)</li>
+    <li><strong>3-stage legs</strong> (three segments, two overlap zones) keep more &ldquo;locked-in&rdquo; overlap at every joint at full height. Testing repeatedly shows 3-stage frames cut lateral deflection by <strong>~50&ndash;70%</strong> versus 2-stage at maximum extension. (Desky Dual, FlexiSpot E7L, iMovR Lander are 3-stage.)</li>
+  </ul>
+  <p>If you&rsquo;re tall enough to use the top of the height range (&ge;46&Prime;+), a 3-stage frame is a measurable advantage.</p>
+
+  <h3>Crossbars, feet, and the two directions of sway</h3>
+  <ul>
+    <li>A <strong>low, structural crossbar</strong> triangulates the two legs into one rigid unit &mdash; worth roughly a <strong>30%</strong> wobble reduction. Verify it&rsquo;s structural, not a cosmetic strip.</li>
+    <li><strong>Front-to-back rocking is usually worse than side-to-side sway</strong>, because edge loads create a tipping moment. Wide, formed-steel or molded feet that keep full floor contact matter more than people expect.</li>
+    <li><strong>Synchronized dual motors</strong> prevent &ldquo;racking&rdquo; (one leg leading the other), which otherwise introduces torsional stress.</li>
+  </ul>
+
+  <h3>Monitor arms are force multipliers</h3>
+  <p>A 10&nbsp;kg display 30&nbsp;cm forward of the clamp creates a bending moment equivalent to <strong>30&ndash;50&nbsp;kg of centered static load</strong>. Two arms double the cantilevered loads. And the arm itself is a lever pointing <em>up</em>: a 2&nbsp;mm desk wobble becomes <strong>5&ndash;8&nbsp;mm of visible screen bounce</strong> at the panel. This is why a desk that feels fine bare can feel unstable once your ultrawide and portrait monitor are hanging off arms &mdash; and why arm placement (close to the legs, not the edges) is part of the stability solution.</p>
+</section>
+
+<hr>
+
+<!-- ── Part 3: Desk Field ── -->
+<section id="desks">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 3 &mdash; The Desk Field (frames, measured)
+  </h2>
+  <p>Below, the contenders that can plausibly take a 72&times;30 top and this load, with current pricing, the stability data that exists, and the honest watch-outs. <strong>Capacity reality check for this rig:</strong> 40&Prime; ultrawide (~20&nbsp;lb) + 27&Prime; portrait (~12&nbsp;lb) + two arms (~8&ndash;10&nbsp;lb) + keyboard/dock (~5&nbsp;lb) &asymp; <strong>45&ndash;55&nbsp;lb of equipment</strong>. Add a PC tower on the desk and you might hit 75&ndash;85&nbsp;lb. So a 265-lb desk is <em>fine on paper</em> &mdash; the capacity worry is about long-term motor strain and headroom, not snapping in half.</p>
+
+  <h3>FlexiSpot E7 Pro &mdash; best stability-per-dollar</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="FlexiSpot E7 Pro specs">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all &rarr;</div>
+    <table>
+      <thead><tr><th>Spec</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Spec">Price (frame)</td><td data-label="Value">~$479&ndash;$549; configured 72&times;30 ~$600&ndash;$750</td></tr>
+        <tr><td data-label="Spec">Top sizes</td><td data-label="Value">60&times;30, 72&times;30 and others</td></tr>
+        <tr><td data-label="Spec">Frame</td><td data-label="Value">C-frame (no knee crossbar), dual motor, 3-stage option</td></tr>
+        <tr><td data-label="Spec">Capacity</td><td data-label="Value"><strong>440 lbs</strong></td></tr>
+        <tr><td data-label="Spec">Height range</td><td data-label="Value">25&Prime;&ndash;50.6&Prime;</td></tr>
+        <tr><td data-label="Spec">Stability</td><td data-label="Value">&lt;4&nbsp;mm deflection reported at height with dual monitors; owners report &ldquo;rock solid even at full height&rdquo; with dual 32&Prime; + portrait</td></tr>
+        <tr><td data-label="Spec">Warranty</td><td data-label="Value"><strong>15 yr</strong> frame/motor/electronics; 5 yr bamboo top</td></tr>
+        <tr><td data-label="Spec">Watch-out</td><td data-label="Value">Grommet holes not pre-drilled on chipboard tops; verify 3-stage vs 2-stage on the exact SKU</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The E7 Pro is the value sweet spot: the highest capacity in the mainstream tier, a C-frame that keeps your knees clear, and a 15-year warranty. For this specific load it&rsquo;s the pick I&rsquo;d make first.</p>
+
+  <h3>Desky Dual &mdash; most stable in 2026 testing</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Desky Dual specs">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all &rarr;</div>
+    <table>
+      <thead><tr><th>Spec</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Spec">Price (frame)</td><td data-label="Value">~$529; configured hardwood 72&times;30 ~$700&ndash;$950</td></tr>
+        <tr><td data-label="Spec">Top sizes</td><td data-label="Value">43&ndash;95&Prime; wide, up to 39.4&Prime; deep (72&times;30 easy)</td></tr>
+        <tr><td data-label="Spec">Frame</td><td data-label="Value">Cold-rolled steel, <strong>dual 3-stage legs</strong>, ultra-wide feet, anti-collision</td></tr>
+        <tr><td data-label="Spec">Capacity</td><td data-label="Value">308.6 lbs (140 kg)</td></tr>
+        <tr><td data-label="Spec">Height range</td><td data-label="Value">23.6&Prime;&ndash;49.2&Prime; (excellent range)</td></tr>
+        <tr><td data-label="Spec">Stability</td><td data-label="Value"><strong>#1 in the 2026 max-height wobble test: 2.1&nbsp;mm deflection</strong> at 125&nbsp;cm under 30&nbsp;kg load (sub-4&nbsp;mm is the &ldquo;stable for multi-monitor&rdquo; threshold)</td></tr>
+        <tr><td data-label="Spec">Warranty</td><td data-label="Value">10 yr structural + motors</td></tr>
+        <tr><td data-label="Spec">Watch-out</td><td data-label="Value">Newer brand (shorter service track record); hardwood top is an upsell that also adds useful vibration damping</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>If pure measured stability is your priority and you don&rsquo;t mind a less-established brand, the Desky Dual is the data-backed champion here.</p>
+
+  <h3>Uplift V2 / V2-Commercial &mdash; the safe default (with an asterisk)</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Uplift V2 specs">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all &rarr;</div>
+    <table>
+      <thead><tr><th>Spec</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Spec">Price</td><td data-label="Value">Frame ~$800 (Commercial); configured 72&times;30 ~$700&ndash;$900</td></tr>
+        <tr><td data-label="Spec">Top sizes</td><td data-label="Value">42&ndash;80&Prime; wide; 30&Prime; deep; 20+ finishes</td></tr>
+        <tr><td data-label="Spec">Frame</td><td data-label="Value">2-stage C-frame, dual motor; <strong>lightweight cast feet are the weak point</strong></td></tr>
+        <tr><td data-label="Spec">Capacity</td><td data-label="Value">355 lbs</td></tr>
+        <tr><td data-label="Spec">Stability</td><td data-label="Value">BTOD WobbleMeter <strong>132</strong> at 46&Prime; &mdash; <em>mid-pack</em> (&ldquo;Good to Fair&rdquo;); front-to-back rocking score 45&ndash;46 (&ldquo;Fair to Bad&rdquo;) at full height; better with the optional I-Beam crossbar</td></tr>
+        <tr><td data-label="Spec">Warranty</td><td data-label="Value">~15 yr / lifetime-class frame</td></tr>
+        <tr><td data-label="Spec">Watch-out</td><td data-label="Value">Reviewers split: some call the frame &ldquo;a tank,&rdquo; BTOD&rsquo;s instrumented test ranks it mid-tier; lightweight feet let it &ldquo;walk&rdquo; with wide tops</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>On the disagreement:</strong> the Uplift is genuinely excellent on warranty, finish selection, and resale, and most owners with a single ultrawide are happy. But the claim that it&rsquo;s the <em>most stable</em> frame doesn&rsquo;t survive instrumented testing &mdash; it&rsquo;s good, not best, and front-to-back rocking at full height with heavy dual arms is the specific thing to test in your return window. Worth buying for the ecosystem and warranty; don&rsquo;t buy it <em>expecting</em> to out-stabilize a 3-stage Desky or E7 Pro.</p>
+
+  <h3>Secretlab MAGNUS Pro / Evo &mdash; the magnetic-cable desks</h3>
+  <div class="table-wrap sticky-first" role="region" aria-label="MAGNUS model comparison">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all columns &rarr;</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Spec</th>
+          <th>MAGNUS Evo</th>
+          <th>MAGNUS Pro</th>
+          <th>MAGNUS Pro XL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Spec">Price</td>
+          <td data-label="MAGNUS Evo">~$749</td>
+          <td data-label="MAGNUS Pro">~$988&ndash;$1,099</td>
+          <td data-label="MAGNUS Pro XL">~$949&ndash;$1,099</td>
+        </tr>
+        <tr>
+          <td data-label="Spec">Size (W&times;D)</td>
+          <td data-label="MAGNUS Evo">59.2 &times; <strong>25.2&Prime;</strong></td>
+          <td data-label="MAGNUS Pro">59.1 &times; <strong>27.6&Prime;</strong></td>
+          <td data-label="MAGNUS Pro XL">70 &times; <strong>31.5&Prime;</strong></td>
+        </tr>
+        <tr>
+          <td data-label="Spec">Capacity</td>
+          <td data-label="MAGNUS Evo">265 lbs</td>
+          <td data-label="MAGNUS Pro">265 lbs</td>
+          <td data-label="MAGNUS Pro XL">265 lbs</td>
+        </tr>
+        <tr>
+          <td data-label="Spec">Cable mgmt</td>
+          <td data-label="MAGNUS Evo">Native magnetic tray + power column</td>
+          <td data-label="MAGNUS Pro">Same</td>
+          <td data-label="MAGNUS Pro XL">Same</td>
+        </tr>
+        <tr>
+          <td data-label="Spec">Stability</td>
+          <td data-label="MAGNUS Evo">Minimal wobble for the tier (2-leg, no crossbar)</td>
+          <td data-label="MAGNUS Pro">Good</td>
+          <td data-label="MAGNUS Pro XL">Good</td>
+        </tr>
+        <tr>
+          <td data-label="Spec">Warranty</td>
+          <td data-label="MAGNUS Evo">5 yr</td>
+          <td data-label="MAGNUS Pro">5 yr</td>
+          <td data-label="MAGNUS Pro XL">5 yr</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The MAGNUS line&rsquo;s signature is a genuinely slick <strong>magnetic cable tray + integrated power column</strong> (one cord to the desk). The catch for <em>this</em> setup is <strong>depth</strong>: only the <strong>Pro XL (31.5&Prime;)</strong> is deep enough for an ultrawide on an arm; the Evo (25.2&Prime;) and standard Pro (27.6&Prime;) are too shallow. The 5-year warranty also trails the 10&ndash;15 year frames above. Buy the XL only if the magnetic ecosystem is a must-have.</p>
+
+  <h3>Ergonofis Sway / Alive &mdash; design-first</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Ergonofis Sway specs">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all &rarr;</div>
+    <table>
+      <thead><tr><th>Spec</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Spec">Price</td><td data-label="Value">Sway 30&times;72: ~$1,995 (cherry/maple) &rarr; ~$2,495 (walnut); Alive live-edge higher</td></tr>
+        <tr><td data-label="Spec">Capacity</td><td data-label="Value"><strong>360 lbs</strong> (best in this group)</td></tr>
+        <tr><td data-label="Spec">Frame</td><td data-label="Value">Dual quiet motor, handcrafted in Canada; no wobble reported in reviews</td></tr>
+        <tr><td data-label="Spec">Cable mgmt</td><td data-label="Value">Integrated routing + free cable net; optional power/cable solution (~$215)</td></tr>
+        <tr><td data-label="Spec">Warranty</td><td data-label="Value">10 yr frame / 5 yr motor / 3 yr surface</td></tr>
+        <tr><td data-label="Spec">Watch-out</td><td data-label="Value">Most expensive here; solid wood moves slightly with humidity; you pay for craft, not extra stability</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Genuinely beautiful solid-wood desks with the highest capacity and a strong warranty. Choose only if aesthetics/craft outweigh ~$1,200 over a Desky/E7 Pro that match or beat it on stability.</p>
+
+  <h3>Quick &ldquo;don&rsquo;t bother (for this load)&rdquo; list</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Desks to skip for this setup">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all &rarr;</div>
+    <table>
+      <thead><tr><th>Desk</th><th>Why not, for this rig</th></tr></thead>
+      <tbody class="skip-list">
+        <tr><td data-label="Desk">Fully Jarvis</td><td data-label="Why not">Advertised 350 lb but motor-supplier rating ~281 lb; instrumented + owner reports show it gets &ldquo;very wobbly&rdquo; above 40&Prime; &mdash; wrong frame for heavy dual arms at height.</td></tr>
+        <tr><td data-label="Desk">Autonomous SmartDesk Core</td><td data-label="Why not">Single-motor 2-stage, ~250&ndash;265 lb, stability falls off near 48&Prime;. Fine for a light single-monitor office, not this.</td></tr>
+        <tr><td data-label="Desk">Vari Electric</td><td data-label="Why not">Good T-frame stability but <strong>200&ndash;220 lb capacity</strong> and premium price &mdash; too little headroom for a loaded power-user desk.</td></tr>
+        <tr><td data-label="Desk">Branch Four Leg</td><td data-label="Why not">Interesting 4-motor design and clean look, but <strong>225 lb dynamic</strong> capacity, shallow ~27&ndash;28&Prime; depth, and no integrated cable management; stability claims under-tested.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The field at a glance</h3>
+  <div class="table-wrap sticky-first" role="region" aria-label="Full desk field comparison">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all columns &rarr;</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Price (configured, est.)</th>
+          <th>Max W &times; D</th>
+          <th>Stages / crossbar</th>
+          <th>Capacity</th>
+          <th>Stability (measured / reported)</th>
+          <th>Warranty</th>
+          <th>Verdict for this setup</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Model"><strong>FlexiSpot E7 Pro</strong></td>
+          <td data-label="Price">$600&ndash;$750</td>
+          <td data-label="Max W&times;D">72 &times; 30&Prime;</td>
+          <td data-label="Stages">2/3-stage, C-frame</td>
+          <td data-label="Capacity">440 lb</td>
+          <td data-label="Stability">&lt;4 mm at height (reported)</td>
+          <td data-label="Warranty">15 yr</td>
+          <td data-label="Verdict"><strong>Best value pick</strong></td>
+        </tr>
+        <tr>
+          <td data-label="Model"><strong>Desky Dual</strong></td>
+          <td data-label="Price">$700&ndash;$950</td>
+          <td data-label="Max W&times;D">up to 95 &times; 39&Prime;</td>
+          <td data-label="Stages">3-stage, wide feet</td>
+          <td data-label="Capacity">308 lb</td>
+          <td data-label="Stability"><strong>2.1 mm (test winner)</strong></td>
+          <td data-label="Warranty">10 yr</td>
+          <td data-label="Verdict"><strong>Most stable measured</strong></td>
+        </tr>
+        <tr>
+          <td data-label="Model"><strong>Uplift V2 / Commercial</strong></td>
+          <td data-label="Price">$700&ndash;$900</td>
+          <td data-label="Max W&times;D">80 &times; 30&Prime;</td>
+          <td data-label="Stages">2-stage, opt. I-beam</td>
+          <td data-label="Capacity">355 lb</td>
+          <td data-label="Stability">WM 132, mid-pack</td>
+          <td data-label="Warranty">~15 yr</td>
+          <td data-label="Verdict">Safe default; not the stability king</td>
+        </tr>
+        <tr>
+          <td data-label="Model"><strong>Secretlab MAGNUS Pro XL</strong></td>
+          <td data-label="Price">$949&ndash;$1,099</td>
+          <td data-label="Max W&times;D">70 &times; 31.5&Prime;</td>
+          <td data-label="Stages">2-leg, no crossbar</td>
+          <td data-label="Capacity">265 lb</td>
+          <td data-label="Stability">Good; minimal wobble</td>
+          <td data-label="Warranty">5 yr</td>
+          <td data-label="Verdict">Only if you want magnetic cables</td>
+        </tr>
+        <tr>
+          <td data-label="Model"><strong>Ergonofis Sway</strong></td>
+          <td data-label="Price">$1,995&ndash;$2,495</td>
+          <td data-label="Max W&times;D">30 &times; 72&Prime;</td>
+          <td data-label="Stages">dual motor</td>
+          <td data-label="Capacity">360 lb</td>
+          <td data-label="Stability">Excellent (reported)</td>
+          <td data-label="Warranty">10 yr</td>
+          <td data-label="Verdict">Design-first, budget-secondary</td>
+        </tr>
+        <tr>
+          <td data-label="Model"><strong>iMovR Lander</strong></td>
+          <td data-label="Price">custom (premium)</td>
+          <td data-label="Max W&times;D">41&ndash;95&Prime; wide</td>
+          <td data-label="Stages">3-stage</td>
+          <td data-label="Capacity">360&ndash;550 lb</td>
+          <td data-label="Stability">Top-3 ranked</td>
+          <td data-label="Warranty">varies</td>
+          <td data-label="Verdict">Premium / very heavy loads</td>
+        </tr>
+        <tr>
+          <td data-label="Model">Fully Jarvis</td>
+          <td data-label="Price">$560&ndash;$650</td>
+          <td data-label="Max W&times;D">72 &times; 30&Prime;</td>
+          <td data-label="Stages">2-stage</td>
+          <td data-label="Capacity">281 lb real</td>
+          <td data-label="Stability">Wobbly &gt;40&Prime;</td>
+          <td data-label="Warranty">15 yr</td>
+          <td data-label="Verdict">Skip for this load</td>
+        </tr>
+        <tr>
+          <td data-label="Model">Autonomous Core</td>
+          <td data-label="Price">~$499</td>
+          <td data-label="Max W&times;D">70.5 &times; 30&Prime;</td>
+          <td data-label="Stages">single-motor 2-stage</td>
+          <td data-label="Capacity">250&ndash;265 lb</td>
+          <td data-label="Stability">Weak at height</td>
+          <td data-label="Warranty">std</td>
+          <td data-label="Verdict">Skip</td>
+        </tr>
+        <tr>
+          <td data-label="Model">Vari Electric</td>
+          <td data-label="Price">~$1,200</td>
+          <td data-label="Max W&times;D">60 &times; 30&Prime;</td>
+          <td data-label="Stages">3-stage T</td>
+          <td data-label="Capacity">200&ndash;220 lb</td>
+          <td data-label="Stability">Good but low cap</td>
+          <td data-label="Warranty">lifetime</td>
+          <td data-label="Verdict">Skip (headroom)</td>
+        </tr>
+        <tr>
+          <td data-label="Model">Branch Four Leg</td>
+          <td data-label="Price">~$1,000</td>
+          <td data-label="Max W&times;D">~27&ndash;28&Prime; deep</td>
+          <td data-label="Stages">4-motor</td>
+          <td data-label="Capacity">225 dyn lb</td>
+          <td data-label="Stability">Under-tested</td>
+          <td data-label="Warranty">10 yr</td>
+          <td data-label="Verdict">Skip (depth/cap)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr>
+
+<!-- ── Part 4: Monitor Arms ── -->
+<section id="arms">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--brass)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 4 &mdash; Monitor Arms (as important as the desk)
+  </h2>
+  <p>For a 40&Prime; ultrawide + a portrait 27&Prime;, <strong>two independent single arms beat one dual-pole arm.</strong> Two clamps distribute the load across two mounting points and let you position each screen independently; a single pole concentrates ~30+ lb of cantilevered leverage on one clamp and sags/wobbles more over time.</p>
+
+  <h3>Arm for the 40&Prime; ultrawide (the heavy one)</h3>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Ultrawide monitor arm options">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all columns &rarr;</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Arm</th>
+          <th>Rating</th>
+          <th>VESA</th>
+          <th>Reach</th>
+          <th>Price</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Arm"><strong><a href="https://www.ergotron.com/en-us/products/product-details/45-475" target="_blank" rel="noopener">Ergotron HX</a></strong> (45-475)</td>
+          <td data-label="Rating">20&ndash;42 lb</td>
+          <td data-label="VESA">up to 200&times;200</td>
+          <td data-label="Reach">~23.6&Prime;</td>
+          <td data-label="Price">~$290&ndash;$400</td>
+          <td data-label="Notes">Gold standard; proven with 38&ndash;40&Prime; ultrawides; deep clamp</td>
+        </tr>
+        <tr>
+          <td data-label="Arm"><a href="https://vivo-us.com/products/stand-v101g1" target="_blank" rel="noopener">VIVO V101G1</a></td>
+          <td data-label="Rating">up to 33 lb</td>
+          <td data-label="VESA">75/100</td>
+          <td data-label="Reach">~23&Prime;</td>
+          <td data-label="Price">~$180&ndash;$220</td>
+          <td data-label="Notes">Pneumatic, curved-screen friendly; best value</td>
+        </tr>
+        <tr>
+          <td data-label="Arm">Hexcal Heavy Duty</td>
+          <td data-label="Rating">up to 48 lb</td>
+          <td data-label="VESA">75/100</td>
+          <td data-label="Reach">~25&Prime;</td>
+          <td data-label="Price">~$220&ndash;$280</td>
+          <td data-label="Notes">Extreme headroom; less reviewed</td>
+        </tr>
+        <tr>
+          <td data-label="Arm">Secretlab MAGNUS Heavy Duty</td>
+          <td data-label="Rating">up to 35 lb</td>
+          <td data-label="VESA">75/100</td>
+          <td data-label="Reach">~24&Prime;</td>
+          <td data-label="Price">~$349&ndash;$399</td>
+          <td data-label="Notes">Premium; pairs with MAGNUS desks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Pick:</strong> Ergotron HX for maximum stability and proven ultrawide support; VIVO V101G1 if you want 90% of it for half the price.</p>
+
+  <h3>Arm for the 27&Prime; portrait</h3>
+  <p>Any arm with <strong>360&deg; rotation</strong> and <strong>&ge;18&nbsp;lb</strong> capacity works; the portrait 27&Prime; only uses ~9&ndash;13&nbsp;lb. Good options: a second <strong>VIVO V101G1</strong> (matching hardware simplifies things), the <strong><a href="https://www.amazon.com/North-Bayou-Monitor-Computer-19-8lbs/dp/B08CXNR4QY" target="_blank" rel="noopener">North Bayou H100</a></strong> (~$80&ndash;$120, lighter-duty), or an <strong>Ergotron LX</strong> if you want to stay all-Ergotron.</p>
+
+  <h3>Fit details that bite people</h3>
+  <ul>
+    <li><strong>Clamp depth &amp; desk:</strong> most clamps want ~2&ndash;2.5&Prime; of under-desk access; mounting two arms across a 30&Prime;-deep back edge is fine, but measure. <strong>Grommet mounts are more rigid than C-clamps</strong> for a standing desk if your top can take a hole.</li>
+    <li><strong>VESA:</strong> the LG 40WP95C and Dell U4025QW are native VESA 100&times;100 &mdash; no adapter. Some curved ultrawides need a ~$15&ndash;30 VESA adapter bracket; verify your exact model has four 100&times;100 holes.</li>
+    <li><strong>Place arms near the legs, not the desk edges</strong> &mdash; this is free stability (see the physics section).</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ── Part 5: Cable Management ── -->
+<section id="cables">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 5 &mdash; Cable Management (and the magnetic-desk myth)
+  </h2>
+  <p>Secretlab&rsquo;s magnetic tray ecosystem is the marquee feature of the MAGNUS desks &mdash; and it&rsquo;s genuinely nice (full-length magnetic tray, magnetic sheaths, integrated power column). But it&rsquo;s <strong>proprietary and replaceable</strong>, and you can get ~90% of it on <em>any</em> steel-frame desk for $30&ndash;$60:</p>
+  <div class="table-wrap card-stack-mobile" role="region" aria-label="Cable management options comparison">
+    <div class="scroll-hint" aria-hidden="true">scroll to see all columns &rarr;</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>What it does</th>
+          <th>Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Approach">Integrated arm channels (Ergotron/VIVO)</td>
+          <td data-label="What it does">Routes cable along the arm</td>
+          <td data-label="Cost">included</td>
+        </tr>
+        <tr>
+          <td data-label="Approach"><strong>Magnetic organizing channel</strong> (UPLIFT/JOYROOM)</td>
+          <td data-label="What it does">Vertical run that moves with desk height</td>
+          <td data-label="Cost">~$20&ndash;$29</td>
+        </tr>
+        <tr>
+          <td data-label="Approach">Magnetic clips (neodymium)</td>
+          <td data-label="What it does">Anchor display/USB cables to the steel frame</td>
+          <td data-label="Cost">~$15&ndash;$25 / pack</td>
+        </tr>
+        <tr>
+          <td data-label="Approach"><a href="https://www.mockett.com/grommets-wire-management/wm39-40-set.html" target="_blank" rel="noopener">Under-desk spine + tray</a> (Mockett/Mount-It/Vari)</td>
+          <td data-label="What it does">Hides power + video, flexes with height</td>
+          <td data-label="Cost">~$35&ndash;$120</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Verdict:</strong> a $600 E7 Pro + ~$50 of magnetic clips/channel + an under-desk tray gives you a cleaner, more flexible cable setup than a $749 Evo &mdash; with better depth and stability. Buy the magnetic <em>desk</em> only if you value the all-in-one industrial design for its own sake (and then buy the <strong>Pro XL</strong> for depth).</p>
+</section>
+
+<hr>
+
+<!-- ── Part 6: Who Should Buy ── -->
+<section id="who">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--brass)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 6 &mdash; Who Should Buy This, and Who Shouldn&rsquo;t
+  </h2>
+
+  <h3>Buy a quality 72&times;30 sit-stand for this rig if you&hellip;</h3>
+  <ul>
+    <li>stand 6&ndash;8 hrs/day with an ultrawide + secondary monitor (developers, traders/analysts, designers, content creators);</li>
+    <li>are roughly 5&rsquo;8&Prime;&ndash;6&rsquo;4&Prime; (within normal height range), on solid, level flooring;</li>
+    <li>will budget for proper monitor arms (~$350&ndash;$600 for the pair) &mdash; they&rsquo;re not optional at this load;</li>
+    <li>can spend ~$600&ndash;$1,000 on the desk itself for the stability and warranty that this load demands.</li>
+  </ul>
+
+  <h3>Think twice if you&hellip;</h3>
+  <ul>
+    <li>have <strong>&lt;60&Prime; of usable width</strong> &mdash; a curved ultrawide alone may serve you better than a cramped dual setup;</li>
+    <li>are on <strong>deep carpet or a springy/raised floor</strong> &mdash; leveling and wobble control get very hard; fix the floor first;</li>
+    <li>are on a <strong>&lt;$600 all-in budget</strong> &mdash; entry-level single-motor 2-stage frames wobble noticeably with heavy dual arms; save up rather than fight it;</li>
+    <li>are <strong>over ~6&rsquo;6&Prime;</strong> and need 48&Prime;+ &mdash; most frames top out near 46&ndash;47&Prime;; look at 3-stage or commercial/custom (iMovR Lander).</li>
+  </ul>
+
+  <h3>Don&rsquo;t bother with a standing frame if you&hellip;</h3>
+  <ul>
+    <li>run a <strong>single light monitor on a tight budget</strong> &mdash; a fixed-height or cheap desk is fine;</li>
+    <li>need <strong>&gt;300&nbsp;lb</strong> of static load &mdash; go fixed-height workbench or industrial;</li>
+    <li>have medical contraindications to prolonged standing (severe venous issues, CHF, certain back conditions) &mdash; check with a clinician before committing to all-day standing.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ── Part 7: Dialing Out Wobble ── -->
+<section id="dialing">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Part 7 &mdash; Dialing Out Wobble After You Buy
+  </h2>
+  <p>Owners consistently report these moves matter more than the brand badge:</p>
+  <ol>
+    <li><strong>Level it properly.</strong> Bubble-level the top; adjust all feet to firm floor contact; shim if the floor is off by &gt;0.5&Prime;.</li>
+    <li><strong>Mount arms near the legs</strong>, within ~6&ndash;8&Prime; of a support column &mdash; minimizes the lever effect.</li>
+    <li><strong>Don&rsquo;t max the height.</strong> Standing at ~44&ndash;45&Prime; instead of full 47&Prime;+ noticeably reduces wobble for most people while staying ergonomic.</li>
+    <li><strong>Leave cable slack</strong> (~4&ndash;8&Prime;) at full height so cables don&rsquo;t tug the monitors into micro-vibration.</li>
+    <li><strong>Re-torque quarterly.</strong> Loose fasteners account for an estimated 30&ndash;40% of &ldquo;my desk got wobblier over time.&rdquo;</li>
+    <li><strong>If still wobbly,</strong> a clamp-on stabilizer/anti-tip bar (e.g., <a href="https://www.amazon.com/VIVO-Universal-Stabilizer-Bracket-DESK-STB01B/dp/B07NP4WN68" target="_blank" rel="noopener">VIVO, ~$150</a>) or the manufacturer&rsquo;s crossbar/I-beam upgrade is a cheap retrofit.</li>
+  </ol>
+</section>
+
+<hr>
+
+<!-- ── Caveats ── -->
+<section id="caveats">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--brass)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Caveats &amp; Uncertainty
+  </h2>
+  <ul>
+    <li><strong>Prices move weekly.</strong> Standing-desk brands run near-constant sales; the figures here are June 2026 US estimates. Verify at checkout, and watch for frame-only vs. configured pricing.</li>
+    <li><strong>Stability numbers aren&rsquo;t perfectly comparable.</strong> WobbleMeter scores, millimeter-deflection tests, and subjective reviews use different loads, heights, and methods. Treat cross-brand stability as directional. The Desky &ldquo;2.1&nbsp;mm&rdquo; win and the Uplift &ldquo;WM 132 mid-pack&rdquo; result come from <em>different</em> test rigs.</li>
+    <li><strong>Capacity worry is mostly about headroom, not failure.</strong> Your equipment load (~45&ndash;55&nbsp;lb, more with a tower) is well under every desk listed; the reason to prefer 350&ndash;440&nbsp;lb frames is long-term motor life and stability margin, not a snapping hazard.</li>
+    <li><strong>Reviewers genuinely disagree on the Uplift V2.</strong> It remains a strong, safe buy; it is not the measured stability leader. Use your return window to test front-to-back rocking with your actual monitors and arms.</li>
+    <li><strong>Newer brands carry service risk.</strong> Desky&rsquo;s test-winning stability is real, but its 10-year warranty is only as good as the company behind it; weigh that against the established Uplift/FlexiSpot service networks.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ── Sources ── -->
+<section id="sources" class="sources-section">
+  <h2>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true" fill="var(--barn)"><polygon points="12,2 13.8,8.2 20,8.2 14.9,12 16.7,18.2 12,14.8 7.3,18.2 9.1,12 4,8.2 10.2,8.2"/></svg>
+    Sources
+  </h2>
+
+  <h3>Desk frames &amp; stability testing</h3>
+  <ul>
+    <li><a href="https://www.btod.com/blog/most-stable-standing-desks/" target="_blank" rel="noopener">BTOD &mdash; Most Stable Standing Desks</a></li>
+    <li><a href="https://www.btod.com/blog/stability-test-upliftdesk-v2/" target="_blank" rel="noopener">BTOD &mdash; Uplift V2 Stability/WobbleMeter Test</a></li>
+    <li><a href="https://www.btod.com/blog/stability-test-uplift-v2-commerical/" target="_blank" rel="noopener">BTOD &mdash; Uplift V2 Commercial Stability Test</a></li>
+    <li><a href="https://www.btod.com/blog/fully-jarvis-desk-review/" target="_blank" rel="noopener">BTOD &mdash; Fully Jarvis Review</a></li>
+    <li><a href="https://www.btod.com/blog/monitor-arm-problems/" target="_blank" rel="noopener">BTOD &mdash; Monitor Arm Problems &amp; Compatibility</a></li>
+    <li><a href="https://www.thecuriouslycreative.com/we-tested-10-standing-desks-at-maximum-height-for-wobble-2026-desky-came-1/" target="_blank" rel="noopener">The Curiously Creative &mdash; We Tested 10 Standing Desks at Max Height for Wobble (2026)</a></li>
+    <li><a href="https://www.workwhilewalking.com/uplift-v2-standing-desk-workstation-review" target="_blank" rel="noopener">Work While Walking &mdash; Uplift V2 Commercial Review</a></li>
+    <li><a href="https://standingdeskpicks.com/flexispot-standing-desk-vs-uplift-v2-vs-vari-electric-best-standing-desks-in-2026/" target="_blank" rel="noopener">Standing Desk Picks &mdash; FlexiSpot vs Uplift vs Vari 2026</a></li>
+    <li><a href="https://standingdeskpicks.com/uplift-v2-standing-desk-review-2026-is-it-still-the-best-choice/" target="_blank" rel="noopener">Standing Desk Picks &mdash; Uplift V2 2026 Review</a></li>
+    <li><a href="https://www.techradar.com/news/best-standing-desk" target="_blank" rel="noopener">TechRadar &mdash; Best Standing Desks 2026</a></li>
+    <li><a href="https://www.tomsguide.com/best-picks/best-standing-desks" target="_blank" rel="noopener">Tom&rsquo;s Guide &mdash; Best Standing Desks 2026</a></li>
+  </ul>
+
+  <h3>Manufacturer / product pages</h3>
+  <ul>
+    <li><a href="https://www.upliftdesk.com/2-leg-standing-desk-frame/" target="_blank" rel="noopener">UPLIFT &mdash; V2 Standing Desk Frame</a> &middot; <a href="https://www.upliftdesk.com/warranty/" target="_blank" rel="noopener">Warranty</a> &middot; <a href="https://www.upliftdesk.com/desk-accessories/wire-management/" target="_blank" rel="noopener">Wire Management</a></li>
+    <li><a href="https://www.flexispot.com/flexispot-e7-family" target="_blank" rel="noopener">FlexiSpot &mdash; E7 Family</a> &middot; <a href="https://smartofficeguide.com/flexispot-e7-pro-review/" target="_blank" rel="noopener">E7 Pro Review (SmartOfficeGuide)</a> &middot; <a href="https://www.remoteofficeguy.com/flexispot-e7-review/" target="_blank" rel="noopener">E7 Review (Remote Office Guy)</a></li>
+    <li><a href="https://desky.com/products/dual-sit-stand-desk-frame" target="_blank" rel="noopener">Desky &mdash; Dual Sit-Stand Frame</a> &middot; <a href="https://yourhealthmagazine.net/article/reviews/desky-dual-standing-desk-review-best-home-office-upgrade-2026/" target="_blank" rel="noopener">Desky Dual Review 2026</a> &middot; <a href="https://desky.com/products/desky-magnetic-cable-management" target="_blank" rel="noopener">Desky Magnetic Cable Management</a></li>
+    <li><a href="https://secretlab.co/products/magnus-pro" target="_blank" rel="noopener">Secretlab &mdash; MAGNUS Pro</a> &middot; <a href="https://secretlab.co/products/magnus-evo" target="_blank" rel="noopener">MAGNUS Evo</a> &middot; <a href="https://secretlab.co/products/magnetic-cable-sheath" target="_blank" rel="noopener">Magnetic Cable Sheath</a> &middot; <a href="https://secretlab.co/products/cable-management-bundle" target="_blank" rel="noopener">Cable Management Bundle</a></li>
+    <li><a href="https://www.notebookcheck.net/Secretlab-MAGNUS-Pro-XL-Review-Height-adjustable-desk-with-integrated-power-supply.1049694.0.html" target="_blank" rel="noopener">Secretlab MAGNUS Pro XL Review &mdash; Notebookcheck</a> &middot; <a href="https://www.pcgamer.com/hardware/gaming-desks/secretlab-magnus-evo-review/" target="_blank" rel="noopener">MAGNUS Evo Review &mdash; PC Gamer</a> &middot; <a href="https://www.tomsguide.com/home-office/secretlab-magnus-pro-review" target="_blank" rel="noopener">MAGNUS Pro Review &mdash; Tom&rsquo;s Guide</a></li>
+    <li><a href="https://ergonofis.com/products/sway-standing-desk" target="_blank" rel="noopener">Ergonofis &mdash; Sway</a> &middot; <a href="https://ergonofis.com/products/alive-standing-desk" target="_blank" rel="noopener">Alive</a> &middot; <a href="https://support.ergonofis.com/hc/en-us/articles/14090909446939-How-much-weight-can-the-Ergonofis-desks-support" target="_blank" rel="noopener">Weight Capacity FAQ</a> &middot; <a href="https://www.techradar.com/reviews/ergonofis-sway-standing-desk" target="_blank" rel="noopener">Sway Review &mdash; TechRadar</a></li>
+    <li><a href="https://www.branchfurniture.com/products/four-leg-standing-desk" target="_blank" rel="noopener">Branch &mdash; Four Leg Standing Desk</a> &middot; <a href="https://www.techradar.com/pro/branch-four-leg-standing-desk-review" target="_blank" rel="noopener">Review &mdash; TechRadar</a></li>
+    <li><a href="https://store.hermanmiller.com/standing-desks/jarvis-bamboo-standing-desk/2542428.html" target="_blank" rel="noopener">Fully Jarvis Bamboo &mdash; Herman Miller</a> &middot; <a href="https://www.techradar.com/reviews/fully-jarvis-standing-desk-review" target="_blank" rel="noopener">Review &mdash; TechRadar</a></li>
+    <li><a href="https://www.vari.com/electric-standing-desk-60x30/FD-ESD6030.html" target="_blank" rel="noopener">Vari &mdash; Electric Standing Desk 60&times;30</a></li>
+    <li><a href="https://www.autonomous.ai/standing-desks/smartdesk-2-business" target="_blank" rel="noopener">Autonomous &mdash; SmartDesk</a></li>
+    <li><a href="https://www.imovr.com/lander-standing-desk-workstation.html" target="_blank" rel="noopener">iMovR &mdash; Lander Standing Desk</a></li>
+  </ul>
+
+  <h3>Monitor arms &amp; mounting</h3>
+  <ul>
+    <li><a href="https://www.pcworld.com/article/2000722/best-monitor-arms.html" target="_blank" rel="noopener">PCWorld &mdash; Best Monitor Arms 2026</a></li>
+    <li><a href="https://www.ergotron.com/en-us/products/product-details/45-475" target="_blank" rel="noopener">Ergotron HX (45-475) &mdash; Manufacturer</a></li>
+    <li><a href="https://sourceit.com.sg/blogs/news/ergotron-lx-vs-hx-desk-monitor-arm-choosing-the-right-fit-for-your-workspace" target="_blank" rel="noopener">Ergotron LX vs HX &mdash; SourceIT</a></li>
+    <li><a href="https://vivo-us.com/products/stand-v101g1" target="_blank" rel="noopener">VIVO V101G1</a> &middot; <a href="https://vivo-us.com/products/stand-v202q" target="_blank" rel="noopener">VIVO V202Q (dual)</a></li>
+    <li><a href="https://mountup.com/products/dual-monitor-ultrawide-desk-mount-for-17-42-monitors-mu7012" target="_blank" rel="noopener">MOUNTUP MU7012 Dual Ultrawide</a></li>
+    <li><a href="https://www.amazon.com/North-Bayou-Monitor-Computer-19-8lbs/dp/B08CXNR4QY" target="_blank" rel="noopener">North Bayou H100</a> &middot; <a href="https://www.amazon.com/NB-North-Bayou-Capacity-11lbs-35-2lbs/dp/B0BNMZRSJZ" target="_blank" rel="noopener">North Bayou G60</a></li>
+    <li><a href="https://www.gamesradar.com/hardware/tvs-monitors/secretlab-heavy-duty-monitor-arm-review/" target="_blank" rel="noopener">Secretlab MAGNUS Heavy Duty Arm Review &mdash; GamesRadar</a></li>
+    <li><a href="https://monitorarmguide.com/posts/desk-clamp-vs-grommet-vs-wall-mount/" target="_blank" rel="noopener">Clamp vs Grommet vs Wall Mount &mdash; MonitorArmGuide</a></li>
+    <li><a href="https://www.mockett.com/grommets-wire-management/wm39-40-set.html" target="_blank" rel="noopener">Mockett Cable Spine + Tray</a> &middot; <a href="https://www.vari.com/cable-management-tray/FD-ESDCBL.html" target="_blank" rel="noopener">Vari Cable Tray</a></li>
+  </ul>
+
+  <h3>Ergonomics, footprint &amp; wobble physics</h3>
+  <ul>
+    <li><a href="https://www.osha.gov/etools/computer-workstations/components/desks" target="_blank" rel="noopener">OSHA &mdash; Computer Workstations: Desks</a> &middot; <a href="https://www.osha.gov/etools/computer-workstations/components/monitors" target="_blank" rel="noopener">Monitors</a></li>
+    <li><a href="https://eurekaergonomic.com/blogs/eureka-ergonomic-blog/two-stage-three-stage-standing-desk-frame-stability" target="_blank" rel="noopener">Eureka &mdash; 2-Stage vs 3-Stage Frame Stability</a></li>
+    <li><a href="https://eurekaergonomic.com/blogs/eureka-ergonomic-blog/standing-desk-wobble-high-stability" target="_blank" rel="noopener">Eureka &mdash; Standing Desk Wobble at High Height</a></li>
+    <li><a href="https://eurekaergonomic.com/blogs/eureka-ergonomic-blog/standing-desk-stability-crossbar" target="_blank" rel="noopener">Eureka &mdash; Crossbar Stability</a></li>
+    <li><a href="https://eurekaergonomic.com/blogs/eureka-ergonomic-blog/fix-monitor-wobble-multi-screen-setup" target="_blank" rel="noopener">Eureka &mdash; Eliminate Monitor Wobble (Multi-Screen)</a></li>
+    <li><a href="https://eurekaergonomic.com/blogs/eureka-ergonomic-blog/desk-depth-monitor-viewing-distance-ergonomics" target="_blank" rel="noopener">Eureka &mdash; Desk Depth &amp; Monitor Viewing Distance</a></li>
+    <li><a href="https://us.ktcplay.com/blogs/desk-setups/ultrawide-monitor-desk-layout-ergonomics" target="_blank" rel="noopener">KTC &mdash; Ultrawide Monitor Desk Layout &amp; Ergonomics</a></li>
+    <li><a href="https://vvenace.com/blogs/news/portrait-monitors-on-a-standing-desk-vertical-stacks-rotation-torque-and-cable-slack-that-works" target="_blank" rel="noopener">Vvenace &mdash; Portrait Monitors on a Standing Desk (rotation torque, cable slack)</a></li>
+    <li><a href="https://www.firgelliauto.com/blogs/standing-desks/what-s-the-difference-between-single-and-dual-stage-legs-in-a-standing-desk-lift" target="_blank" rel="noopener">FIRGELLI &mdash; Single vs Dual Stage Legs</a></li>
+    <li><a href="https://www.amazon.com/VIVO-Universal-Stabilizer-Bracket-DESK-STB01B/dp/B07NP4WN68" target="_blank" rel="noopener">VIVO Clamp-on Stabilizer Bar</a></li>
+    <li><a href="https://the-gadgeteer.com/2026/05/13/best-magnetic-cable-management-2026/" target="_blank" rel="noopener">The Gadgeteer &mdash; Best Magnetic Cable Management 2026</a></li>
+  </ul>
+</section>
+
+</article>
+</main>
+
+<script src="/assets/report-chat.js" defer data-reports-lab-chat></script>
+
+<script>
+/* Minimal TOC toggle for mobile */
+(function(){
+  var btn = document.getElementById('toc-toggle');
+  var nav = document.getElementById('toc-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    var expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    if (expanded) {
+      nav.setAttribute('hidden', '');
+    } else {
+      nav.removeAttribute('hidden');
+    }
+  });
+  /* Collapse after clicking a TOC link on mobile */
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 680) {
+        nav.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+  /* Show scroll hint fade indicator on wide tables */
+  document.querySelectorAll('.table-wrap').forEach(function(wrap){
+    function check(){
+      if (wrap.scrollWidth > wrap.clientWidth + 4) {
+        wrap.classList.add('has-scroll');
+      } else {
+        wrap.classList.remove('has-scroll');
+      }
+    }
+    check();
+    wrap.addEventListener('scroll', function(){
+      if (wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 8) {
+        wrap.classList.remove('has-scroll');
+      } else {
+        wrap.classList.add('has-scroll');
+      }
+    });
+    window.addEventListener('resize', check);
+  });
+})();
+</script>
+</body>
+</html>

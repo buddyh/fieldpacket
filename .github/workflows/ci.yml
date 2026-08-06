@@ -11,40 +11,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: npm
+
+      - name: Install dev tooling
+        run: npm ci
 
       - name: Shell syntax
-        run: bash -n bin/fieldpacket install.sh
+        run: bash -n install.sh
 
-      - name: JavaScript syntax
-        run: |
-          node --check lib/to_pdf.js
-          node --check workflows/publish-report.js
-          node --check workflows/report-to-pdf.js
-
-      - name: Python syntax
-        run: python3 -m compileall -q lib tests
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Tests
-        run: python3 -m unittest discover -s tests -v
+        run: npm test
 
-      - name: Smoke — init, publish, index, verify
+      - name: Smoke — init, publish, index, verify, serve
         run: |
           set -euo pipefail
           export FIELDPACKET_ROOT="$RUNNER_TEMP/library"
           export PATH="$PWD/bin:$PATH"
+
           fieldpacket init
-          printf '<!doctype html><html><body><h1>Smoke</h1></body></html>' \
-            > "$FIELDPACKET_ROOT/reports/smoke.html"
-          printf '{"slug":"smoke","title":"Smoke Report","subtitle":"","date":"2026-01-01","tags":["ci"],"summary":"s","sources":1,"method":"ci"}' \
-            > "$FIELDPACKET_ROOT/meta/smoke.json"
+          cp examples/carbon-steel-pans/report.html "$FIELDPACKET_ROOT/reports/carbon-steel-pans.html"
+          cp examples/carbon-steel-pans/meta.json   "$FIELDPACKET_ROOT/meta/carbon-steel-pans.json"
           fieldpacket index
-          fieldpacket verify smoke
+          fieldpacket verify carbon-steel-pans
           fieldpacket list
-          grep -q "Smoke Report" "$FIELDPACKET_ROOT/index.html"
+          grep -q "Carbon Steel Pans" "$FIELDPACKET_ROOT/index.html"
+
+          fieldpacket serve 8110 &
+          sleep 2
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8110/)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8110/reports/carbon-steel-pans.html)" = "200"
+
+      - name: Node version guard
+        run: node scripts/check-node-guard.mjs

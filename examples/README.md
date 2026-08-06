@@ -14,9 +14,11 @@ KPI stamp grid, ticket metadata, numbered sticky TOC, comparison matrices,
 estimate-ticket figures with dotted leaders, callouts, and the source audit
 trail — responsive down to 360px, with print CSS and reduced-motion handling.
 
-`library/` holds three real reports (the carbon steel guide plus deep dives on
-enclosed 3D printers and standing desks) laid out as a ready-made library — it
-is what the README previews are rendered from.
+`library/` holds two real reports laid out as a ready-made library — the carbon
+steel buying guide and a deep dive on getting AI coding agents to produce
+non-generic web design (95 sources). It is what the README previews are
+rendered from, and the two show deliberately different report shapes: a
+product-comparison packet and a technical field guide.
 
 ## Load it into a library
 

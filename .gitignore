@@ -1,12 +1,16 @@
-# Published output lives in your library root (FIELDPACKET_ROOT), never in the repo.
-# These entries only catch the case where someone points a library at the checkout.
-reports/
-meta/
-assets/
-index.html
+# Published output lives in your library root (FIELDPACKET_ROOT), never in the
+# repo. These are anchored to the repo root with a leading slash so they only
+# catch someone pointing a library at the checkout — an unanchored pattern would
+# also swallow examples/library/reports and examples/library/meta.
+/reports/
+/meta/
+/pdf/
+/source/
+/index.html
+/index.json
 
-# Rendered artifacts
-*.pdf
+# Rendered artifacts (docs/images are committed previews, so scope this too)
+/*.pdf
 
 # Local environment
 .env

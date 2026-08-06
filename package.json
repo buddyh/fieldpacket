@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Turn deep research into single-file HTML field packets and a self-hosted report library. Agent-driven: no API keys.",
+  "description": "The research-to-report workflow: brief your coding agent, get a deep multi-source research report published as a designed, self-hosted field packet. Agent-driven, no API keys.",
   "bin": {
     "fieldpacket": "./bin/fieldpacket"
   },
@@ -16,13 +16,16 @@
     "node": ">=24"
   },
   "keywords": [
-    "reports",
     "research",
+    "deep-research",
+    "reports",
     "publishing",
     "markdown",
     "static-site",
     "pdf",
-    "cli"
+    "cli",
+    "ai-agents",
+    "claude-code"
   ],
   "license": "MIT",
   "repository": {

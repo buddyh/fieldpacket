@@ -21,8 +21,8 @@ no API keys; your coding-agent session is the engine.
 - Metadata sidecar: `$FIELDPACKET_ROOT/meta/<slug>.json`
 - Library index: `$FIELDPACKET_ROOT/index.html`
 - CLI: `<fieldpacket-dir>/bin/fieldpacket`
-- Index builder: `<fieldpacket-dir>/lib/build_index.py`
-- PDF renderer: `<fieldpacket-dir>/lib/to_pdf.js`
+- Index builder: `<fieldpacket-dir>/src/index.ts`
+- PDF renderer: `<fieldpacket-dir>/src/pdf.ts`
 - Publish workflow: `<fieldpacket-dir>/workflows/publish-report.js`
 - PDF workflow: `<fieldpacket-dir>/workflows/report-to-pdf.js`
 

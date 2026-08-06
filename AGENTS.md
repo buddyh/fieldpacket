@@ -37,8 +37,10 @@ contract is in `skills/fieldpacket/SKILL.md`.
   when the content is correct.
 - **Preserve 100% of the source markdown's substance** — every section, table,
   row, dollar figure, phone number, caveat, and citation, verbatim.
-- **No new dependencies.** The index builder is Python stdlib; the CLI is bash;
-  PDF export uses puppeteer-core only if the user already has it.
+- **No runtime dependencies.** The CLI runs TypeScript directly on Node 24 via
+  native type stripping — no build step. `typescript` and `@types/node` are
+  devDependencies for the typecheck gate only; PDF export uses puppeteer-core
+  only if the user already has it.
 - **No API keys, ever.** If a task seems to need an LLM API, it doesn't — you
   are the LLM.
 
@@ -69,11 +71,15 @@ Do not claim a report is published until step 4 passes.
 ## Verify before you commit
 
 ```bash
-python3 -m unittest discover -s tests   # must pass
-bash -n bin/fieldpacket install.sh      # shell syntax
-node --check lib/to_pdf.js              # JS syntax
-node --check workflows/publish-report.js
+npm run typecheck   # tsc --noEmit, must be clean
+npm test            # node --test, must pass
+bash -n install.sh  # shell syntax
 ```
+
+Workflow scripts under `workflows/` use top-level `return` and `await` because
+the Workflow runtime wraps them in an async function — so they are neither ESM
+nor CommonJS and `node --check` cannot parse them. `tests/workflows.test.ts`
+compiles and exercises them the way the runtime does; that is their gate.
 
 Keep commits atomic — one logical change each.
 
@@ -81,9 +87,10 @@ Keep commits atomic — one logical change each.
 
 | Concern | Path |
 | --- | --- |
-| CLI | `bin/fieldpacket` |
-| Library index builder | `lib/build_index.py` |
-| PDF renderer | `lib/to_pdf.js` |
+| CLI | `src/cli.ts` (via the `bin/fieldpacket` launcher) |
+| Library index builder | `src/index.ts` |
+| Static server | `src/serve.ts` |
+| PDF renderer | `src/pdf.ts` |
 | Build/polish/publish pipeline | `workflows/publish-report.js` |
 | PDF workflow | `workflows/report-to-pdf.js` |
 | Research method | `skills/deep-dive/SKILL.md` |

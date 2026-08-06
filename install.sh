@@ -32,6 +32,17 @@ link() {
   echo "  link  $dest"
 }
 
+# Fieldpacket runs TypeScript directly; Node 24+ is required.
+if ! command -v node >/dev/null 2>&1; then
+  echo "ERROR: Node.js 24+ is required but 'node' was not found." >&2
+  exit 1
+fi
+NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
+if [ "$NODE_MAJOR" -lt 24 ]; then
+  echo "ERROR: Fieldpacket requires Node.js 24+ (found v$(node -p 'process.versions.node'))." >&2
+  exit 1
+fi
+
 echo "Fieldpacket install"
 echo "  toolkit: $HERE"
 echo "  library: $ROOT"

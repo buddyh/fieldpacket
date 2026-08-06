@@ -127,7 +127,7 @@ const publish = await agent(
 
 1. Confirm ${OUT} and ${META} both exist and are non-empty (ls -l). If either is missing, STOP and report the problem.
 2. Confirm the sidecar is valid JSON:
-   \`python3 -c 'import json,sys; json.load(open(sys.argv[1]))' ${META}\`
+   \`node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' ${META}\`
 3. Rebuild the library index:
    \`FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket index\`
    and capture its output.

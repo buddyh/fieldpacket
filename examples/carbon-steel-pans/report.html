@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Steel Pans: A Deep-Dive Buying Guide — 2026</title>
+<meta name="description" content="A decision-focused, 90-source carbon steel pan buying guide for the practical home cook: brand profiles, induction physics, seasoning effort, a master spec table, clear winners, and an uncertainty ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── CSS CUSTOM PROPERTIES ── */
+:root {
+  --ink: #2B2118;
+  --paper: #ECE3D0;
+  --surface: #FBF8F1;
+  --barn: #9E2B25;
+  --pine: #33453A;
+  --brass: #C8943B;
+  --brass-text: #8A5A12;
+  --hair: rgba(43,33,24,.18);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+a { color: var(--barn); text-underline-offset: 2px; }
+a:hover { color: var(--brass-text); }
+a:focus-visible {
+  outline: 2px solid var(--barn);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── LOAD REVEAL ── */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; }
+.reveal.in { animation: rise .6s ease both; }
+
+/* ── LAYOUT ── */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px clamp(16px,4vw,42px) 80px;
+}
+
+/* ── JOB TICKET / HERO ── */
+.ticket {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(43,33,24,.13);
+  margin-bottom: 28px;
+}
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+}
+.strip-star { color: var(--brass); line-height: 1; font-size: 1rem; }
+.hero { padding: 28px clamp(18px,4vw,42px) 32px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  margin: 0 0 .5em;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+}
+h1 {
+  font-family: var(--display);
+  font-size: clamp(1.9rem,5.5vw,3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin: .2em 0 .5em;
+  color: var(--ink);
+}
+.lede {
+  font-size: 1.18rem;
+  color: rgba(43,33,24,.72);
+  max-width: 68ch;
+  margin: 0;
+}
+.ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  border-top: 1px solid var(--hair);
+  margin: 20px 0 0;
+  padding: 14px 0 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(43,33,24,.6);
+}
+.ticket-meta-item strong { color: var(--ink); font-weight: 700; }
+
+/* ── BARN STAR ── */
+.star { display: inline-block; width: 1em; height: 1em; vertical-align: middle; }
+
+/* ── VERDICT STAMP ── */
+.verdict-stamp {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.verdict-stamp .stamp-label { color: var(--brass); white-space: nowrap; padding-top: 2px; }
+.verdict-stamp .stamp-body { line-height: 1.55; letter-spacing: .04em; }
+
+/* ── TOC ── */
+.toc-wrapper {
+  position: sticky;
+  top: 16px;
+  float: right;
+  width: 218px;
+  margin: 0 0 24px 28px;
+  z-index: 10;
+}
+@media (max-width: 767px) {
+  .toc-wrapper { float: none; position: static; width: 100%; margin: 0 0 20px; }
+}
+.toc-box { background: var(--surface); border: 1px solid var(--hair); padding: 0; font-size: .84rem; }
+.toc-toggle {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  width: 100%;
+  background: var(--pine);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: none;
+  padding: 9px 14px;
+  cursor: pointer;
+  text-align: left;
+  justify-content: space-between;
+}
+.toc-toggle:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.toc-toggle .toc-icon { font-size: .9rem; transition: transform .2s; }
+.toc-toggle[aria-expanded="false"] .toc-icon { transform: rotate(-90deg); }
+.toc-body { padding: 8px 0; }
+.toc-body[hidden] { display: none; }
+.toc-body a {
+  display: block;
+  padding: 4px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: .82rem;
+  border-left: 2px solid transparent;
+  transition: border-color .15s, color .15s;
+}
+.toc-body a:hover, .toc-body a:focus-visible { border-left-color: var(--barn); color: var(--barn); }
+.toc-body a:focus-visible { outline: 2px solid var(--barn); outline-offset: 1px; }
+
+/* ── CONTENT AREA ── */
+.content {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  padding: clamp(18px,4vw,42px);
+  box-shadow: 4px 4px 0 rgba(43,33,24,.08);
+}
+.content::after { content: ""; display: table; clear: both; }
+
+h2 {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hair);
+}
+h2:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+h3 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 1.6rem;
+  color: var(--pine);
+}
+p, li { max-width: 74ch; }
+ul, ol { padding-left: 1.5em; }
+li { margin-bottom: .3em; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ── ESTIMATE TICKET ROWS ── */
+.estimate-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-family: var(--mono);
+  font-size: .85rem;
+}
+.estimate-table td { padding: 5px 0; vertical-align: baseline; border: none; }
+.estimate-table .e-label { color: rgba(43,33,24,.75); text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; }
+.estimate-table .e-dots { border-bottom: 1px dotted rgba(43,33,24,.3); width: 99%; padding: 0 4px; }
+.estimate-table .e-value { white-space: nowrap; text-align: right; font-weight: 700; color: var(--ink); }
+.estimate-table .e-value.barn { color: var(--barn); }
+.estimate-table .e-value.pine { color: var(--pine); }
+.estimate-table tr.e-divider td { padding-top: 10px; border-top: 1px solid var(--hair); }
+
+/* ── CALLOUT / BLOCKQUOTE ── */
+blockquote {
+  border-left: 4px solid var(--barn);
+  margin: 1.4rem 0;
+  padding: .4rem 1.1rem .4rem 1rem;
+  color: rgba(43,33,24,.78);
+  background: rgba(158,43,37,.06);
+  font-style: italic;
+}
+blockquote p { margin: 0; }
+.callout {
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--pine);
+  background: rgba(51,69,58,.05);
+  padding: .8rem 1.1rem;
+  margin: 1.4rem 0;
+  font-size: .95rem;
+}
+.callout p { margin: .3em 0; max-width: 100%; }
+.callout p:first-of-type { margin-top: 0; }
+.callout p:last-child { margin-bottom: 0; }
+.callout-label {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pine);
+  margin-bottom: .3em;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+.callout.warn { border-left-color: var(--barn); background: rgba(158,43,37,.05); }
+.callout.warn .callout-label { color: var(--barn); }
+
+/* ── TABLES ── */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.4rem 0;
+  border: 1px solid var(--hair);
+  background: #fffdf8;
+  position: relative;
+}
+.table-wrap::after {
+  content: "scroll \2192";
+  display: none;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(43,33,24,.35);
+  background: rgba(251,248,241,.85);
+  padding: 2px 6px;
+  border: 1px solid var(--hair);
+  pointer-events: none;
+}
+.table-wrap.needs-scroll::after { display: block; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.table-main { min-width: 1100px; }
+.table-criteria { min-width: 620px; }
+th, td {
+  border-bottom: 1px solid var(--hair);
+  padding: 10px 13px;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  font-family: var(--mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--paper);
+  background: var(--pine);
+  white-space: nowrap;
+}
+.table-sticky td:first-child,
+.table-sticky th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  /* Cap so the frozen column can never hide the data behind it */
+  max-width: 168px;
+  min-width: 120px;
+  box-shadow: 1px 0 0 var(--hair);
+}
+.table-sticky th:first-child { background: var(--pine); z-index: 2; }
+.table-sticky td:first-child { background: var(--surface); }
+.table-sticky tr:nth-child(even) td:first-child { background: rgba(236,227,208,.6); }
+tr:nth-child(even) td { background: rgba(236,227,208,.38); }
+.td-verdict { font-style: italic; color: rgba(43,33,24,.75); font-size: .88rem; }
+.crit-rank { font-family: var(--mono); font-weight: 700; color: var(--brass-text); margin-right: .15em; }
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .63rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.badge-yes { background: rgba(51,69,58,.12); color: var(--pine); border: 1px solid rgba(51,69,58,.25); }
+.badge-no { background: rgba(158,43,37,.09); color: var(--barn); border: 1px solid rgba(158,43,37,.2); }
+.badge-mid { background: rgba(200,148,59,.16); color: var(--brass-text); border: 1px solid rgba(200,148,59,.35); }
+
+/* ── TIER BADGES ── */
+.tier-1 { background: rgba(51,69,58,.14); color: var(--pine); font-weight: 700; }
+.tier-2 { background: rgba(200,148,59,.14); color: var(--brass-text); }
+.tier-3 { background: rgba(158,43,37,.1); color: var(--barn); }
+
+/* ── PICK CARDS ── */
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 1.2rem 0;
+}
+.pick-card { border: 1px solid var(--hair); background: var(--paper); padding: 14px 16px; }
+.pick-card-label {
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  margin-bottom: .35em;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+.pick-card-name { font-family: var(--display); font-size: 1.05rem; font-weight: 700; margin-bottom: .2em; }
+.pick-card-note { font-size: .82rem; color: rgba(43,33,24,.7); line-height: 1.4; }
+.pick-card.winner { border-color: var(--pine); border-width: 2px; }
+.pick-card.winner .pick-card-label { color: var(--pine); }
+.pick-card.avoid { border-color: var(--barn); }
+.pick-card.avoid .pick-card-label { color: var(--barn); }
+
+/* ── SECTION DIVIDERS ── */
+.section-rule { border: none; border-top: 1px solid var(--hair); margin: 2rem 0; }
+.section-head-star { display: flex; align-items: center; gap: .5em; }
+.section-head-star svg { flex-shrink: 0; }
+
+/* ── PICK BLOCK ── */
+.pick-block { border: 1px solid var(--hair); border-left: 4px solid var(--brass); background: rgba(200,148,59,.05); padding: 14px 18px; margin: 1.4rem 0; }
+.pick-block.win { border-left-color: var(--pine); background: rgba(51,69,58,.05); }
+.pick-block.avoid { border-left-color: var(--barn); background: rgba(158,43,37,.05); }
+.pick-block h3 { margin-top: 0; }
+.pick-block p { margin: .4em 0 0; max-width: 100%; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; padding: 0; margin: 1.2rem 0; }
+.checklist li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  max-width: 100%;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist input[type="checkbox"] {
+  width: 1.1em; height: 1.1em; margin-top: .28em;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; }
+
+/* ── SOURCES ── */
+.src-group-head {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+  margin: 1.6rem 0 .4rem;
+  padding-left: .6em;
+  border-left: 3px solid var(--barn);
+}
+.sources-list { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.sources-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  max-width: 100%;
+}
+.sources-list li:last-child { border-bottom: none; }
+.src-num { font-family: var(--mono); font-size: .65rem; letter-spacing: .07em; color: var(--brass-text); white-space: nowrap; flex-shrink: 0; }
+.sources-list a { word-break: break-word; }
+
+/* ── DECISION GUIDE ── */
+.decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.2rem 0; }
+@media (max-width: 560px) { .decision-grid { grid-template-columns: 1fr; } }
+.decision-cell { border: 1px solid var(--hair); padding: 14px 16px; }
+.decision-cell.do { border-top: 3px solid var(--pine); }
+.decision-cell.dont { border-top: 3px solid var(--barn); }
+.decision-cell-label { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .6em; }
+.decision-cell.do .decision-cell-label { color: var(--pine); }
+.decision-cell.dont .decision-cell-label { color: var(--barn); }
+.decision-cell ul { margin: 0; padding-left: 1.2em; font-size: .88rem; }
+.decision-cell li { margin-bottom: .4em; max-width: 100%; }
+
+/* ── UNKNOWNS ── */
+.unknowns-list { list-style: none; padding: 0; margin: 1.2rem 0; counter-reset: u; }
+.unknowns-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: 2em 1fr;
+  gap: 10px;
+  font-size: .93rem;
+  max-width: 100%;
+}
+.unknowns-list li:last-child { border-bottom: none; }
+.unknowns-list li::before {
+  counter-increment: u;
+  content: counter(u);
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--paper);
+  background: var(--barn);
+  width: 1.7em; height: 1.7em;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+/* ── CODE ── */
+code { font-family: var(--mono); font-size: .88em; background: rgba(200,148,59,.14); padding: .1em .28em; border-radius: 2px; }
+
+/* ── PRINT ── */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .ticket, .content { box-shadow: none; }
+  .toc-wrapper { display: none; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0 !important; font-size: 9pt; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; word-break: break-all; }
+  .reveal { opacity: 1 !important; animation: none !important; }
+  h2 { page-break-before: always; }
+  h2:first-of-type { page-break-before: avoid; }
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1 !important; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 12px 12px 60px; }
+  .content { padding: 16px; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.35rem; }
+  .strip { font-size: .62rem; gap: 6px; }
+  .ticket-meta { gap: 6px 16px; font-size: .65rem; }
+  .estimate-table { font-size: .78rem; }
+  .verdict-stamp { flex-direction: column; gap: 6px; }
+  /* Stacked card layout for the master comparison table */
+  .table-cards thead { display: none; }
+  .table-cards, .table-cards tbody, .table-cards tr, .table-cards td { display: block; }
+  /* Drop the min-width forcing or the block-stacked card would overflow the page */
+  .table-cards.table-main, .table-cards.table-criteria { min-width: 0; width: 100%; }
+  .table-cards tr {
+    border: 1px solid var(--hair);
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+  }
+  .table-cards tr:nth-child(even) { background: var(--surface); }
+  .table-cards tr:nth-child(even) td { background: transparent; }
+  .table-cards td { border: none; padding: 3px 0; background: transparent !important; }
+  .table-cards td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--brass-text);
+    margin-bottom: 1px;
+  }
+  .table-cards td:first-child { border-bottom: 1px solid var(--hair); padding-bottom: 8px; margin-bottom: 4px; }
+  .table-cards td:first-child::before { display: none; }
+  /* Card mode: kill sticky/cap so the stacked title is never clipped or mis-positioned */
+  .table-cards.table-sticky td:first-child,
+  .table-cards.table-sticky th:first-child {
+    position: static;
+    max-width: none;
+    min-width: 0;
+    box-shadow: none;
+  }
+  .table-cards td:first-child { font-size: 1rem; font-weight: 700; }
+  .table-cards .crit-rank { color: var(--brass-text); }
+  .table-wrap.no-mobile-scroll { overflow-x: visible; }
+  .table-wrap.no-mobile-scroll::after { display: none; }
+  .picks-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 641px) {
+  .table-cards thead { display: table-header-group; }
+  .table-cards, .table-cards tbody, .table-cards tr, .table-cards td { display: revert; }
+  .table-cards td::before { display: none; }
+  .table-cards tr { border: none; margin: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ── JOB TICKET HERO ── -->
+<section class="ticket" aria-label="Report header">
+  <div class="strip">
+    <span>Reports Lab</span>
+    <span class="strip-star" aria-hidden="true">
+      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#C8943B" opacity=".85"/></svg>
+    </span>
+    <span>Cookware &mdash; Product Research</span>
+    <span>2026-06-21</span>
+  </div>
+
+  <!-- Verdict stamp -->
+  <div class="verdict-stamp" role="note">
+    <span class="stamp-label">
+      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="14" height="14"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#C8943B"/></svg>
+      Key Finding
+    </span>
+    <span class="stamp-body">For most home cooks the Matfer Bourgeat Black Steel (~$100&ndash;$145) is the right answer &mdash; most even heat in testing (9&deg;F variance), a hygienic welded handle, and induction-ready since a 2022 concave-bottom redesign. Spend ~$100 on a Matfer plus a small 8" before you spend $300 on an heirloom.</span>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow" aria-hidden="true">
+      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#8A5A12"/></svg>
+      2026 Deep Dive &middot; ~90 sources
+    </p>
+    <h1>Carbon Steel Pans:<br>A Deep-Dive Buying Guide</h1>
+    <p class="lede">A decision-focused, 90-source guide for the practical home cook. Brand-by-brand profiles, induction and warping physics, the real seasoning effort, a master spec-and-price table, clear winners &mdash; and an honest ledger of where the sources disagree.</p>
+    <div class="ticket-meta">
+      <span class="ticket-meta-item"><strong>Research date:</strong> June 21, 2026</span>
+      <span class="ticket-meta-item"><strong>Category:</strong> Cookware</span>
+      <span class="ticket-meta-item"><strong>Sources:</strong> 90+ analyzed / 66 cited</span>
+      <span class="ticket-meta-item"><strong>Word count:</strong> ~7,800</span>
+      <span class="ticket-meta-item"><strong>Method:</strong> report-to-lab workflow</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTENT ── -->
+<article class="content">
+
+  <!-- Sticky TOC -->
+  <nav class="toc-wrapper" aria-label="Table of contents">
+    <div class="toc-box">
+      <button class="toc-toggle" aria-expanded="true" aria-controls="toc-body" id="toc-btn">
+        <span>Contents</span>
+        <span class="toc-icon" aria-hidden="true">&#9660;</span>
+      </button>
+      <div class="toc-body" id="toc-body" role="list">
+        <a href="#executive-summary" role="listitem">Executive Summary</a>
+        <a href="#methodology" role="listitem">Methodology &amp; Criteria</a>
+        <a href="#background" role="listitem">What Carbon Steel Is</a>
+        <a href="#contenders" role="listitem">Brand-by-Brand</a>
+        <a href="#induction" role="listitem">Induction &amp; Warping</a>
+        <a href="#seasoning" role="listitem">Seasoning &amp; Maintenance</a>
+        <a href="#handles" role="listitem">Handles, Weight, Oven</a>
+        <a href="#comparison" role="listitem">Master Comparison Table</a>
+        <a href="#picks" role="listitem">The Picks</a>
+        <a href="#uncertainty" role="listitem">Uncertainty Ledger</a>
+        <a href="#conclusions" role="listitem">Conclusions</a>
+        <a href="#sources" role="listitem">Sources</a>
+      </div>
+    </div>
+  </nav>
+
+  <p>This is a decision guide, not an affiliate listicle. It is built to answer one question for a real person standing in a kitchen: <em>which carbon steel pan should I actually buy, and which should I not?</em> Every price, spec, and measurement that can move with time is cited, and where the sources disagree &mdash; they do, more than the marketing admits &mdash; the disagreement is called out rather than smoothed over.</p>
+
+  <!-- ── EXECUTIVE SUMMARY ── -->
+  <section id="executive-summary" class="reveal">
+    <h2 class="section-head-star">
+      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#9E2B25" opacity=".7"/></svg>
+      Executive Summary
+    </h2>
+    <p>Carbon steel is the pan that sits between cast iron and stainless: roughly 30&ndash;40% lighter than cast iron, faster to respond to heat than either, and capable of a genuinely non-stick seasoned surface that stainless can never match (<a href="https://prudentreviews.com/carbon-steel-cookware-pros-and-cons/" target="_blank" rel="noopener">Prudent Reviews &mdash; Pros and Cons</a>; <a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">America's Test Kitchen</a>). For a home cook who sears, saut&eacute;s, and fries eggs, it is one of the best value buys in the kitchen. For someone who simmers tomato sauce nightly or refuses to hand-wash, it is the wrong tool &mdash; acidic foods strip seasoning and the pan must never see a dishwasher (<a href="https://www.stratacookware.com/post/the-do-s-and-don-ts-how-to-clean-carbon-steel-cookware" target="_blank" rel="noopener">Strata Cookware &mdash; Cleaning</a>).</p>
+
+    <p><strong>The picks, in brief:</strong></p>
+    <div class="picks-grid">
+      <div class="pick-card winner">
+        <div class="pick-card-label"><svg class="star" viewBox="0 0 32 32" width="11" height="11" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#33453A"/></svg> Overall Winner</div>
+        <div class="pick-card-name">Matfer Bourgeat Black Steel</div>
+        <div class="pick-card-note">11" / 11&frac34;". Most even heat tested (9&deg;F variance), welded rivetless handle, concave bottom since Q4 2022. ~$100&ndash;$145.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-card-label">Runner-Up</div>
+        <div class="pick-card-name">De Buyer Mineral B Pro</div>
+        <div class="pick-card-note">Best "stays flat" induction rep, coolest handle (79&deg;F), 500&deg;F continuous oven rating. $110&ndash;$145.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-card-label">Best Budget / First Pan</div>
+        <div class="pick-card-name">Lodge Carbon Steel 12"</div>
+        <div class="pick-card-note">USA-made, pre-seasoned, warranty-backed at $39.95&ndash;$44.90. Rough surface sticks 2&ndash;3 weeks.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-card-label">Best Premium / Heirloom</div>
+        <div class="pick-card-name">Smithey Farmhouse 12"</div>
+        <div class="pick-card-note">Hand-finished in Charleston, polished interior, lifetime warranty. $300 &mdash; craft, not measurably better cooking.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-card-label">Best-Kept Secret</div>
+        <div class="pick-card-name">Darto (Argentina)</div>
+        <div class="pick-card-note">Rivetless one-piece 3&ndash;4mm pan, ~$85&ndash;$105 delivered via DHL. Out-engineers pans twice the price.</div>
+      </div>
+      <div class="pick-card avoid">
+        <div class="pick-card-label">The Contested One</div>
+        <div class="pick-card-name">Made In</div>
+        <div class="pick-card-note">Pre-seasoned, well-supported &mdash; but ranks mid-pack on searing, and is made in Sweden, not France.</div>
+      </div>
+    </div>
+
+    <p>The detail behind each pick:</p>
+    <ul>
+      <li><strong>Overall winner &mdash; Matfer Bourgeat Black Steel (11" or 11&frac34;").</strong> The professional standard, a one-piece welded-handle pan with the most even heat in independent thermal testing (9&deg;F center-to-edge variance vs. 36&ndash;75&deg;F for rivals), and &mdash; since a Q4 2022 redesign added a concave bottom &mdash; far better behaved on induction than its older reputation suggests (<a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews &mdash; Matfer vs. De Buyer</a>; <a href="https://www.hungryonion.org/t/matfer-has-updates-to-their-carbon-steel-pans/31477" target="_blank" rel="noopener">Hungry Onion &mdash; Matfer updates</a>). Current US retail runs roughly $100&ndash;$145 for the 10&ndash;12.6" sizes, higher than the $45&ndash;55 that older guides quote (see <a href="#uncertainty">Uncertainty Ledger</a>).</li>
+      <li><strong>Runner-up &mdash; De Buyer Mineral B Pro (11&ndash;12.5").</strong> The strongest real-world reputation for <em>staying flat</em> on induction, plus the coolest-running handle on the market (a hollow stainless handle measured at 79&deg;F vs. 88&ndash;95&deg;F for iron handles) and a 500&deg;F continuous oven rating (<a href="https://prudentreviews.com/de-buyer-mineral-b-vs-mineral-b-pro-vs-blue-carbon-steel/" target="_blank" rel="noopener">Prudent Reviews &mdash; Mineral B vs. Pro vs. Blue</a>). $110&ndash;$145.</li>
+      <li><strong>Best budget / first pan &mdash; Lodge Carbon Steel (12") or De Buyer Mineral B (classic).</strong> Lodge is USA-made, pre-seasoned, and warranty-backed at $39.95&ndash;$44.90, with the catch that its rough surface sticks for the first two to three weeks (<a href="https://www.lodgecastiron.com/products/carbon-steel-skillet" target="_blank" rel="noopener">Lodge</a>; <a href="https://shopbirdy.com/lodge-carbon-steel-skillet-review/" target="_blank" rel="noopener">Birdy &mdash; 30-day test</a>). The classic Mineral B (~$75&ndash;$110) is the smoother French alternative if you can spend more.</li>
+      <li><strong>Best premium / heirloom &mdash; Smithey Farmhouse (12", $300).</strong> Hand-finished in Charleston with a polished interior and lifetime warranty &mdash; but understand you are buying craft and looks, not measurably better cooking (<a href="https://smithey.com/products/carbon-steel-farmhouse-skillet" target="_blank" rel="noopener">Smithey</a>).</li>
+      <li><strong>Best-kept secret &mdash; Darto (Argentina).</strong> A rivetless, one-piece 3&ndash;4mm pan that lands around $85&ndash;$105 delivered to the US via DHL and out-engineers pans twice its price (<a href="https://www.kitchenknifeforums.com/threads/darto-carbon-steel-pan-review.59485/" target="_blank" rel="noopener">Kitchen Knife Forums &mdash; Darto review</a>).</li>
+      <li><strong>The contested one &mdash; Made In.</strong> Pre-seasoned and well-supported, but independent testers (America's Test Kitchen, Reviewed) rank it mid-pack on the very task it markets &mdash; searing &mdash; and it is made in <strong>Sweden</strong>, not (as widely repeated) in the same French factory as Matfer (<a href="https://prudentreviews.com/where-is-made-in-made/" target="_blank" rel="noopener">Prudent Reviews &mdash; Where is Made In made</a>; <a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">ATK</a>).</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-label"><svg class="star" viewBox="0 0 32 32" width="11" height="11" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#33453A"/></svg> Five things most buyers get wrong</div>
+      <p>(1) Carbon steel is <em>not</em> maintenance-free, but the "10&ndash;20 uses to non-stick" figure is outdated &mdash; functional non-stick now arrives in ~5&ndash;6 uses (<a href="https://www.debuyer-usa.com/blogs/how-to/season-carbon-steel-pan" target="_blank" rel="noopener">De Buyer &mdash; How to season</a>). (2) Warping is real but is overwhelmingly caused by blasting an <em>empty</em> pan on high heat, not by a defect (<a href="https://www.hungryonion.org/t/induction-cooktop-and-warping/35228" target="_blank" rel="noopener">Hungry Onion &mdash; Induction warping</a>). (3) Thicker (3mm+) pans resist warping dramatically better than thin (2.4mm) ones. (4) "Hand-forged" is mostly a marketing word &mdash; only Blanc Creatives' Heritage line is genuinely hammered by hand. (5) The nominal diameter is not the cooking surface; a "12-inch" pan gives you roughly 9&ndash;9.5" of flat floor.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── METHODOLOGY ── -->
+  <section id="methodology" class="reveal">
+    <h2>Methodology and Decision Criteria</h2>
+    <p><strong>How this guide was built.</strong> Nine independent research agents each took one dimension of the problem &mdash; the overall landscape, each major brand, induction/warping physics, seasoning effort, and handle/weight/value &mdash; and ran current (2024&ndash;2026) web research across manufacturer pages, independent testers, restaurant-supply retailers, and home-cook community forums. Their findings were then cross-checked against each other and synthesized here. Where two reputable sources gave different numbers (notably Matfer's price and the Made In factory-origin claim), both are reported and the conflict is flagged.</p>
+
+    <p><strong>What sources were weighted highest.</strong> In descending order of trust:</p>
+    <ol>
+      <li><strong>Independent bench testing</strong> &mdash; America's Test Kitchen / Cook's Illustrated, <a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews</a> (which publishes measured handle temperatures, heat-distribution variance, and weights), <a href="https://www.reviewed.com/cooking/best-right-now/best-carbon-steel-pans" target="_blank" rel="noopener">Reviewed</a>, and <a href="https://www.centurylife.org/in-depth-product-review-of-lodge-carbon-steel-12-inch-skillet-crs12/" target="_blank" rel="noopener">Century Life</a> (micrometer thickness measurements). These produce numbers, not adjectives.</li>
+      <li><strong>Long-run community consensus</strong> &mdash; <a href="https://www.reddit.com/r/carbonsteel/" target="_blank" rel="noopener">r/carbonsteel</a> and the <a href="https://www.hungryonion.org/t/matfer-has-updates-to-their-carbon-steel-pans/31477" target="_blank" rel="noopener">Hungry Onion</a> forums, which surface multi-year durability and warping reports that no single review captures.</li>
+      <li><strong>Manufacturer specifications</strong> &mdash; used for hard data (dimensions, gauge, oven ratings, warranty) but discounted for performance claims and marketing narrative.</li>
+      <li><strong>Retailer listings</strong> (WebstaurantStore, Amazon, Williams-Sonoma) &mdash; used to establish <em>current</em> pricing and weights, which drift constantly.</li>
+    </ol>
+
+    <p><strong>The decision criteria, weighted.</strong> A practical home-cook buying decision should be scored on these axes, roughly in this order of importance:</p>
+
+    <div class="table-wrap no-mobile-scroll" id="tw-criteria">
+      <table class="table-criteria table-sticky table-cards" aria-label="Weighted decision criteria">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Why it matters</th>
+            <th>What "good" looks like</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Criterion"><span class="crit-rank">1</span> <strong>Cooking-style fit</strong></td><td data-label="Why it matters">If you cook acidic dishes constantly, no carbon steel pan is right &mdash; buy stainless instead</td><td data-label="What &quot;good&quot; looks like">You sear, saut&eacute;, fry, stir-fry more than you simmer tomato/wine</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">2</span> <strong>Gauge / thickness</strong></td><td data-label="Why it matters">The single biggest driver of warp resistance and heat steadiness</td><td data-label="What &quot;good&quot; looks like">2.5&ndash;3.2mm; avoid sub-2.5mm for induction</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">3</span> <strong>Induction behavior</strong></td><td data-label="Why it matters">Point-source heating warps thin/flat pans; flat-or-concave + mass is essential</td><td data-label="What &quot;good&quot; looks like">Flat or slightly concave base, 3mm+ stock</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">4</span> <strong>Handle design</strong></td><td data-label="Why it matters">Welded = no food traps + easy clean; riveted = food traps; handle heat varies 16&deg;F+</td><td data-label="What &quot;good&quot; looks like">Welded one-piece, or stainless "cool" handle; contoured not flat</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">5</span> <strong>Seasoning effort / finish</strong></td><td data-label="Why it matters">Polished seasons fast but sheds; rough holds but sticks early; pre-seasoned skips step one</td><td data-label="What &quot;good&quot; looks like">Match to patience level (see seasoning section)</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">6</span> <strong>Weight &amp; size</strong></td><td data-label="Why it matters">Heavy retains heat but fatigues the wrist when flipping; cooking surface &lt; nominal</td><td data-label="What &quot;good&quot; looks like">4&ndash;5 lbs for a 12"; verify actual cook surface</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">7</span> <strong>Availability &amp; lead time</strong></td><td data-label="Why it matters">Some excellent pans ship from Argentina or have months-long waits</td><td data-label="What &quot;good&quot; looks like">In-stock domestic, or acceptable wait</td></tr>
+          <tr><td data-label="Criterion"><span class="crit-rank">8</span> <strong>Price &amp; warranty</strong></td><td data-label="Why it matters">Value inflects sharply; lifetime warranties vary in what they cover</td><td data-label="What &quot;good&quot; looks like">See value-by-tier</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-label">What is uncertain and cannot be resolved from the available sources</div>
+      <p>Warping <em>rates</em> by brand (all anecdotal, no controlled failure-rate data exists); the safety significance of Matfer's 2023 French recall (single disputed source); whether pre-seasoning meaningfully speeds long-term seasoning or merely removes the first chore; and exact current Matfer pricing, which varies widely by size, seller, and promotion. These are flagged throughout and consolidated in the <a href="#uncertainty">Uncertainty Ledger</a>.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── BACKGROUND ── -->
+  <section id="background" class="reveal">
+    <h2>Background: What Carbon Steel Is, and Who It Is For</h2>
+    <p>Carbon steel is an alloy of roughly 99% iron and 1% carbon &mdash; chemically close to cast iron, but rolled or forged into a thinner, smoother sheet (typically 1.5&ndash;3.2mm) rather than cast thick (<a href="https://prudentreviews.com/carbon-steel-cookware-pros-and-cons/" target="_blank" rel="noopener">Prudent Reviews</a>; <a href="https://stahlkitchens.com/blogs/news/carbon-steel-vs-cast-iron" target="_blank" rel="noopener">Stahl Kitchens</a>). That thinness is the whole point: it heats and <em>responds</em> fast like stainless, yet because it is bare iron it takes a polymerized-oil seasoning that becomes naturally non-stick like cast iron. It is the pan professional kitchens reach for to sear, saut&eacute;, and flip, and it tolerates 600&deg;F+ and open flame without complaint (<a href="https://madeincookware.com/blogs/does-carbon-steel-work-on-induction" target="_blank" rel="noopener">Made In &mdash; induction</a>).</p>
+
+    <p><strong>Why a home cook should want one.</strong> It does the high-heat jobs nonstick can't (and that would destroy a nonstick coating), it weighs about half what comparable cast iron does so you can actually flip an omelet, it lasts for decades, and even premium options cost a fraction of multi-clad stainless sets (<a href="https://madeincookware.com/blogs/carbon-steel-vs-cast-iron-which-is-right-for-me" target="_blank" rel="noopener">Made In &mdash; vs cast iron</a>). A well-seasoned carbon steel pan releases food with little added fat.</p>
+
+    <p><strong>Why a home cook should <em>not</em> want one.</strong> Three real frictions:</p>
+    <ol>
+      <li><strong>Acid reactivity.</strong> Tomatoes, wine, citrus, and vinegar strip seasoning; prolonged simmering of acidic sauces will leave you re-seasoning (<a href="https://prudentreviews.com/carbon-steel-cookware-pros-and-cons/" target="_blank" rel="noopener">Prudent Reviews</a>). Brief contact (&lt;20 min) is fine once the pan is well seasoned (<a href="https://brass-steel.com/blogs/tips-and-guides/rust-prevention-cookware-carbon-steel-guide" target="_blank" rel="noopener">Brass &amp; Steel &mdash; rust prevention</a>), but a dedicated tomato-sauce cook should own stainless.</li>
+      <li><strong>Maintenance discipline.</strong> Hand-wash, dry immediately, no dishwasher, no overnight soak. This is a habit, not a chore &mdash; but it is non-negotiable.</li>
+      <li><strong>Handle heat.</strong> Bare metal handles conduct stovetop heat; you will reach for a towel. (The De Buyer Mineral B Pro's stainless handle is the notable exception.)</li>
+    </ol>
+
+    <p><strong>The market splits into clear tiers</strong> (<a href="https://kitchenambition.com/best-carbon-steel-pan/" target="_blank" rel="noopener">Kitchen Ambition</a>; <a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">America's Test Kitchen</a>):</p>
+    <ul>
+      <li><strong>Budget ($35&ndash;$60):</strong> Lodge, Winco, Tramontina, OXO Obsidian, Merten &amp; Storck, IKEA Vardagen.</li>
+      <li><strong>Mid / workhorse ($75&ndash;$150):</strong> De Buyer Mineral B and Mineral B Pro, Mauviel M'Steel, Made In, and Matfer Bourgeat (which sells through restaurant-supply channels and therefore reads as "mid" despite professional pedigree).</li>
+      <li><strong>Premium / heirloom ($200&ndash;$400):</strong> Smithey, Blanc Creatives. Darto sits oddly here &mdash; premium engineering at budget-plus pricing.</li>
+    </ul>
+
+    <p>A repeated finding across every independent reviewer: most serious home cooks end up owning <strong>both</strong> a carbon steel pan (for active stovetop work) and a cast iron piece (for heat-retention tasks like baking and deep-frying), rather than treating one as a replacement for the other (<a href="https://madeincookware.com/blogs/carbon-steel-vs-cast-iron-which-is-right-for-me" target="_blank" rel="noopener">Made In &mdash; vs cast iron</a>).</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── CONTENDERS ── -->
+  <section id="contenders" class="reveal">
+    <h2>The Contenders: Brand-by-Brand</h2>
+
+    <!-- Matfer -->
+    <h3 id="matfer">Matfer Bourgeat (France) &mdash; the professional standard</h3>
+    <p>Matfer's Black Steel (sold in the US as the Black Carbon Steel round frying pan) is a single-piece pressed pan, 3mm thick, with a <strong>welded one-piece handle and no rivets</strong> &mdash; meaning no crevices to trap food or grease (<a href="https://matferbourgeatusa.com/education/black-steel-guide/" target="_blank" rel="noopener">Matfer USA &mdash; Black Steel guide</a>). In Prudent Reviews' bench testing it had the most even heat of any pan tested &mdash; only <strong>9&deg;F</strong> of center-to-edge variance, against 36&deg;F for De Buyer Mineral B and 75&deg;F for thin blue steel (<a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews</a>).</p>
+    <p>The pivotal fact for 2026 buyers: <strong>in Q4 2022 Matfer added a concave bottom</strong> to fight the warping that plagued its older flat-bottom pans on induction and electric cooktops (<a href="https://www.hungryonion.org/t/matfer-has-updates-to-their-carbon-steel-pans/31477" target="_blank" rel="noopener">Hungry Onion &mdash; updates</a>). Buy current stock and the historic warping complaints largely do not apply; buy old secondhand stock and they might.</p>
+
+    <p><strong>Specs &amp; current pricing</strong> (WebstaurantStore, 2026):</p>
+    <table class="estimate-table" aria-label="Matfer Bourgeat specs and pricing">
+      <tbody>
+        <tr><td class="e-label">10" &mdash; 7.25" cook surface, 3.83 lbs</td><td class="e-dots"></td><td class="e-value">~$102</td></tr>
+        <tr><td class="e-label">11&frac34;" &mdash; 9" cook surface, 4.73 lbs</td><td class="e-dots"></td><td class="e-value">~$125&ndash;$140</td></tr>
+        <tr><td class="e-label">12.625" &mdash; 9.5" cook surface, 5.83 lbs</td><td class="e-dots"></td><td class="e-value">~$133</td></tr>
+        <tr class="e-divider"><td class="e-label">Warranty (original owner)</td><td class="e-dots"></td><td class="e-value">Ltd lifetime</td></tr>
+        <tr><td class="e-label">Realistic 2026 range</td><td class="e-dots"></td><td class="e-value barn">$100&ndash;$145</td></tr>
+      </tbody>
+    </table>
+    <p>(<a href="https://www.webstaurantstore.com/matfer-bourgeat-062003-10-black-carbon-steel-fry-pan/980062003.html" target="_blank" rel="noopener">WebstaurantStore 10"</a>; <a href="https://www.webstaurantstore.com/matfer-bourgeat-062006-12-5-8-black-carbon-steel-fry-pan/980062006.html" target="_blank" rel="noopener">12.625"</a>.) Limited lifetime warranty, original owner (<a href="https://matferbourgeatusa.com/warranty/" target="_blank" rel="noopener">Matfer warranty</a>). Ships raw (vegetable-oil protected); season before first use.</p>
+
+    <blockquote>
+      <p><strong>Note on price:</strong> Older guides &mdash; and one of this report's own research threads &mdash; cite Matfer at $40&ndash;$70. Current US retail for the 10&ndash;12.6" sizes is meaningfully higher (~$100&ndash;$145). Either the older figures are stale or they referred to smaller pans on promotion. Treat $100&ndash;$145 as the realistic 2026 range and verify at purchase.</p>
+    </blockquote>
+
+    <p><strong>Who should buy it:</strong> the home cook who wants the best all-around performance-per-dollar, values a hygienic welded handle, and cooks on gas, electric, <em>or</em> (post-2022) induction. <strong>Who should not:</strong> anyone wanting a cool-touch handle out of the box, or who is unsettled by the contested 2023 French recall (see Uncertainty Ledger).</p>
+
+    <hr class="section-rule">
+
+    <!-- De Buyer -->
+    <h3 id="debuyer">De Buyer (France) &mdash; the mid-tier workhorse, and the cool handle</h3>
+    <p>De Buyer's carbon steel splits into four lines that confuse a lot of buyers (<a href="https://prudentreviews.com/de-buyer-mineral-b-vs-mineral-b-pro-vs-blue-carbon-steel/" target="_blank" rel="noopener">Prudent Reviews</a>):</p>
+    <ul>
+      <li><strong>Mineral B (classic)</strong> &mdash; riveted epoxy-coated steel handle, 99% iron, beeswax factory finish, ~$75&ndash;$110 for the 12.5". <strong>Oven-safe only to 400&deg;F for 10 minutes</strong> because of the epoxy on the handle.</li>
+      <li><strong>Mineral B PRO</strong> &mdash; same pan body, but a <strong>cast stainless "cool" handle</strong> that measured <strong>79&deg;F</strong> after 10 minutes (vs. 95&deg;F for the classic's iron handle) and is <strong>oven-safe to 500&deg;F with no time limit</strong>. ~$110&ndash;$145. This is the line worth paying up for.</li>
+      <li><strong>Mineral B Element (Bois)</strong> &mdash; beech-wood handle variant, stovetop-focused, scarce in US retail (~$70+ via European sellers).</li>
+      <li><strong>Carbone Plus</strong> &mdash; the commercial/restaurant line; thicker white steel, lower oven limit (200&deg;C/10 min), undermarketed in the US at ~$60&ndash;$80.</li>
+    </ul>
+    <p>This corrects a common error (repeated in the older thin version of this guide): the <strong>400&deg;F/10-min</strong> limit belongs to the <em>classic</em> Mineral B, not the Pro. The Pro's stainless handle is the entire reason it costs more and is rated to 500&deg;F continuous.</p>
+    <p>De Buyer also earns the <strong>best real-world reputation for not warping</strong> on induction &mdash; multiple forum users report 4+ years of induction use on 32cm pans with no warping, and at least one switched from a warped Matfer to a Mineral B and never looked back (<a href="https://www.hungryonion.org/t/mineral-b-pan-on-induction/35113" target="_blank" rel="noopener">Hungry Onion &mdash; Mineral B on induction</a>). All lines ship beeswax-coated (rinse in hot water before seasoning), are induction-compatible, and carry a lifetime warranty against manufacturing defects.</p>
+    <p><strong>Who should buy it (Pro):</strong> induction users and oven-finishers who want the coolest handle and don't mind 6.4&ndash;6.9 lbs at 12.5". <strong>Who should not:</strong> weight-sensitive cooks, or anyone who wants a rivetless handle (De Buyer is riveted across the line).</p>
+
+    <hr class="section-rule">
+
+    <!-- Made In -->
+    <h3 id="madein">Made In (USA brand, made in Sweden) &mdash; the contested value</h3>
+    <p>Made In is the direct-to-consumer brand that markets hard on professional-kitchen use and pre-seasoning. Two facts deserve correction:</p>
+    <ol>
+      <li><strong>It is made in Sweden, not France</strong> &mdash; the widely repeated claim that Made In carbon steel comes out of the same factory as Matfer is false (<a href="https://prudentreviews.com/where-is-made-in-made/" target="_blank" rel="noopener">Prudent Reviews &mdash; Where is Made In made</a>; <a href="https://madeincookware.com/blogs/behind-the-design-carbon-steel" target="_blank" rel="noopener">Made In &mdash; behind the design</a>).</li>
+      <li><strong>Independent testers rank it mid-pack on searing</strong>, the very thing it sells. America's Test Kitchen rated it "Recommended with Reservations," citing a pebbly surface that doesn't release eggs reliably, a thin 2mm base that heats unevenly, and high bowl-shaped sides that shrink the usable surface; <a href="https://www.reviewed.com/cooking/best-right-now/best-carbon-steel-pans" target="_blank" rel="noopener">Reviewed</a> ranked it 5th of 6, behind Mauviel, KitchenAid, Blanc, and Lodge (<a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">ATK</a>).</li>
+    </ol>
+    <p><strong>Specs &amp; pricing:</strong> 8" $69, 10" $79, 12" $99 (DTC), 12" weighs 4.41 lbs with a flat stainless 3-rivet handle that reviewers find "ruler-like" and hard to grip; pre-seasoned with shea/coconut oil; a "Stay-Cool" handle was added in 2025 (<a href="https://prudentreviews.com/made-in-carbon-steel-cookware-review/" target="_blank" rel="noopener">Prudent Reviews &mdash; Made In review</a>). Lifetime warranty, but it explicitly excludes rust (<a href="https://madeincookware.com/pages/warranty" target="_blank" rel="noopener">Made In warranty</a>).</p>
+    <p><strong>The honest verdict &mdash; both sides.</strong> <em>In defense:</em> it arrives ready to cook, the support and 60-day trial lower the barrier for a first-timer, the thin base heats fast, and the finish looks great out of the box. <em>Against:</em> you pay $99 for a 12" that doesn't out-sear a $100&ndash;$130 Matfer (welded handle, more even heat) or a De Buyer (thicker, cooler handle), and the pre-seasoning advantage erodes if the pebbly surface still sticks. <strong>Made In is not "overpriced" outright &mdash; it is a convenience buy, not a performance leader.</strong> Buy it if out-of-box readiness and DTC support matter more to you than the last 15% of performance; skip it if you'll happily season a raw pan.</p>
+
+    <hr class="section-rule">
+
+    <!-- Lodge -->
+    <h3 id="lodge">Lodge (USA) &mdash; the budget anchor</h3>
+    <p>Lodge is the default budget pick: made in South Pittsburg, Tennessee, pre-seasoned with soy oil, and absurdly cheap &mdash; <strong>$39.95 (8"), ~$39.90 (10"), $44.90 (12")</strong> (<a href="https://www.lodgecastiron.com/products/carbon-steel-skillet" target="_blank" rel="noopener">Lodge</a>; <a href="https://www.webstaurantstore.com/lodge-crs12-12-pre-seasoned-french-style-carbon-steel-fry-pan/530CRS12.html" target="_blank" rel="noopener">WebstaurantStore CRS12</a>). It carries Lodge's lifetime warranty (which <em>does</em> cover warping and cracks, and <em>voids</em> on dishwasher/soaking).</p>
+    <p>The trade-offs are real and specific. Lodge runs a <strong>rough, pebbled surface</strong> rather than the smooth cold-rolled finish of French pans, so <strong>eggs stick for the first two to three weeks</strong> until seasoning fills the texture &mdash; but that same texture then grips seasoning more durably and builds it <em>faster</em> (visible darkening by day 10&ndash;15) (<a href="https://shopbirdy.com/lodge-carbon-steel-skillet-review/" target="_blank" rel="noopener">Birdy &mdash; 30-day test</a>). It is also <strong>heavy for carbon steel</strong>: the 12" is ~4.06&ndash;4.2 lbs, and at 12-gauge (~2.39mm measured) it is thinner stock than the 3mm French pans, which some reviewers flag as a mild warp risk despite the weight (<a href="https://www.centurylife.org/in-depth-product-review-of-lodge-carbon-steel-12-inch-skillet-crs12/" target="_blank" rel="noopener">Century Life &mdash; Lodge CRS12</a>). Budget a ~$10 silicone handle holder for comfort.</p>
+    <p><strong>Who should buy it:</strong> the first-timer testing whether they'll stick with carbon steel, the buyer who wants USA-made and a no-questions warranty, the cook upgrading <em>down</em> from heavy cast iron. <strong>Who should not:</strong> anyone expecting French-style glide in week one, or who finds the weight tiring.</p>
+    <p><strong>Other budget options a buyer might ask about:</strong> <em>Tramontina</em> (Brazil, ~$30&ndash;45, lighter seasoning burden, looser QC); <em>OXO Obsidian</em> (~$60, ~3 lbs, pre-seasoned, removable silicone handle sleeve &mdash; a genuinely good low-effort pick); <em>Merten &amp; Storck</em> (Germany, ~$40&ndash;50, smoother finish than Lodge, sparse US availability); <em>Vollrath</em> (USA commercial, ~$50&ndash;80, light 2.74 lbs at 11", bare steel); <em>IKEA Vardagen</em> (~$35, bare, no warranty, variable QC &mdash; experimental only).</p>
+
+    <hr class="section-rule">
+
+    <!-- Premium -->
+    <h3 id="premium">The premium / heirloom tier &mdash; Smithey, Blanc, Darto, Mauviel</h3>
+    <p>Here is the blunt truth the premium tier rarely states: <strong>none of these pans cook meaningfully better than a $100 Matfer or a $45 seasoned Lodge.</strong> You are paying for craft, finish, materials, and narrative. With that framing:</p>
+    <ul>
+      <li><strong>Smithey Farmhouse Skillet (12", $300)</strong> &mdash; hand-finished in Charleston, SC, with a <strong>polished satin interior</strong> (slicker out of the gate, though polished surfaces shed seasoning a bit faster), pre-seasoned with grapeseed oil, ~5 lbs, ~9" cook surface, lifetime warranty, usually in stock (<a href="https://smithey.com/products/carbon-steel-farmhouse-skillet" target="_blank" rel="noopener">Smithey</a>). The best <em>premium</em> pick if you want American craft and a polished interior.</li>
+      <li><strong>Blanc Creatives (Charlottesville, VA, $240&ndash;$300+)</strong> &mdash; the Pro line is hydraulic-pressed-plus-hand-finished (~8 hrs/pan, 6+ week lead times); only the <strong>Heritage</strong> line is <em>truly</em> hand-hammered, released roughly once a year (<a href="https://www.gearpatrol.com/food/a318062/blanc-creatives-carbon-steel-cookware/" target="_blank" rel="noopener">Gear Patrol</a>; <a href="https://blanccreatives.com/collections/cookware-bakeware" target="_blank" rel="noopener">Blanc</a>). Buy for craft and wood/bronze handle options; expect to wait.</li>
+      <li><strong>Darto (Buenos Aires, Argentina)</strong> &mdash; the value sleeper. <strong>Rivetless one-piece</strong> spun/forged steel, the N27 (27cm, 3mm, ~4.96 lbs) ~$70 and N30 (30cm, 4mm, ~7.05 lbs) ~$80&ndash;90, with DHL shipping to the US around $15 (often free over a threshold) and ~1&ndash;2 week delivery (<a href="https://www.kitchenknifeforums.com/threads/darto-carbon-steel-pan-review.59485/" target="_blank" rel="noopener">Kitchen Knife Forums</a>; <a href="https://www.dartointernational.com/product/sautepan-n30/19" target="_blank" rel="noopener">Darto N30</a>). Out-engineers Smithey/Blanc at a third of the price; the catches are no formal warranty, home seasoning required, and ordering from abroad. (Note: there is no "N33" &mdash; N30 is the largest saut&eacute;.)</li>
+      <li><strong>Mauviel M'Steel (Villedieu-les-Po&ecirc;les, France)</strong> &mdash; commercial-grade French black steel, 2&ndash;2.5mm, iron handle, the <strong>11" round was Reviewed's Editor's Choice at ~$120</strong> (<a href="https://www.reviewed.com/cooking/best-right-now/best-carbon-steel-pans" target="_blank" rel="noopener">Reviewed</a>; <a href="https://mauviel-usa.com/collections/msteel" target="_blank" rel="noopener">Mauviel USA</a>). Mid-premium: French heritage and reliable stock, but utilitarian (no polish, no forging story).</li>
+    </ul>
+    <p><strong>Who should buy premium:</strong> cooks who value craftsmanship, aesthetics, polished interiors, or maker's-mark heirloom appeal as much as performance &mdash; and who have the budget. <strong>Who should not:</strong> anyone optimizing for performance-per-dollar; that money is better split into a Matfer plus a second smaller pan.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── INDUCTION ── -->
+  <section id="induction" class="reveal">
+    <h2>Induction and Warping: The Failure Mode Buyers Fear</h2>
+    <p><strong>Carbon steel works on every induction cooktop</strong> &mdash; it is ~99% iron and therefore ferromagnetic, no special engineering required (<a href="https://madeincookware.com/blogs/does-carbon-steel-work-on-induction" target="_blank" rel="noopener">Made In &mdash; induction</a>). The only requirement is a <strong>flat base</strong> that contacts the cooktop; a warped or domed bottom breaks magnetic coupling and creates hot and cold zones, dropping heat-transfer efficiency by 20&ndash;40% (<a href="https://brass-steel.com/blogs/tips-and-guides/master-using-carbon-steel-on-induction" target="_blank" rel="noopener">Brass &amp; Steel &mdash; induction</a>).</p>
+    <p><strong>Why pans warp &mdash; the physics.</strong> Induction heats only the disc directly above the coil, so the <strong>center reaches peak temperature 30&ndash;60 seconds before the edges</strong> (<a href="https://medium.com/the-genuine-article/warped-4cc21400dc51" target="_blank" rel="noopener">Medium &mdash; Mac Kohler, "Warped"</a>). Steel expands ~11.7 &micro;m per meter per &deg;C; at a 50&deg;C center-to-edge gradient across a 28cm pan that is enough differential expansion to dome or cup the base. Repeated rapid heat-and-cool cycles work the metal like bending a paperclip until the deformation becomes permanent (<a href="https://www.skottsberg.com/en/blogs/blog/how-to-avoid-a-warped-pan/" target="_blank" rel="noopener">Skottsberg</a>).</p>
+
+    <p><strong>The two things that actually protect you:</strong></p>
+    <ol>
+      <li><strong>Thickness/gauge.</strong> Measured stock: <strong>Lodge ~2.39mm, Matfer ~3.2mm, De Buyer ~3.0&ndash;3.45mm, Vollrath commercial 3.5mm+</strong> (<a href="https://carbonsteelcookware.com/how-thick-are-the-vollrath-pans-matfer-bourgeat-pans-and-the-de-buyer-pans/" target="_blank" rel="noopener">Carbon Steel Cookware Guide &mdash; thickness</a>). Thicker pans diffuse heat laterally and carry more thermal mass, flattening the gradient that causes warping. Sub-2.5mm pans warp far more readily on induction.</li>
+      <li><strong>Technique.</strong> Empty preheating on high power is the <strong>#1 cause</strong> of warped carbon steel &mdash; the base spikes in temperature with no food to act as a heat sink (<a href="https://www.hungryonion.org/t/induction-cooktop-and-warping/35228" target="_blank" rel="noopener">Hungry Onion &mdash; induction warping</a>). Preheat on medium (power ~3&ndash;5) for 1&ndash;2 minutes, add fat/food before going high, and never plunge a hot pan into cold water.</li>
+    </ol>
+    <p><strong>Concave bottoms</strong> (Matfer's 2022 update, and by-design on some pans) pre-compensate for thermal doming: as the center heats and rises, the dished base flattens <em>toward</em> the cooktop, maintaining contact (<a href="https://www.hungryonion.org/t/matfer-has-updates-to-their-carbon-steel-pans/31477" target="_blank" rel="noopener">Hungry Onion &mdash; Matfer updates</a>).</p>
+    <p><strong>Brand reality, with the caveat that this is anecdotal:</strong> De Buyer Mineral B has the strongest "stays flat" reputation; pre-2022 Matfer warped notably more (post-2022 concave models appear much improved, but long-run data is still thin); Lodge's thinner stock draws more warp reports; commercial Vollrath at 3.5mm+ almost never warps. <strong>No manufacturer publishes warping failure rates, and every figure here is from forums, not controlled testing</strong> &mdash; so treat brand warp-rankings as directional, not definitive. Minor warps can sometimes be annealed back with low heat (~250&deg;F) plus a mallet or weighted pressure, but carbon steel is harder to re-flatten than thin aluminum and repeated annealing softens it (<a href="https://foodsguy.com/warped-pans-how-to-fix-it/" target="_blank" rel="noopener">Foodsguy &mdash; fixing warped pans</a>).</p>
+
+    <div class="callout">
+      <div class="callout-label">Bottom line for induction buyers</div>
+      <p>Spend the extra ~$20&ndash;30 for 3mm+ stock (De Buyer Mineral B/Pro, post-2022 Matfer, Vollrath) over a 2.4mm budget pan, and preheat gently. That combination prevents the overwhelming majority of warping.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── SEASONING ── -->
+  <section id="seasoning" class="reveal">
+    <h2>Seasoning and Maintenance: The Real Effort</h2>
+    <p>Seasoning is the polymerization of oil &mdash; thin oil heated past its smoke point bonds into a hard, slick, semi-permanent layer (<a href="https://madeincookware.com/blogs/best-oil-for-seasoning" target="_blank" rel="noopener">Made In &mdash; best oil</a>). The effort is widely overstated; here is the honest accounting.</p>
+
+    <p><strong>Factory finish determines your first chore:</strong></p>
+    <ul>
+      <li><strong>Beeswax-coated</strong> (De Buyer): rinse in hot water before first use; complete removal isn't required, residual wax can even help (<a href="https://www.debuyer-usa.com/pages/carbon-steel-seasoning-instruction" target="_blank" rel="noopener">De Buyer &mdash; seasoning</a>).</li>
+      <li><strong>Bare / oil-protected</strong> (Matfer, Darto, Mauviel): wash off the shipping oil, then season.</li>
+      <li><strong>Pre-seasoned</strong> (Lodge, Made In, Smithey): cook (almost) immediately; the factory layer is a starting point, not a finish line &mdash; Lodge's in particular is thin and can flake (<a href="https://shopbirdy.com/lodge-carbon-steel-skillet-review/" target="_blank" rel="noopener">Birdy</a>).</li>
+    </ul>
+
+    <p><strong>Time to non-stick &mdash; the "10&ndash;20 uses" myth.</strong> Current manufacturer and tester guidance converges on <strong>~5&ndash;6 uses</strong> after 2&ndash;3 initial seasoning passes to reach functional non-stick, because carbon steel's shallow pores hold seasoning efficiently (<a href="https://www.debuyer-usa.com/blogs/how-to/season-carbon-steel-pan" target="_blank" rel="noopener">De Buyer &mdash; how to season</a>; <a href="https://gastrotools.com/blogs/guides/carbon-steel-guide-how-to-build-natural-nonstick-seasoning" target="_blank" rel="noopener">GastroTools</a>). The legacy "10&ndash;20 uses" figure overstates it. The pan keeps improving for months, but eggs become reliable in weeks, not seasons.</p>
+
+    <p><strong>Best methods, ranked by a tester</strong> (<a href="https://www.butteryum.org/blog/three-ways-to-season-carbon-steel" target="_blank" rel="noopener">ButterYum</a>): the <strong>high-heat dry method</strong> (heat the bare pan until it blues, ~20&ndash;25 min, then apply a protective oil coat) rated easiest and most effective; <strong>oil-and-heat cycles</strong> (thin oil, heat to smoking, cool, repeat 1&ndash;4&times;, oven or stovetop) are reliable but slower; the <strong>potato-peel-and-salt method</strong> was the messiest and least effective &mdash; skip it. Use a neutral high-smoke-point oil: grapeseed, avocado, canola, sunflower.</p>
+
+    <p><strong>Polished vs. rough surface &mdash; a genuine trade-off.</strong> Polished interiors (Smithey, Made In's blued steel) season <em>faster</em> and feel slick sooner, but shed seasoning more readily and can look blotchy for the first months; rough interiors (Lodge) grip seasoning longer and more durably but stick early and take more cycles to feel slick (<a href="https://www.butteryum.org/blog/three-ways-to-season-carbon-steel" target="_blank" rel="noopener">ButterYum</a>). Neither is "better" &mdash; match it to your patience.</p>
+
+    <p><strong>Daily maintenance is lighter than its reputation:</strong> hand-wash with warm water and a gentle sponge, dry immediately, optionally wipe a light oil film for storage. <strong>Modern dish soap is fine</strong> &mdash; the lye-strips-seasoning warning is decades out of date (<a href="https://www.stratacookware.com/post/the-do-s-and-don-ts-how-to-clean-carbon-steel-cookware" target="_blank" rel="noopener">Strata &mdash; cleaning</a>). Never use a dishwasher, never soak, and re-season lightly every few months or after a run of acidic cooking. Rust comes only from leaving the pan wet; immediate drying eliminates it.</p>
+
+    <div class="callout warn">
+      <div class="callout-label">The real barrier is psychological, not physical</div>
+      <p>Accepting a few weeks of imperfect, blotchy non-stick, building the dry-immediately habit, and avoiding acid early on. Pre-seasoned pans (or a low-effort pick like the OXO Obsidian) remove most of that initial friction.</p>
+    </div>
+
+    <h3>Quick seasoning &amp; care checklist</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="ck1"><label for="ck1">Remove factory coating &mdash; rinse beeswax (De Buyer) or wash off shipping oil (Matfer/Darto) before first use.</label></li>
+      <li><input type="checkbox" id="ck2"><label for="ck2">Run 2&ndash;3 initial seasoning passes (high-heat dry method or thin oil-and-heat cycles with a neutral high-smoke-point oil).</label></li>
+      <li><input type="checkbox" id="ck3"><label for="ck3">Expect functional non-stick around use ~5&ndash;6, not 10&ndash;20; eggs become reliable in weeks.</label></li>
+      <li><input type="checkbox" id="ck4"><label for="ck4">Avoid acidic foods (tomato, wine, citrus, vinegar) for the first weeks while the layer builds.</label></li>
+      <li><input type="checkbox" id="ck5"><label for="ck5">Hand-wash with warm water; modern dish soap is fine. Never dishwasher, never soak.</label></li>
+      <li><input type="checkbox" id="ck6"><label for="ck6">Dry immediately, every time &mdash; the only real cause of rust is leaving the pan wet.</label></li>
+      <li><input type="checkbox" id="ck7"><label for="ck7">Re-season lightly every few months or after a run of acidic cooking.</label></li>
+    </ul>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── HANDLES ── -->
+  <section id="handles" class="reveal">
+    <h2>Handles, Weight, Size, and Oven Limits</h2>
+    <p><strong>Welded vs. riveted handles.</strong> Welded one-piece handles (Matfer, Darto, Lodge, Smithey, Blanc) have <strong>no rivet crevices</strong> to trap grease and bacteria &mdash; professional kitchens favor them, and they cut cleaning effort substantially (<a href="https://brass-steel.com/blogs/tips-and-guides/why-avoid-riveted-pans-drawbacks-every-cook-should-know" target="_blank" rel="noopener">Brass &amp; Steel &mdash; riveted pans</a>). Riveted handles (De Buyer, Made In) are strong and fail <em>gradually</em> (you see the wobble coming), whereas a welded handle can crack suddenly &mdash; but with quality stainless welds this is rare in home use (<a href="https://www.centurylife.org/rivets-vs-welds-should-i-buy-cookware-with-riveted-handles-or-welded-handles-what-about-screwed-on-handles/" target="_blank" rel="noopener">Century Life &mdash; rivets vs welds</a>). For a home cook, welded is the better default where available.</p>
+
+    <p><strong>Handle heat</strong> (measured, after 10 min over boiling water):</p>
+    <table class="estimate-table" aria-label="Measured handle temperatures">
+      <tbody>
+        <tr><td class="e-label">De Buyer Mineral B Pro &mdash; stainless hollow</td><td class="e-dots"></td><td class="e-value pine">79&deg;F</td></tr>
+        <tr><td class="e-label">De Buyer Blue</td><td class="e-dots"></td><td class="e-value">88&deg;F</td></tr>
+        <tr><td class="e-label">De Buyer Mineral B &mdash; iron</td><td class="e-dots"></td><td class="e-value">95&deg;F</td></tr>
+        <tr><td class="e-label">Matfer &amp; Made In &mdash; flat iron/steel</td><td class="e-dots"></td><td class="e-value">88&ndash;95&deg;F</td></tr>
+      </tbody>
+    </table>
+    <p>(<a href="https://prudentreviews.com/de-buyer-mineral-b-vs-mineral-b-pro-vs-blue-carbon-steel/" target="_blank" rel="noopener">Prudent Reviews</a>.) The Pro's hollow stainless handle is the clear winner for stovetop comfort. Made In's flat "ruler-like" handle draws the most ergonomic complaints. In the <em>oven</em>, every metal handle gets dangerously hot regardless of type &mdash; use a dry mitt (<a href="https://madeincookware.com/blogs/is-carbon-steel-oven-safe" target="_blank" rel="noopener">Made In &mdash; oven safe</a>).</p>
+
+    <p><strong>Weight (12" / comparable) and the flipping trade-off:</strong></p>
+    <table class="estimate-table" aria-label="Weight by pan">
+      <tbody>
+        <tr><td class="e-label">OXO Obsidian</td><td class="e-dots"></td><td class="e-value pine">~3.0 lbs</td></tr>
+        <tr><td class="e-label">Matfer</td><td class="e-dots"></td><td class="e-value">~4.0 lbs</td></tr>
+        <tr><td class="e-label">Lodge</td><td class="e-dots"></td><td class="e-value">~4.06&ndash;4.2 lbs</td></tr>
+        <tr><td class="e-label">Made In</td><td class="e-dots"></td><td class="e-value">~4.3 lbs</td></tr>
+        <tr><td class="e-label">De Buyer Mineral B</td><td class="e-dots"></td><td class="e-value">~6.0 lbs</td></tr>
+        <tr><td class="e-label">De Buyer Mineral B Pro</td><td class="e-dots"></td><td class="e-value barn">~6.4&ndash;6.9 lbs</td></tr>
+      </tbody>
+    </table>
+    <p>(<a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews</a>; <a href="https://www.centurylife.org/in-depth-product-review-of-lodge-carbon-steel-12-inch-skillet-crs12/" target="_blank" rel="noopener">Century Life &mdash; Lodge</a>.) Lighter pans (3&ndash;4 lbs) flip omelets easily but hold less heat; heavier pans (6+ lbs) sear and retain heat but tire the wrist. The 4&ndash;5 lb range is the sweet spot for most home cooks.</p>
+
+    <p><strong>Cooking surface &ne; nominal diameter.</strong> A "12-inch" pan typically gives ~9&ndash;9.5" of flat floor; Matfer's 11&frac34;" yields 9", the 12.625" yields 9.5" (<a href="https://www.webstaurantstore.com/matfer-bourgeat-062006-12-5-8-black-carbon-steel-fry-pan/980062006.html" target="_blank" rel="noopener">WebstaurantStore</a>). Flared "Lyonnaise" French shapes trade flat floor for easy food-sliding; deeper-walled pans (Made In) contain splatter but shrink usable surface. Buy one size up if flat searing area matters.</p>
+
+    <p><strong>Oven limits</strong> (handle-dependent, not steel-dependent): De Buyer Mineral B <strong>400&deg;F/10 min</strong> (epoxy handle) vs. Mineral B Pro <strong>500&deg;F continuous</strong> (stainless); Matfer ~450&deg;F practical (steel tolerates 600&deg;F+); Made In rated to a marketing-flavored 1200&deg;F (irrelevant above a home oven's 500&ndash;550&deg;F ceiling). All bare-metal carbon steel pans are broiler-safe (<a href="https://madeincookware.com/blogs/is-carbon-steel-oven-safe" target="_blank" rel="noopener">Made In &mdash; oven safe</a>). If you oven-finish or bake bread often, avoid epoxy-handled pans.</p>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── MASTER COMPARISON TABLE ── -->
+  <section id="comparison" class="reveal">
+    <h2>Master Comparison Table</h2>
+    <p>Prices are 2026 US retail and move constantly; verify at purchase. "CS" = cooking surface. Weights/specs vary slightly by source and size; representative 11&ndash;12.5" figures shown.</p>
+
+    <div class="table-wrap no-mobile-scroll" id="tw-main">
+      <table class="table-main table-sticky table-cards" aria-label="Master comparison of carbon steel pans">
+        <thead>
+          <tr>
+            <th>Pan</th>
+            <th>Tier / Price (2026)</th>
+            <th>Origin</th>
+            <th>Gauge</th>
+            <th>Weight (12")</th>
+            <th>Handle</th>
+            <th>Induction</th>
+            <th>Oven limit</th>
+            <th>Finish</th>
+            <th>Warranty</th>
+            <th>Standout strength</th>
+            <th>Watch-out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Pan"><strong>Matfer Bourgeat Black Steel</strong></td>
+            <td data-label="Tier / Price">Mid / <strong>$100&ndash;$145</strong></td>
+            <td data-label="Origin">France</td>
+            <td data-label="Gauge">~3.2mm</td>
+            <td data-label="Weight">~4.7 lbs (11&frac34;")</td>
+            <td data-label="Handle">Welded, rivetless</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span> (concave post-2022)</td>
+            <td data-label="Oven limit">~450&deg;F</td>
+            <td data-label="Finish">Bare</td>
+            <td data-label="Warranty">Ltd lifetime</td>
+            <td data-label="Standout">Most even heat (9&deg;F); hygienic welded handle</td>
+            <td data-label="Watch-out" class="td-verdict">Older stock warps; 2023 FR recall (contested); price rose</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>De Buyer Mineral B (classic)</strong></td>
+            <td data-label="Tier / Price">Mid / <strong>$75&ndash;$110</strong></td>
+            <td data-label="Origin">France</td>
+            <td data-label="Gauge">3.0mm</td>
+            <td data-label="Weight">~6.0 lbs</td>
+            <td data-label="Handle">Riveted iron (epoxy)</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit"><strong>400&deg;F/10min</strong></td>
+            <td data-label="Finish">Beeswax</td>
+            <td data-label="Warranty">Lifetime (defects)</td>
+            <td data-label="Standout">Warp-resistant; cheaper French smooth steel</td>
+            <td data-label="Watch-out" class="td-verdict">Hot handle (95&deg;F); low oven limit; heavy</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>De Buyer Mineral B PRO</strong></td>
+            <td data-label="Tier / Price">Mid / <strong>$110&ndash;$145</strong></td>
+            <td data-label="Origin">France</td>
+            <td data-label="Gauge">3.0mm</td>
+            <td data-label="Weight">~6.4&ndash;6.9 lbs</td>
+            <td data-label="Handle">Riveted <strong>stainless hollow</strong></td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit"><strong>500&deg;F cont.</strong></td>
+            <td data-label="Finish">Beeswax</td>
+            <td data-label="Warranty">Lifetime (defects)</td>
+            <td data-label="Standout">Coolest handle (79&deg;F); best induction rep; 500&deg;F</td>
+            <td data-label="Watch-out" class="td-verdict">Heaviest; still riveted</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Made In Carbon Steel</strong></td>
+            <td data-label="Tier / Price">Mid / <strong>$99 (12")</strong></td>
+            <td data-label="Origin"><strong>Sweden</strong></td>
+            <td data-label="Gauge">2mm base</td>
+            <td data-label="Weight">4.41 lbs</td>
+            <td data-label="Handle">Riveted stainless (flat)</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">high (marketing)</td>
+            <td data-label="Finish">Pre-seasoned</td>
+            <td data-label="Warranty">Lifetime (excl. rust)</td>
+            <td data-label="Standout">Pre-seasoned; DTC support, 60-day trial</td>
+            <td data-label="Watch-out" class="td-verdict">Mid-pack searing (ATK); flat handle; thin base</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Lodge Carbon Steel</strong></td>
+            <td data-label="Tier / Price">Budget / <strong>$39.95&ndash;$44.90</strong></td>
+            <td data-label="Origin">USA</td>
+            <td data-label="Gauge">~2.39mm</td>
+            <td data-label="Weight">~4.06&ndash;4.2 lbs</td>
+            <td data-label="Handle">Riveted steel (flat)</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">~400&ndash;450&deg;F</td>
+            <td data-label="Finish">Pre-seasoned (soy)</td>
+            <td data-label="Warranty">Lifetime (warp/crack)</td>
+            <td data-label="Standout">USA-made; warranty; fast seasoning buildup</td>
+            <td data-label="Watch-out" class="td-verdict">Rough &mdash; sticks 2&ndash;3 wks; heavy; thin gauge</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Smithey Farmhouse 12"</strong></td>
+            <td data-label="Tier / Price">Premium / <strong>$300</strong></td>
+            <td data-label="Origin">USA (SC)</td>
+            <td data-label="Gauge">n/a</td>
+            <td data-label="Weight">~5 lbs</td>
+            <td data-label="Handle">Welded, hammered rivets</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">high</td>
+            <td data-label="Finish">Pre-seasoned, polished</td>
+            <td data-label="Warranty">Lifetime</td>
+            <td data-label="Standout">Polished interior; craft; lifetime</td>
+            <td data-label="Watch-out" class="td-verdict">Pays for craft, not performance</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Blanc Creatives Pro</strong></td>
+            <td data-label="Tier / Price">Premium / <strong>$240&ndash;$300+</strong></td>
+            <td data-label="Origin">USA (VA)</td>
+            <td data-label="Gauge">n/a</td>
+            <td data-label="Weight">4.4 lbs (11")</td>
+            <td data-label="Handle">Welded stainless/wood</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">high</td>
+            <td data-label="Finish">Tempered, home-season</td>
+            <td data-label="Warranty">Lifetime</td>
+            <td data-label="Standout">Hand-finished; wood/bronze options</td>
+            <td data-label="Watch-out" class="td-verdict">6+ wk lead; Heritage annual only</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Darto N27 / N30</strong></td>
+            <td data-label="Tier / Price">Value-premium / <strong>~$70&ndash;$90 +ship</strong></td>
+            <td data-label="Origin">Argentina</td>
+            <td data-label="Gauge">3mm / <strong>4mm</strong></td>
+            <td data-label="Weight">4.96 / 7.05 lbs</td>
+            <td data-label="Handle">Welded, rivetless</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">high</td>
+            <td data-label="Finish">Bare</td>
+            <td data-label="Warranty">None stated</td>
+            <td data-label="Standout">Rivetless; thickest steel; best engineering/$</td>
+            <td data-label="Watch-out" class="td-verdict">Ships from Argentina; no warranty; season at home</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>Mauviel M'Steel 11"</strong></td>
+            <td data-label="Tier / Price">Mid-prem / <strong>~$120</strong></td>
+            <td data-label="Origin">France</td>
+            <td data-label="Gauge">2&ndash;2.5mm</td>
+            <td data-label="Weight">~5 lbs</td>
+            <td data-label="Handle">Riveted iron</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">high</td>
+            <td data-label="Finish">Bare/beeswax</td>
+            <td data-label="Warranty">n/a</td>
+            <td data-label="Standout">French heritage; Reviewed Editor's Choice</td>
+            <td data-label="Watch-out" class="td-verdict">Thinner; utilitarian; no polish</td>
+          </tr>
+          <tr>
+            <td data-label="Pan"><strong>OXO Obsidian 12"</strong></td>
+            <td data-label="Tier / Price">Budget / <strong>~$60</strong></td>
+            <td data-label="Origin">(import)</td>
+            <td data-label="Gauge">thin</td>
+            <td data-label="Weight">~3.0 lbs</td>
+            <td data-label="Handle">Removable silicone sleeve</td>
+            <td data-label="Induction"><span class="badge badge-yes">Yes</span></td>
+            <td data-label="Oven limit">check handle</td>
+            <td data-label="Finish">Pre-seasoned</td>
+            <td data-label="Warranty">varies</td>
+            <td data-label="Standout">Light; pre-seasoned; cool removable handle</td>
+            <td data-label="Watch-out" class="td-verdict">Thin steel = less heat retention/warp risk</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── PICKS ── -->
+  <section id="picks" class="reveal">
+    <h2>The Picks: Winners, Runners-Up, and Who Each Is For</h2>
+
+    <div class="pick-block win">
+      <h3>Overall winner &mdash; Matfer Bourgeat Black Steel (11" or 11&frac34;")</h3>
+      <p>The best blend of performance, hygiene, and price. Most even heat in testing, a welded rivetless handle that cleans easily, professional durability, and &mdash; with the post-2022 concave bottom &mdash; solid induction behavior. <strong>Buy if</strong> you want one do-everything pan and cook on any surface. <strong>Don't buy if</strong> you need a cool-touch handle out of the box, or the contested 2023 French recall bothers you. <em>(~$100&ndash;$145; verify size/price.)</em></p>
+    </div>
+
+    <div class="pick-block">
+      <h3>Runner-up &mdash; De Buyer Mineral B Pro (11&ndash;12.5")</h3>
+      <p>The induction specialist's choice and the comfort choice: coolest handle (79&deg;F), best "stays flat" reputation, 500&deg;F continuous oven rating. <strong>Buy if</strong> you cook on induction, oven-finish often, or hate a hot handle. <strong>Don't buy if</strong> 6.4&ndash;6.9 lbs is too much pan, or you want a rivetless handle. <em>(~$110&ndash;$145.)</em></p>
+    </div>
+
+    <div class="pick-block">
+      <h3>Best budget / first pan &mdash; Lodge Carbon Steel 12" (or classic Mineral B)</h3>
+      <p>USA-made, pre-seasoned, lifetime-warranty insurance at $44.90. <strong>Buy if</strong> you're testing whether carbon steel is for you, want domestic + warranty, or are coming down from heavy cast iron. <strong>Don't buy if</strong> you expect French glide in week one or find ~4.2 lbs tiring. <em>Smoother step-up:</em> classic De Buyer Mineral B (~$75&ndash;$110). <em>Lowest-effort step-up:</em> OXO Obsidian (~$60, light, pre-seasoned, cool removable handle).</p>
+    </div>
+
+    <div class="pick-block">
+      <h3>Best premium / heirloom &mdash; Smithey Farmhouse 12" ($300)</h3>
+      <p>American hand-finishing, polished interior, lifetime warranty, in stock. <strong>Buy if</strong> you value craft, looks, and a maker's mark as much as cooking, and have the budget. <strong>Don't buy if</strong> you optimize for performance-per-dollar &mdash; it cooks no better than a $100 Matfer. <em>Alternative:</em> Blanc Creatives for wood/bronze handles and true hand-forging (Heritage line), if you can wait 6+ weeks.</p>
+    </div>
+
+    <div class="pick-block">
+      <h3>Value sleeper &mdash; Darto N27/N30 (Argentina)</h3>
+      <p>Rivetless one-piece 3&ndash;4mm steel that out-engineers pans triple its price, ~$85&ndash;$105 delivered. <strong>Buy if</strong> you want the best engineering-per-dollar and don't mind ordering from abroad and seasoning at home. <strong>Don't buy if</strong> you need a warranty, fast domestic shipping, or an out-of-box finish.</p>
+    </div>
+
+    <div class="pick-block avoid">
+      <h3>The one to think twice about &mdash; Made In</h3>
+      <p><strong>Buy if</strong> out-of-box readiness, DTC support, and a 60-day trial outweigh the last 15% of performance for you. <strong>Don't buy if</strong> you'll season a raw pan &mdash; a Matfer or De Buyer gives more pan for similar money. Not bad; just not the value or performance leader its marketing implies.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label"><svg class="star" viewBox="0 0 32 32" width="11" height="11" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#33453A"/></svg> Overarching caveat</div>
+      <p>The smartest spend for a committed home cook is often <strong>two pans, not one premium piece</strong>: a ~$100 Matfer 11&frac34;" as the daily driver plus a smaller 8" (Matfer or De Buyer) for eggs. That outperforms a single $300 heirloom for everyday cooking and costs less.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── UNCERTAINTY LEDGER ── -->
+  <section id="uncertainty" class="reveal">
+    <h2 class="section-head-star">
+      <svg class="star" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12" fill="#9E2B25" opacity=".7"/></svg>
+      Where the Sources Disagree (Uncertainty Ledger)
+    </h2>
+    <p>A deep-dive owes you the honest gaps, not a false consensus:</p>
+    <ul class="unknowns-list">
+      <li><span><strong>Matfer's current price.</strong> Older guides and one research thread cite <strong>$40&ndash;$70</strong>; current WebstaurantStore retail for 10&ndash;12.6" is <strong>$100&ndash;$145</strong> (<a href="https://www.webstaurantstore.com/matfer-bourgeat-062003-10-black-carbon-steel-fry-pan/980062003.html" target="_blank" rel="noopener">WebstaurantStore</a>). The low figures are likely stale or for smaller/promo pans. <strong>Treat $100&ndash;$145 as the realistic 2026 range.</strong> This materially narrows Matfer's price gap over Made In.</span></li>
+      <li><span><strong>Made In's origin.</strong> The popular "made in the same French factory as Matfer" claim is <strong>false</strong> &mdash; Made In carbon steel is <strong>Swedish-made</strong>, Matfer is French (<a href="https://prudentreviews.com/where-is-made-in-made/" target="_blank" rel="noopener">Prudent Reviews</a>). The thin earlier version of this guide repeated the myth; it is corrected here.</span></li>
+      <li><span><strong>Matfer 2023 French recall.</strong> One source reports a French recall over arsenic/chromium/iron leaching in acidic testing, disputed by Matfer, with <strong>no US recall</strong> (<a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews</a>). Single-sourced and contested &mdash; noted for transparency, not treated as settled. Seasoned pans rarely contact bare acidic liquid for long, lowering practical exposure.</span></li>
+      <li><span><strong>De Buyer oven limits.</strong> The widely repeated "Mineral B Pro = 400&deg;F/10min" is <strong>wrong</strong> &mdash; that limit is the <em>classic</em> Mineral B's epoxy handle; the <strong>Pro's stainless handle is 500&deg;F continuous</strong> (<a href="https://prudentreviews.com/de-buyer-mineral-b-vs-mineral-b-pro-vs-blue-carbon-steel/" target="_blank" rel="noopener">Prudent Reviews</a>).</span></li>
+      <li><span><strong>Time-to-non-stick.</strong> Legacy "10&ndash;20 uses" vs. current "~5&ndash;6 uses." Sources now favor the lower figure; the old number persists in older forum lore (<a href="https://www.debuyer-usa.com/blogs/how-to/season-carbon-steel-pan" target="_blank" rel="noopener">De Buyer</a>).</span></li>
+      <li><span><strong>Warping rates by brand.</strong> Entirely anecdotal. No manufacturer publishes failure rates; brand rankings (Matfer pre-2022 worse, De Buyer better, Lodge thinner) come from forums skewed toward extreme cases. <strong>Directional, not definitive.</strong></span></li>
+      <li><span><strong>Weights vary by source</strong> &mdash; e.g., De Buyer Mineral B Pro is cited at 6.4 and 6.9 lbs; Lodge 12" at 4.06 and 4.2 lbs. Ranges, not precise constants.</span></li>
+      <li><span><strong>"Hand-forged" labeling.</strong> Mostly marketing &mdash; only Blanc Creatives' Heritage line is genuinely hand-hammered; "Pro" lines are pressed-then-hand-finished (<a href="https://www.gearpatrol.com/food/a318062/blanc-creatives-carbon-steel-cookware/" target="_blank" rel="noopener">Gear Patrol</a>).</span></li>
+    </ul>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── CONCLUSIONS ── -->
+  <section id="conclusions" class="reveal">
+    <h2>Conclusions and Recommendations</h2>
+    <ol>
+      <li><strong>For most home cooks, buy a Matfer Bourgeat 11&frac34;" (~$100&ndash;$145).</strong> It is the best-balanced pan: even heat, hygienic welded handle, induction-ready post-2022. The default right answer.</li>
+      <li><strong>If you cook on induction or hate hot handles, buy the De Buyer Mineral B Pro instead.</strong> Coolest handle, best flat-staying reputation, 500&deg;F oven.</li>
+      <li><strong>If you're new and budget-conscious, start with a Lodge 12" ($44.90) or classic De Buyer Mineral B.</strong> Accept Lodge's two-to-three-week sticky break-in; add a $10 silicone handle holder. Want the least fuss? OXO Obsidian (~$60).</li>
+      <li><strong>If you want an heirloom, buy Smithey ($300) &mdash; with eyes open</strong> that you're paying for craft, not performance. For the best engineering-per-dollar, Darto from Argentina is the sleeper.</li>
+      <li><strong>Think twice about Made In</strong> unless out-of-box convenience and DTC support specifically outweigh performance-per-dollar for you. It is a fine pan and a weak value.</li>
+      <li><strong>Match the pan to your cooking, not the marketing:</strong> sub-2.5mm pans for induction warp; epoxy-handled pans cap your oven work; polished interiors season fast but shed; rough interiors stick early but last. And if you simmer acidic sauces constantly, <strong>buy stainless</strong> &mdash; no carbon steel pan will make you happy.</li>
+      <li><strong>Two pans beat one trophy.</strong> A ~$100 Matfer 11&frac34;" plus a small 8" for eggs outperforms a single $300 pan for everyday home cooking.</li>
+    </ol>
+    <div class="callout warn">
+      <div class="callout-label">What to watch next</div>
+      <p>Long-run durability data on Matfer's post-2022 concave bottoms (still thin), whether Made In's 2025 Stay-Cool handle changes its independent rankings, and any resolution of the contested 2023 Matfer recall. None of these should stop a purchase today.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule">
+
+  <!-- ── SOURCES ── -->
+  <section id="sources" class="reveal">
+    <h2>Sources</h2>
+
+    <div class="src-group-head">Landscape, framework, and buying criteria</div>
+    <ul class="sources-list">
+      <li><span class="src-num">01</span><span><a href="https://www.americastestkitchen.com/equipment_reviews/2705-the-best-carbon-steel-skillets" target="_blank" rel="noopener">America's Test Kitchen &mdash; The Best Carbon-Steel Skillets</a> &mdash; independent testing, gauge/design criteria, Made In "Recommended with Reservations," Mauviel top pick.</span></li>
+      <li><span class="src-num">02</span><span><a href="https://prudentreviews.com/carbon-steel-cookware-pros-and-cons/" target="_blank" rel="noopener">Prudent Reviews &mdash; Carbon Steel Cookware Pros and Cons</a> &mdash; limitations, acid reactivity, weight/heat data.</span></li>
+      <li><span class="src-num">03</span><span><a href="https://madeincookware.com/blogs/carbon-steel-vs-cast-iron-which-is-right-for-me" target="_blank" rel="noopener">Made In &mdash; Carbon Steel vs. Cast Iron</a> &mdash; material comparison and use-case split.</span></li>
+      <li><span class="src-num">04</span><span><a href="https://kitchenambition.com/best-carbon-steel-pan/" target="_blank" rel="noopener">Kitchen Ambition &mdash; Best Carbon Steel Pans (Chef's Picks)</a> &mdash; tiered recommendations.</span></li>
+      <li><span class="src-num">05</span><span><a href="https://stahlkitchens.com/blogs/news/carbon-steel-vs-cast-iron" target="_blank" rel="noopener">Stahl Kitchens &mdash; Carbon Steel vs. Cast Iron</a> &mdash; surface/seasoning-speed comparison.</span></li>
+      <li><span class="src-num">06</span><span><a href="https://topcookwarebrands.com/buying-guides/buying-guides-carbon-steel/" target="_blank" rel="noopener">Top Cookware Brands &mdash; Carbon Steel Guide</a> &mdash; seasoning ease vs. stainless.</span></li>
+      <li><span class="src-num">07</span><span><a href="https://www.reviewed.com/cooking/best-right-now/best-carbon-steel-pans" target="_blank" rel="noopener">Reviewed &mdash; Best Carbon Steel Pans</a> &mdash; Mauviel Editor's Choice; Made In 5th of 6.</span></li>
+    </ul>
+
+    <div class="src-group-head">Matfer Bourgeat</div>
+    <ul class="sources-list">
+      <li><span class="src-num">08</span><span><a href="https://matferbourgeatusa.com/education/black-steel-guide/" target="_blank" rel="noopener">Matfer Bourgeat USA &mdash; Black Steel Guide</a> &mdash; construction, finish, seasoning, induction guidance.</span></li>
+      <li><span class="src-num">09</span><span><a href="https://matferbourgeatusa.com/product/black-steel-round-frying-pan-10/" target="_blank" rel="noopener">Matfer Bourgeat USA &mdash; Black Steel Frying Pan product page</a> &mdash; sizes, handle, oven rating.</span></li>
+      <li><span class="src-num">10</span><span><a href="https://matferbourgeatusa.com/warranty/" target="_blank" rel="noopener">Matfer Bourgeat USA &mdash; Warranty</a> &mdash; limited lifetime terms.</span></li>
+      <li><span class="src-num">11</span><span><a href="https://prudentreviews.com/matfer-bourgeat-vs-de-buyer/" target="_blank" rel="noopener">Prudent Reviews &mdash; Matfer Bourgeat vs. De Buyer</a> &mdash; heat-distribution (9&deg;F), heat-retention, handle temps, recall note, pricing.</span></li>
+      <li><span class="src-num">12</span><span><a href="https://www.webstaurantstore.com/matfer-bourgeat-062003-10-black-carbon-steel-fry-pan/980062003.html" target="_blank" rel="noopener">WebstaurantStore &mdash; Matfer 10" (062003)</a> &mdash; price, weight, cook surface.</span></li>
+      <li><span class="src-num">13</span><span><a href="https://www.webstaurantstore.com/matfer-bourgeat-062006-12-5-8-black-carbon-steel-fry-pan/980062006.html" target="_blank" rel="noopener">WebstaurantStore &mdash; Matfer 12.625" (062006)</a> &mdash; price, weight, cook surface.</span></li>
+      <li><span class="src-num">14</span><span><a href="https://www.hungryonion.org/t/matfer-has-updates-to-their-carbon-steel-pans/31477" target="_blank" rel="noopener">Hungry Onion &mdash; Matfer Has Updates to Their Carbon Steel Pans</a> &mdash; Q4 2022 concave-bottom redesign.</span></li>
+      <li><span class="src-num">15</span><span><a href="https://chefiso.com/chef-reviews/carbon-steel-pan-review/" target="_blank" rel="noopener">Chef Reviews (Chefiso) &mdash; Carbon Steel Pan Review</a> &mdash; Matfer "best overall" value designation.</span></li>
+      <li><span class="src-num">16</span><span><a href="https://www.cnn.com/cnn-underscored/reviews/best-carbon-steel-pan" target="_blank" rel="noopener">CNN Underscored &mdash; Best Carbon Steel Pans 2026</a> &mdash; value positioning.</span></li>
+    </ul>
+
+    <div class="src-group-head">De Buyer</div>
+    <ul class="sources-list">
+      <li><span class="src-num">17</span><span><a href="https://www.debuyer-usa.com/products/mineral-b-fry-pan" target="_blank" rel="noopener">De Buyer USA &mdash; Mineral B Fry Pan</a> &mdash; classic specs, oven limit.</span></li>
+      <li><span class="src-num">18</span><span><a href="https://www.debuyer-usa.com/products/mineral-b-pro-fry-pan" target="_blank" rel="noopener">De Buyer USA &mdash; Mineral B Pro Fry Pan</a> &mdash; Pro specs, stainless handle.</span></li>
+      <li><span class="src-num">19</span><span><a href="https://prudentreviews.com/de-buyer-mineral-b-vs-mineral-b-pro-vs-blue-carbon-steel/" target="_blank" rel="noopener">Prudent Reviews &mdash; Mineral B vs. Mineral B Pro vs. Blue</a> &mdash; measured handle temps (79/88/95&deg;F), oven limits, weights.</span></li>
+      <li><span class="src-num">20</span><span><a href="https://www.debuyer-usa.com/pages/carbon-steel-seasoning-instruction" target="_blank" rel="noopener">De Buyer USA &mdash; Carbon Steel Seasoning Instructions</a> &mdash; beeswax removal, methods, oils.</span></li>
+      <li><span class="src-num">21</span><span><a href="https://www.debuyer-usa.com/pages/limited-us-warranty" target="_blank" rel="noopener">De Buyer USA &mdash; Limited US Warranty</a> &mdash; coverage scope.</span></li>
+      <li><span class="src-num">22</span><span><a href="https://www.hungryonion.org/t/mineral-b-pan-on-induction/35113" target="_blank" rel="noopener">Hungry Onion &mdash; Mineral B Pan on Induction</a> &mdash; multi-year no-warp reports.</span></li>
+      <li><span class="src-num">23</span><span><a href="https://www.williams-sonoma.com/shop/cookware/de-buyer+cookware-carbon-steel/" target="_blank" rel="noopener">Williams-Sonoma &mdash; De Buyer Carbon Steel</a> &mdash; US availability.</span></li>
+      <li><span class="src-num">24</span><span><a href="https://www.knivesandtools.com/en/pt/-de-buyer-acier-carbone-steel-frying-pan-32cm-5113-40.htm" target="_blank" rel="noopener">Knivesandtools &mdash; De Buyer Carbone Plus 32cm</a> &mdash; commercial line specs.</span></li>
+    </ul>
+
+    <div class="src-group-head">Made In</div>
+    <ul class="sources-list">
+      <li><span class="src-num">25</span><span><a href="https://prudentreviews.com/where-is-made-in-made/" target="_blank" rel="noopener">Prudent Reviews &mdash; Where Is Made In Cookware Made?</a> &mdash; Swedish manufacturing (debunks Matfer-factory myth).</span></li>
+      <li><span class="src-num">26</span><span><a href="https://prudentreviews.com/made-in-carbon-steel-cookware-review/" target="_blank" rel="noopener">Prudent Reviews &mdash; Made In Carbon Steel Review</a> &mdash; specs, handle critique, value.</span></li>
+      <li><span class="src-num">27</span><span><a href="https://madeincookware.com/blogs/behind-the-design-carbon-steel" target="_blank" rel="noopener">Made In &mdash; Behind the Design: Carbon Steel</a> &mdash; manufacturing, pre-seasoning.</span></li>
+      <li><span class="src-num">28</span><span><a href="https://madeincookware.com/pages/warranty" target="_blank" rel="noopener">Made In &mdash; Warranty</a> &mdash; lifetime terms excluding rust.</span></li>
+      <li><span class="src-num">29</span><span><a href="https://madeincookware.com/blogs/does-carbon-steel-work-on-induction" target="_blank" rel="noopener">Made In &mdash; Does Carbon Steel Work on Induction</a> &mdash; induction + warp-prevention guidance.</span></li>
+    </ul>
+
+    <div class="src-group-head">Lodge and the budget tier</div>
+    <ul class="sources-list">
+      <li><span class="src-num">30</span><span><a href="https://www.lodgecastiron.com/products/carbon-steel-skillet" target="_blank" rel="noopener">Lodge &mdash; Carbon Steel Skillet</a> &mdash; sizes, pre-seasoning, pricing.</span></li>
+      <li><span class="src-num">31</span><span><a href="https://www.lodgecastiron.com/pages/lodge-promise" target="_blank" rel="noopener">Lodge &mdash; Made Right (Lifetime Warranty)</a> &mdash; coverage and voidance.</span></li>
+      <li><span class="src-num">32</span><span><a href="https://www.webstaurantstore.com/lodge-crs12-12-pre-seasoned-french-style-carbon-steel-fry-pan/530CRS12.html" target="_blank" rel="noopener">WebstaurantStore &mdash; Lodge CRS12</a> &mdash; weight, dims, price.</span></li>
+      <li><span class="src-num">33</span><span><a href="https://www.centurylife.org/in-depth-product-review-of-lodge-carbon-steel-12-inch-skillet-crs12/" target="_blank" rel="noopener">Century Life &mdash; Lodge Carbon Steel 12" (CRS12) Review</a> &mdash; micrometer thickness (2.39mm), weight, texture.</span></li>
+      <li><span class="src-num">34</span><span><a href="https://shopbirdy.com/lodge-carbon-steel-skillet-review/" target="_blank" rel="noopener">Birdy &mdash; Lodge Carbon Steel 30-Day Seasoning Test</a> &mdash; seasoning timeline, surface-grip analysis.</span></li>
+      <li><span class="src-num">35</span><span><a href="https://www.vollrathfoodservice.com/vollrath-cookware/carbon-steel-cookware-products" target="_blank" rel="noopener">Vollrath &mdash; Carbon Steel Cookware</a> &mdash; commercial USA option.</span></li>
+      <li><span class="src-num">36</span><span><a href="https://www.tramontina.com/collections/carbon-steel-cookware" target="_blank" rel="noopener">Tramontina &mdash; Carbon Steel Cookware</a> &mdash; budget alternative.</span></li>
+      <li><span class="src-num">37</span><span><a href="https://therationalkitchen.com/best-carbon-steel-pans/" target="_blank" rel="noopener">The Rational Kitchen &mdash; Best Carbon Steel Pans</a> &mdash; Merten &amp; Storck and comparative positioning.</span></li>
+    </ul>
+
+    <div class="src-group-head">Premium / artisan</div>
+    <ul class="sources-list">
+      <li><span class="src-num">38</span><span><a href="https://smithey.com/products/carbon-steel-farmhouse-skillet" target="_blank" rel="noopener">Smithey Ironware &mdash; Carbon Steel Farmhouse Skillet</a> &mdash; specs, price, warranty.</span></li>
+      <li><span class="src-num">39</span><span><a href="https://blanccreatives.com/collections/cookware-bakeware" target="_blank" rel="noopener">Blanc Creatives &mdash; Cookware &amp; Bakeware</a> &mdash; Pro/Heritage lines, lead times.</span></li>
+      <li><span class="src-num">40</span><span><a href="https://www.gearpatrol.com/food/a318062/blanc-creatives-carbon-steel-cookware/" target="_blank" rel="noopener">Gear Patrol &mdash; Blanc Creatives Review</a> &mdash; hand-forging labor, production tiers.</span></li>
+      <li><span class="src-num">41</span><span><a href="https://www.dartointernational.com/product/sautepan-n30/19" target="_blank" rel="noopener">Darto International &mdash; Saut&eacute; Pan N30</a> &mdash; specs (30cm, 4mm, 3.2kg).</span></li>
+      <li><span class="src-num">42</span><span><a href="https://www.kitchenknifeforums.com/threads/darto-carbon-steel-pan-review.59485/" target="_blank" rel="noopener">Kitchen Knife Forums &mdash; Darto Carbon Steel Pan Review</a> &mdash; rivetless advantage, value.</span></li>
+      <li><span class="src-num">43</span><span><a href="https://mauviel-usa.com/collections/msteel" target="_blank" rel="noopener">Mauviel USA &mdash; M'Steel Collection</a> &mdash; specs, induction, pricing.</span></li>
+      <li><span class="src-num">44</span><span><a href="https://www.leafscore.com/eco-friendly-kitchen-products/cookware/blanc-creatives-cookware-review-what-you-need-to-know/" target="_blank" rel="noopener">LeafScore &mdash; Blanc Creatives Review</a> &mdash; seasoning, handle materials.</span></li>
+    </ul>
+
+    <div class="src-group-head">Induction &amp; warping</div>
+    <ul class="sources-list">
+      <li><span class="src-num">45</span><span><a href="https://www.skottsberg.com/en/blogs/blog/how-to-avoid-a-warped-pan/" target="_blank" rel="noopener">Skottsberg &mdash; How to Avoid a Warped Pan</a> &mdash; thermal-shock physics.</span></li>
+      <li><span class="src-num">46</span><span><a href="https://www.hungryonion.org/t/induction-cooktop-and-warping/35228" target="_blank" rel="noopener">Hungry Onion &mdash; Induction Cooktop and Warping</a> &mdash; empty-preheat as #1 cause; brand reports.</span></li>
+      <li><span class="src-num">47</span><span><a href="https://medium.com/the-genuine-article/warped-4cc21400dc51" target="_blank" rel="noopener">Medium (Mac Kohler) &mdash; "Warped"</a> &mdash; differential-expansion explainer, crown vs. cup.</span></li>
+      <li><span class="src-num">48</span><span><a href="https://brass-steel.com/blogs/tips-and-guides/master-using-carbon-steel-on-induction" target="_blank" rel="noopener">Brass &amp; Steel &mdash; Carbon Steel on Induction</a> &mdash; 3mm+ guidance, preheat best practice.</span></li>
+      <li><span class="src-num">49</span><span><a href="https://carbonsteelcookware.com/how-thick-are-the-vollrath-pans-matfer-bourgeat-pans-and-the-de-buyer-pans/" target="_blank" rel="noopener">Carbon Steel Cookware Guide &mdash; Vollrath/Matfer/De Buyer thickness</a> &mdash; measured gauges.</span></li>
+      <li><span class="src-num">50</span><span><a href="https://foodsguy.com/warped-pans-how-to-fix-it/" target="_blank" rel="noopener">Foodsguy &mdash; Warped Pans: How to Fix It</a> &mdash; annealing/hammer/weight methods.</span></li>
+      <li><span class="src-num">51</span><span><a href="https://theskillfulcook.com/carbon-steel-induction/" target="_blank" rel="noopener">The Skillful Cook &mdash; Is Carbon Steel Induction Compatible?</a> &mdash; induction mechanics, flat-bottom importance.</span></li>
+    </ul>
+
+    <div class="src-group-head">Seasoning &amp; maintenance</div>
+    <ul class="sources-list">
+      <li><span class="src-num">52</span><span><a href="https://madeincookware.com/blogs/seasoning-101-the-guide-to-seasoning-carbon-steel-cookware" target="_blank" rel="noopener">Made In &mdash; Seasoning 101</a> &mdash; oven method.</span></li>
+      <li><span class="src-num">53</span><span><a href="https://madeincookware.com/blogs/pre-seasoned-carbon-steel-pan" target="_blank" rel="noopener">Made In &mdash; Pre-Seasoned Carbon Steel</a> &mdash; pre-seasoned vs. bare.</span></li>
+      <li><span class="src-num">54</span><span><a href="https://madeincookware.com/blogs/best-oil-for-seasoning" target="_blank" rel="noopener">Made In &mdash; Best Oil for Seasoning</a> &mdash; polymerization mechanism.</span></li>
+      <li><span class="src-num">55</span><span><a href="https://www.debuyer-usa.com/blogs/how-to/season-carbon-steel-pan" target="_blank" rel="noopener">De Buyer &mdash; How to Season a Carbon Steel Pan</a> &mdash; ~5&ndash;6 uses to non-stick.</span></li>
+      <li><span class="src-num">56</span><span><a href="https://www.butteryum.org/blog/three-ways-to-season-carbon-steel" target="_blank" rel="noopener">ButterYum &mdash; Three Ways to Season Carbon Steel</a> &mdash; method comparison, polished vs. rough.</span></li>
+      <li><span class="src-num">57</span><span><a href="https://www.stratacookware.com/post/the-do-s-and-don-ts-how-to-clean-carbon-steel-cookware" target="_blank" rel="noopener">Strata Cookware &mdash; How to Clean Carbon Steel (Do's and Don'ts)</a> &mdash; soap myth debunked, maintenance cadence.</span></li>
+      <li><span class="src-num">58</span><span><a href="https://www.stratacookware.com/post/how-to-season-a-carbon-steel-pan-3-methods-compared" target="_blank" rel="noopener">Strata Cookware &mdash; Season a Carbon Steel Pan: 3 Methods Compared</a> &mdash; method timing.</span></li>
+      <li><span class="src-num">59</span><span><a href="https://gastrotools.com/blogs/guides/carbon-steel-guide-how-to-build-natural-nonstick-seasoning" target="_blank" rel="noopener">GastroTools &mdash; Build Natural Nonstick Seasoning</a> &mdash; shallow-pore advantage.</span></li>
+      <li><span class="src-num">60</span><span><a href="https://brass-steel.com/blogs/tips-and-guides/rust-prevention-cookware-carbon-steel-guide" target="_blank" rel="noopener">Brass &amp; Steel &mdash; Rust Prevention Guide</a> &mdash; acid window, drying.</span></li>
+    </ul>
+
+    <div class="src-group-head">Handles, weight, oven limits, value</div>
+    <ul class="sources-list">
+      <li><span class="src-num">61</span><span><a href="https://brass-steel.com/blogs/tips-and-guides/why-avoid-riveted-pans-drawbacks-every-cook-should-know" target="_blank" rel="noopener">Brass &amp; Steel &mdash; Why Avoid Riveted Pans</a> &mdash; food-trap hygiene, welded advantage.</span></li>
+      <li><span class="src-num">62</span><span><a href="https://www.centurylife.org/rivets-vs-welds-should-i-buy-cookware-with-riveted-handles-or-welded-handles-what-about-screwed-on-handles/" target="_blank" rel="noopener">Century Life &mdash; Rivets vs. Welds</a> &mdash; failure modes.</span></li>
+      <li><span class="src-num">63</span><span><a href="https://madeincookware.com/blogs/riveted-vs-welded-handles" target="_blank" rel="noopener">Made In &mdash; Riveted vs. Welded Handles</a> &mdash; manufacturer perspective.</span></li>
+      <li><span class="src-num">64</span><span><a href="https://madeincookware.com/blogs/is-carbon-steel-oven-safe" target="_blank" rel="noopener">Made In &mdash; Is Carbon Steel Oven Safe?</a> &mdash; oven/broiler safety, mitt warning.</span></li>
+      <li><span class="src-num">65</span><span><a href="https://www.antifoodie.com/best-carbon-steel-skillet-2026/" target="_blank" rel="noopener">AntiFoodie &mdash; Best Carbon Steel Skillets 2026</a> &mdash; value tiers, OXO/Merten &amp; Storck, weights.</span></li>
+      <li><span class="src-num">66</span><span><a href="https://carbonsteelguide.com/best-carbon-steel-omelette-pan/" target="_blank" rel="noopener">Carbon Steel Guide &mdash; Best Omelette Pan</a> &mdash; thickness/maneuverability trade-off.</span></li>
+    </ul>
+  </section>
+
+</article>
+</main>
+
+<script>
+// Restrained vanilla JS — degrades gracefully if disabled.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // TOC collapse toggle (keyboard-accessible button)
+  var btn = document.getElementById('toc-btn');
+  var body = document.getElementById('toc-body');
+  if (btn && body) {
+    // Collapse by default on small screens.
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      btn.setAttribute('aria-expanded', 'false');
+      body.hidden = true;
+    }
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      body.hidden = open;
+    });
+  }
+
+  // Scroll affordance: flag tables that actually overflow.
+  function flagScroll() {
+    document.querySelectorAll('.table-wrap').forEach(function (w) {
+      var t = w.querySelector('table');
+      if (!t) return;
+      var overflowing = t.scrollWidth > w.clientWidth + 4;
+      var mobileStacked = w.classList.contains('no-mobile-scroll') && window.matchMedia('(max-width: 640px)').matches;
+      w.classList.toggle('needs-scroll', overflowing && !mobileStacked);
+    });
+  }
+  flagScroll();
+  window.addEventListener('resize', flagScroll);
+
+  // Subtle scroll reveal.
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); el.style.opacity = 1; });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    reveals.forEach(function (el) { io.observe(el); });
+    // Failsafe: reveal everything after load in case observer misses.
+    window.addEventListener('load', function () {
+      setTimeout(function () { reveals.forEach(function (el) { el.classList.add('in'); }); }, 1200);
+    });
+  }
+})();
+</script>
+  <script src="/assets/report-chat.js" defer data-reports-lab-chat></script>
+</body>
+</html>

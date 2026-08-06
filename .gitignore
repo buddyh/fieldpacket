@@ -1,0 +1,19 @@
+# Published output lives in your library root (FIELDPACKET_ROOT), never in the repo.
+# These entries only catch the case where someone points a library at the checkout.
+reports/
+meta/
+assets/
+index.html
+
+# Rendered artifacts
+*.pdf
+
+# Local environment
+.env
+node_modules/
+
+# OS / tooling cruft
+.DS_Store
+__pycache__/
+*.pyc
+*.log

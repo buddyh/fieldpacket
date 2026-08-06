@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Shell syntax
+        run: bash -n bin/fieldpacket install.sh
+
+      - name: JavaScript syntax
+        run: |
+          node --check lib/to_pdf.js
+          node --check workflows/publish-report.js
+          node --check workflows/report-to-pdf.js
+
+      - name: Python syntax
+        run: python3 -m compileall -q lib tests
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke — init, publish, index, verify
+        run: |
+          set -euo pipefail
+          export FIELDPACKET_ROOT="$RUNNER_TEMP/library"
+          export PATH="$PWD/bin:$PATH"
+          fieldpacket init
+          printf '<!doctype html><html><body><h1>Smoke</h1></body></html>' \
+            > "$FIELDPACKET_ROOT/reports/smoke.html"
+          printf '{"slug":"smoke","title":"Smoke Report","subtitle":"","date":"2026-01-01","tags":["ci"],"summary":"s","sources":1,"method":"ci"}' \
+            > "$FIELDPACKET_ROOT/meta/smoke.json"
+          fieldpacket index
+          fieldpacket verify smoke
+          fieldpacket list
+          grep -q "Smoke Report" "$FIELDPACKET_ROOT/index.html"

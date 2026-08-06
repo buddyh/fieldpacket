@@ -14,12 +14,15 @@ KPI stamp grid, ticket metadata, numbered sticky TOC, comparison matrices,
 estimate-ticket figures with dotted leaders, callouts, and the source audit
 trail — responsive down to 360px, with print CSS and reduced-motion handling.
 
+`library/` holds three real reports (the carbon steel guide plus deep dives on
+enclosed 3D printers and standing desks) laid out as a ready-made library — it
+is what the README previews are rendered from.
+
 ## Load it into a library
 
 ```bash
 fieldpacket init
-cp examples/carbon-steel-pans/report.html "$(fieldpacket root)/reports/carbon-steel-pans.html"
-cp examples/carbon-steel-pans/meta.json    "$(fieldpacket root)/meta/carbon-steel-pans.json"
+cp -R examples/library/reports examples/library/meta "$(fieldpacket root)/"
 fieldpacket index
 fieldpacket serve
 ```

@@ -86,18 +86,45 @@ test('publish-report runs build, polish, and publish against the library paths',
   assert.equal(wf.prompts.length, 3);
 
   const [build, polish, publish] = wf.prompts;
-  // The build pass must carry the house design brief, not a generic instruction.
-  assert.match(build!.prompt, /--ink #2B2118/);
-  assert.match(build!.prompt, /Bricolage Grotesque/);
+  // The build pass writes body markup to the house template, not a bespoke design.
+  assert.match(build!.prompt, /\/tmp\/fieldpacket\/templates\/packet\.html/);
+  assert.match(build!.prompt, /\/tmp\/fieldpacket\/templates\/packet\.css/);
+  assert.match(build!.prompt, /\/tmp\/fieldpacket\/docs\/visual-standard\.md/);
+  assert.match(build!.prompt, /cp \/tmp\/fieldpacket\/templates\/packet\.html \/tmp\/library\/reports\/carbon-steel-pans\.html/);
+  // The house files are stamped by the CLI, verbatim, never typed.
+  assert.match(build!.prompt, /FIELDPACKET_ROOT=\/tmp\/library \/tmp\/fieldpacket\/bin\/fieldpacket stamp carbon-steel-pans/);
+  assert.match(build!.prompt, /VERBATIM/);
+  assert.match(build!.prompt, /fieldpacket:house-css/);
+  assert.match(build!.prompt, /fieldpacket:house-js/);
+  // Citations follow the audit trail; content is never bent to fit.
+  assert.match(build!.prompt, /NEVER edit, add or remove a link, a source or a sentence to force a match/);
+  assert.match(build!.prompt, /Keep the report's own source counts/);
+  assert.match(build!.prompt, /EXACTLY ONE span\.verdict-stamp/);
+  assert.match(build!.prompt, /data-label/);
   assert.match(build!.prompt, /preserve 100% of the report's substance/i);
   assert.match(build!.prompt, /\/tmp\/report\.md/);
-  // Polish is adversarial and edits in place.
+  // The meta sidecar contract is unchanged.
+  assert.match(build!.prompt, /"slug":"carbon-steel-pans","title":"Carbon Steel Pans","subtitle":"","date":/);
+  assert.match(build!.prompt, /"method":"publish-report workflow"/);
+  // Polish is adversarial, edits in place, and restamps.
   assert.match(polish!.prompt, /adversarially critique and FIX IT IN PLACE/);
   assert.match(polish!.prompt, /360\/414\/768px/);
+  assert.match(polish!.prompt, /fieldpacket stamp carbon-steel-pans/);
+  assert.match(polish!.prompt, /Never edit between the fieldpacket:house-css or fieldpacket:house-js markers/);
   // Publish rebuilds the index and verifies through the CLI.
   assert.match(publish!.prompt, /fieldpacket index/);
   assert.match(publish!.prompt, /fieldpacket verify carbon-steel-pans/);
   assert.doesNotMatch(publish!.prompt, /python3/);
+});
+
+test('publish-report carries no trace of the retired look or of a hosting site', async () => {
+  const wf = load('publish-report.js');
+  await wf.run({ srcMd: '/tmp/report.md', slug: 'x' });
+  for (const { prompt } of wf.prompts) {
+    for (const marker of ['Bricolage', 'Newsreader', 'Space Mono', 'brass', 'kraft', 'perforat', 'job ticket', 'Job Ticket', 'barn star', 'fieldpacket.dev']) {
+      assert.ok(!prompt.includes(marker), `prompt must not mention ${marker}`);
+    }
+  }
 });
 
 test('report-to-pdf refuses to run without a slug', async () => {

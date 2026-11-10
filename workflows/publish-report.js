@@ -1,12 +1,12 @@
 export const meta = {
   name: 'publish-report',
   description:
-    'Render a markdown report into a gorgeous, mobile-responsive single-file HTML field packet, publish it into a Fieldpacket library, rebuild the index, and verify. Pass args: {srcMd, slug, title, subtitle, tags, summary, root, fieldpacketDir}.',
+    'Render a markdown report into a single-file HTML field packet in the Field Book house template, publish it into a Fieldpacket library, rebuild the index, and verify. Pass args: {srcMd, slug, title, subtitle, tags, summary, root, fieldpacketDir}.',
   whenToUse:
     'After producing a markdown research/deep-dive/playbook report, to publish it as a readable web page in your Fieldpacket library.',
   phases: [
-    { title: 'Build', detail: 'Apply the house design brief; write <root>/reports/<slug>.html plus the meta sidecar' },
-    { title: 'Polish', detail: 'Adversarial QA for mobile responsiveness, content integrity, design fidelity, a11y; fix in place' },
+    { title: 'Build', detail: 'Write the body to the house contract, stamp the house CSS and JS; write <root>/reports/<slug>.html plus the meta sidecar' },
+    { title: 'Polish', detail: 'Adversarial QA for content integrity, template fidelity, citations, mobile, a11y; fix in place' },
     { title: 'Publish', detail: 'Rebuild the library index and verify the report is well formed' },
   ],
 }
@@ -39,54 +39,50 @@ const FP = a.fieldpacketDir || '~/repos/fieldpacket'
 const OUT = `${ROOT}/reports/${SLUG}.html`
 const META = `${ROOT}/meta/${SLUG}.json`
 
+const TEMPLATES = `${FP}/templates`
+const STAMP = `FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket stamp ${SLUG}`
+
 const BRIEF = `
-DESIGN DIRECTION — "Carpenter's Field Estimate / Job Ticket" (a warm workshop aesthetic). This is the house style; keep every report visually consistent with it.
-Deliberately AVOID the three generic AI looks: (1) cream + high-contrast serif + terracotta, (2) near-black + acid-green accent, (3) broadsheet hairline columns.
+HOUSE TEMPLATE — "Field Book". You do NOT design this report. Every packet wears the same house stylesheet and script; your job is the body markup, written to a contract.
 
-Do NOT ship a plain article with headings, paragraphs, and basic tables. A report must feel like a custom designed field packet with multiple distinct HTML components.
+THE THREE HOUSE FILES (in the fieldpacket checkout):
+- ${TEMPLATES}/packet.html — the skeleton: head, fonts link, reading bar, and the body landmarks to fill in. Start from a copy of it.
+- ${TEMPLATES}/packet.css — the house stylesheet (tokens, layout, every component). Read it to learn the class names. Never retype it.
+- ${TEMPLATES}/packet.js — the house script (progressive enhancement only). Never retype it.
+If ${TEMPLATES} does not exist, the checkout lives elsewhere: resolve it with \`readlink ~/.claude/workflows/publish-report.js\` (the installed workflow is a symlink into the checkout) and use that checkout's templates/ and bin/fieldpacket instead.
+The full standard, with the component table and the rejection criteria, is ${FP}/docs/visual-standard.md — read it before writing markup.
 
-PALETTE (use exactly these, named CSS vars):
-- --ink #2B2118 (dark walnut text), --paper #ECE3D0 (kraft page bg), --surface #FBF8F1 (card panels),
-- --barn #9E2B25 (muted barn-red accent), --pine #33453A (deep pine green secondary),
-- --brass #C8943B (wheat/brass — emphasis ONLY on non-text or on dark bg), --brass-text #8A5A12 (AA-safe brass for small text on light bg),
-- hairlines from ink at low opacity.
+INLINING IS MECHANICAL, NOT TYPED:
+- The skeleton holds two empty marker pairs: /* fieldpacket:house-css */ ... /* /fieldpacket:house-css */ inside the single <style>, and /* fieldpacket:house-js */ ... /* /fieldpacket:house-js */ inside the single <script>. Leave both pairs exactly where they are.
+- After the file is written, run: \`${STAMP}\` — it copies packet.css and packet.js between the markers VERBATIM. Re-run it after any later edit; it is idempotent.
+- Never edit, trim, reformat or hand-copy anything between the markers. If the CLI cannot run, paste each file between its markers byte for byte, complete, including its own first and last comment lines in place of the empty pair.
+- Report-specific CSS is allowed ONLY when the content truly needs a component the house set lacks. Put it in the same <style>, AFTER the closing /* /fieldpacket:house-css */ marker, using the house tokens only (var(--ink), var(--ledger), var(--s4) ...): no raw hex, no new fonts, no overrides of house rules. Most reports need none.
+- One self-contained .html file: one <style>, one <script>, no frameworks, no external JS, no images by URL. The only external request is the Google Fonts stylesheet already in the skeleton. Everything must read and navigate with JavaScript off.
 
-TYPOGRAPHY (Google Fonts <link>): "Bricolage Grotesque" (display/headings, restrained), "Newsreader" (editorial serif body), "Space Mono" (data, prices, labels, eyebrows — the signature).
+BODY CONTRACT (top to bottom; keep the skeleton's elements, ids and classes):
+1. Reading bar: put the packet's short name in the .brand span. Keep the three tool buttons as they are.
+2. Front matter, header.front, in this order: p.kick (one or two short spans) / h1 (at most one <em> phrase) / optional p.route (one subtitle line) / p.thesis with the SINGLE most useful finding in one <b> (the only highlight) / p.docline with the packet's document number, secondary facts as span.rev, and EXACTLY ONE span.verdict-stamp / div.front-grid = section.figs (3-6 key figures as dl.ledger rows: div > dt[+small qualifier] + dd; the dotted leader is drawn by the stylesheet) + section.colophon (how the packet was made: dl of div > dt + dd).
+3. nav.toc#toc: an ol of a[data-n="NN"] links, one per section, then p.toc-foot.
+4. main.body#main: one top-level <section id> per contents entry. Each starts with h2.sec-h whose first child is span.secno (two digits). Section lede = p.sec-lede. Wider than the text measure = .mid or .wide on the section's direct child.
+5. Components: use the house classes — .callout/.note, .picks-grid/.pick-card, .pick-block, .panel(.two), .layers, .rank-card, dl.ledger/.ticket-list/table.estimate-table/.estimate, ul.checklist with real checkboxes, ul.unknowns-list, ol.seq, .stops/.decision. Use at least two decision components that fit the content. Do NOT ship a plain article of headings, paragraphs and basic tables.
+6. Comparison tables: table.matrix inside div.tablewrap[tabindex="0"][role="region"][aria-label], followed by p.scroll-note "This table scrolls sideways. The first column stays pinned." EVERY td carries data-label with its column heading (phones stack each row into a card and print that label). 7-9 columns add .matrix-broad, 10+ add .matrix-wide. Figure lists (label / leader / figure) are table.estimate-table, never .matrix.
+7. Last section is section#sources, the audit trail: h3.src-h group heads, each followed by ol.sources; numbering is continuous across groups; each entry is li#s-NN > span.sn (NN) + div holding a.src (target="_blank" rel="noopener"), the annotation, and span.backrefs "Cited in section <a href="#id">NN</a>, ..." listing the sections that cite it (omit when none does).
+8. div.endnote > div.endnote-in: the packet's own production facts as spans.
 
-SIGNATURE: pricing/figures rendered like a carpenter's ESTIMATE TICKET — left label, dotted leader line, right-aligned monospaced figure. An 8-point Pennsylvania-Dutch BARN STAR (inline SVG or CSS clip) as the section/divider/bullet motif (subtle). Hero states the report's single most characteristic finding as a stamped job-ticket header with key metadata.
+CITATIONS — number against the audit trail, never the other way round:
+- Every inline source link is a.cite with target="_blank" rel="noopener"; the source name stays in the text.
+- If its URL matches an audit-trail entry (compare with the #fragment and trailing slash removed, case-insensitive), add data-n="NN" with that entry's number.
+- A link with no audit-trail entry stays an unnumbered a.cite. That is correct, not a defect.
+- NEVER edit, add or remove a link, a source or a sentence to force a match.
+- p.toc-foot states the real count: "N of M inline citations are numbered against the K-entry audit trail in the last section."
+- Keep the report's own source counts exactly as the markdown states them, even when they differ from the number of audit-trail entries.
 
-REQUIRED VISUAL COMPONENTS:
-- Topbar / masthead rail: compact brand mark + 2-4 metadata chips (base, date, sources, category, budget, region, etc.).
-- Hero job ticket: bordered surface, subtle perforated top/bottom edge, oversized display H1, thesis paragraph with one highlighted phrase, and a "ticket strip" or stamped document number.
-- Stamp grid: 3-5 KPI/recommendation cards immediately under the thesis. Use big display figures/labels for winner, budget, source count, price range, best use case, or verdict.
-- Ticket metadata grid: 3-5 definition-list fields such as Method, Scope, Updated, Sources, Constraints, Audience.
-- TOC: numbered, keyboard-accessible, sticky on desktop and collapsible on mobile. Use \`details/summary\` or a checkbox-label pattern; active section highlighting is preferred when inline JS is used.
-- Section headers: each major section should have an eyebrow/section number and a barn-star or rule motif, not just a bare \`h2\`.
-- Decision components: at least two of these, chosen for the content:
-  * scorecards or recommendation cards,
-  * estimate-ticket figure lists with dotted leaders,
-  * comparison matrices,
-  * "Best for / Avoid if" panels,
-  * warning/pro-tip/source-quality callouts,
-  * itinerary/timeline/phase blocks,
-  * ranked cards with verdict stamps.
-- Source treatment: citations/source links should be visually grouped in a final "Sources / audit trail" section and remain clickable.
-- Micro-interactions: restrained reveal, active TOC, copy-link, table scroll hint, or to-top affordance. Must respect \`prefers-reduced-motion\`.
-
-LAYOUT & QUALITY FLOOR:
-- Single self-contained .html file. All CSS in one <style> block. Vanilla HTML/CSS only — NO frameworks, NO build step, NO external JS libs. Minimal vanilla inline JS only if it adds real value and degrades gracefully. The only permitted external request is the Google Fonts stylesheet.
-- Mobile-first, fully responsive to 360px. Wide tables MUST be handled: wrap in a horizontally-scrollable container with a visible scroll affordance AND a sticky first column on small screens, OR transform rows into stacked label/value cards under ~640px. Never let a table overflow the viewport. Guard against horizontal page scroll (overflow-x:hidden on body + overflow-wrap).
-- Sticky/floating TOC that works on desktop and collapses (keyboard-accessible) on mobile.
-- Respect prefers-reduced-motion. Visible :focus-visible. AA contrast. Print stylesheet that expands link URLs.
-- Restrained motion only (gentle load + subtle scroll reveals); over-animation reads as AI-generated.
-- Density target: a serious report should usually exceed 20KB of HTML and should contain at least 8 distinct component classes beyond generic typography/table classes. Thin output is a failure even if the content is present.
-
-The full standard lives at ${FP}/docs/visual-standard.md — read it if you need the rejection criteria.
+TYPE AND TONE (already in the stylesheet; do not fight it): Literata for reading, Sofia Sans Semi Condensed for labels and figures in sentence case, DM Mono for code only. No emoji, no icon fonts, no eyebrow or ornament over headings, no scroll-reveal, no second verdict stamp.
 `
 
 phase('Build')
 const build = await agent(
-  `You are a senior frontend designer. Build a single gorgeous, mobile-responsive HTML report from a markdown source, for publication in a Fieldpacket library.
+  `You are a careful report typesetter. Build a single-file HTML field packet from a markdown source, in the Fieldpacket house template, for publication in a Fieldpacket library.
 
 SOURCE MARKDOWN (read it fully first): ${SRC}
 OUTPUT HTML (write the complete file here): ${OUT}
@@ -97,27 +93,34 @@ ALSO WRITE a sidecar metadata JSON here: ${META}
 
 ${BRIEF}
 
-CONTENT REQUIREMENTS — preserve 100% of the report's substance: keep every section, table, row, dollar figure, phone number, and citation link verbatim. All source links clickable (target="_blank" rel="noopener"). Render checklists as real checkbox items. Do NOT summarize or drop rows — this is a reference document.
+STEPS:
+1. Read the markdown, ${FP}/docs/visual-standard.md, ${TEMPLATES}/packet.html and ${TEMPLATES}/packet.css.
+2. Copy the skeleton to the output path (\`cp ${TEMPLATES}/packet.html ${OUT}\`), then replace its placeholder text and example rows with the real report, following the body contract. Leave the two marker pairs untouched.
+3. Run \`${STAMP}\` and confirm it prints "stamped".
 
-VISUAL ACCEPTANCE CHECK — before returning, explicitly inspect the output and confirm it includes: topbar chips, perforated/stamped hero, stamp grid, ticket metadata grid, numbered responsive TOC, at least two decision components, accessible table handling, final source/audit section, print CSS, and reduced-motion handling. If any is missing, fix the HTML before returning.
+CONTENT REQUIREMENTS — preserve 100% of the report's substance: keep every section, table, row, dollar figure, phone number, caveat and citation link verbatim. Render checklists as real checkbox items. Do NOT summarize or drop rows — this is a reference document.
 
-After writing both files, return ONLY: the output path, the fonts/colors used, the responsive-table approach, and approximate byte count. Do not paste the HTML back.`,
+ACCEPTANCE CHECK — before returning, inspect the output and confirm: the skeleton's shell is intact; the front matter is in contract order with a key-figures ledger, a colophon and exactly one verdict stamp; the contents list matches the numbered sections; at least two decision components; every matrix td has data-label; citations are numbered against the audit trail with unmatched links left unnumbered and the toc-foot count is true; the audit trail has ids and back-references; an end note; no placeholder text from the skeleton remains; the house block was stamped, not typed. Fix anything missing, then re-run the stamp command.
+
+After writing both files, return ONLY: the output path, the citation counts (numbered / total inline / audit-trail entries), any report-specific CSS you added and why, and the approximate byte count. Do not paste the HTML back.`,
   { label: `build:${SLUG}`, phase: 'Build' }
 )
 
 phase('Polish')
 const polish = await agent(
-  `You are a meticulous frontend QA + design critic. A colleague built a single-file HTML report at: ${OUT}
+  `You are a meticulous QA editor and template critic. A colleague built a single-file HTML field packet at: ${OUT}
 
-Read it, then adversarially critique and FIX IT IN PLACE (Edit/Write on ${OUT}). Priority order:
-1. MOBILE RESPONSIVENESS: at 360/414/768px every table must be usable (horizontal scroll + sticky first column, or stacked label/value cards under ~640px). Nothing may cause horizontal page scroll. Cap sticky-column width so it can't hide the data.
-2. CONTENT INTEGRITY: confirm NO sections/rows/prices/phone numbers/source links were dropped vs the source markdown at ${SRC}. Restore anything missing. All external links target=_blank rel=noopener.
-3. DESIGN FIDELITY to the brief — palette, the three fonts, the estimate-ticket signature (dotted leaders + Space Mono figures), barn-star markers actually present and tasteful. Reject and fix thin article-like pages that lack distinct components. Apply "remove one accessory": cut decoration that doesn't serve the report.
-4. ACCESSIBILITY: keyboard focus visible, AA contrast (watch brass-on-light — use --brass-text for small text), prefers-reduced-motion respected, semantic heading order, print stylesheet sane.
+Read it, then adversarially critique and FIX IT IN PLACE (Edit/Write on ${OUT}). Never edit between the fieldpacket:house-css or fieldpacket:house-js markers; after your last edit run \`${STAMP}\` so the house block is verbatim again. Priority order:
+1. CONTENT INTEGRITY: confirm NO sections/rows/prices/phone numbers/caveats/source links were dropped or reworded vs the source markdown at ${SRC}. Restore anything missing. All external links target=_blank rel=noopener. Source counts stay as the markdown states them.
+2. TEMPLATE FIDELITY: the house block is stamped, not typed or trimmed; exactly one <style> and one <script>; nothing external but the Google Fonts stylesheet; any report-specific CSS sits after the closing house-css marker, uses tokens only (no raw hex, no new fonts) and overrides no house rule — delete it if a house component already does the job. Reject and fix a packet that restyles the template or reads as a plain article without decision components.
+3. BODY CONTRACT: front matter in order with a key-figures ledger, colophon, one highlighted finding and exactly one verdict stamp; contents entries and numbered sections agree; every section has its span.secno; end note present; no skeleton placeholder text left.
+4. CITATIONS: re-derive the numbering from the audit trail — every a.cite whose URL matches an entry has that entry's data-n, unmatched links are unnumbered, nothing was edited to force a match, every entry has id="s-NN" and true back-references, and the toc-foot count is correct.
+5. MOBILE at 360/414/768px: every matrix td has data-label (rows stack into cards under 700px), figure lists are estimate tables not matrices, grids that collapse use minmax(0,1fr), and nothing causes horizontal page scroll.
+6. ACCESSIBILITY AND RESTRAINT: one h1, headings in order, tablewrap regions labelled, everything works with JavaScript off, no content hidden until a script runs, no mono type outside code, no tracked capitals, no emoji, no ornament on headings. Apply "remove one accessory": cut decoration that does not serve the report.
 
 ${BRIEF}
 
-Make edits directly. Return ONLY a concise list of problems found + fixes applied, and confirm the file is valid self-contained HTML (only external dep: Google Fonts).`,
+Make edits directly. Return ONLY a concise list of problems found + fixes applied, the output of the final stamp command, and confirm the file is valid self-contained HTML (only external request: Google Fonts).`,
   { label: `polish:${SLUG}`, phase: 'Polish' }
 )
 
@@ -131,9 +134,9 @@ const publish = await agent(
 3. Rebuild the library index:
    \`FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket index\`
    and capture its output.
-4. Verify the report is well formed and listed:
+4. Verify the report is well formed, listed, and a Field Book packet:
    \`FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket verify ${SLUG}\`
-   Every line must read "ok". If any line reads FAIL, report it and stop.
+   Every line must read "ok". If the only FAIL lines say the house stylesheet or script differs, run \`${STAMP}\` once and verify again. If any other line reads FAIL, report it and stop.
 
 Return ONLY: the index-build output, the verify output, and the report path ${OUT}.`,
   { label: `publish:${SLUG}`, phase: 'Publish' }

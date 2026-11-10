@@ -31,22 +31,23 @@ const SHOTS = [
     path: '/reports/carbon-steel-pans.html',
     width: 1280,
     height: 1180,
-    label: 'a published field packet: stamped hero, KPI grid, ticket metadata',
+    label: 'a published field packet: reading bar, front matter, key-figures ledger, colophon',
   },
   {
     name: 'report-detail.png',
     path: '/reports/carbon-steel-pans.html',
     width: 1280,
     height: 1000,
-    scrollTo: 0.42,
-    label: 'decision components and comparison matrices further down the report',
+    scrollTo: '.picks-grid',
+    label: 'further down: contents rail, margin rule, numbered citations, pick cards',
   },
   {
     name: 'report-mobile.png',
     path: '/reports/carbon-steel-pans.html',
     width: 390,
     height: 1000,
-    label: 'the same report at 390px — tables stay usable',
+    scrollTo: '#comparison',
+    label: 'the same report at 390px: a comparison matrix stacked into cards',
   },
 ];
 
@@ -76,7 +77,7 @@ async function main() {
   try {
     for (const shot of SHOTS) {
       const page = await browser.newPage();
-      // Reduced motion before load so scroll-reveal content is visible.
+      // Reduced motion before load, so scrolling to a section is instant.
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.setViewport({ width: shot.width, height: shot.height, deviceScaleFactor: 2 });
       await page.goto(`file://${join(root, shot.path)}`, { waitUntil: 'networkidle0', timeout: 60000 });
@@ -84,21 +85,12 @@ async function main() {
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
       });
       if (shot.scrollTo) {
-        await page.evaluate((frac) => {
-          window.scrollTo(0, document.body.scrollHeight * frac);
+        // A selector scrolls that element to the top, under the reading bar.
+        await page.evaluate((selector) => {
+          document.querySelector(selector).scrollIntoView();
         }, shot.scrollTo);
         await new Promise((r) => setTimeout(r, 400));
       }
-      // Force-reveal anything still hidden by reveal CSS.
-      await page.evaluate(() => {
-        document.querySelectorAll('*').forEach((el) => {
-          const cs = getComputedStyle(el);
-          if (parseFloat(cs.opacity) < 0.99 || (cs.transform && cs.transform !== 'none')) {
-            el.style.setProperty('opacity', '1', 'important');
-            el.style.setProperty('transform', 'none', 'important');
-          }
-        });
-      });
       const file = join(OUT, shot.name);
       await page.screenshot({ path: file });
       await page.close();

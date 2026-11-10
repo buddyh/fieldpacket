@@ -6,19 +6,26 @@ synthetic fixture. It shows the whole pipeline in one place:
 | File | What it is |
 | --- | --- |
 | `source.md` | The research markdown the `deep-dive` skill produced — ~7,800 words, 9 subtopics, 90+ sources consulted |
-| `report.html` | The published field packet the `publish-report` workflow built and polished from it — 120KB, self-contained |
+| `report.html` | The published field packet built from it — 131KB, one self-contained file in the Field Book house template |
 | `meta.json` | The sidecar the library index reads |
 
-Open `report.html` in a browser to see the house visual standard: stamped hero,
-KPI stamp grid, ticket metadata, numbered sticky TOC, comparison matrices,
-estimate-ticket figures with dotted leaders, callouts, and the source audit
-trail — responsive down to 360px, with print CSS and reduced-motion handling.
+Open `report.html` in a browser to see the house template, Field Book: front
+matter with the headline finding and a key-figures ledger, a sticky contents
+rail beside the double red margin rule, numbered sections, comparison matrices
+that stack into cards on a phone, figure lists with dotted leaders, callouts,
+and the audit trail the inline citations are numbered against (82 of 83 here;
+the one link with no audit-trail entry stays unnumbered). It is responsive down
+to 360px, prints cleanly, and reads with JavaScript off.
 
 `library/` holds two real reports laid out as a ready-made library — the carbon
 steel buying guide and a deep dive on getting AI coding agents to produce
-non-generic web design (95 sources). It is what the README previews are
-rendered from, and the two show deliberately different report shapes: a
-product-comparison packet and a technical field guide.
+non-generic web design (95 sources) — with the `index.html` that
+`fieldpacket index` generates for them. It is what the README previews are
+rendered from, and the two show deliberately different report shapes in the
+same template: a product-comparison packet and a technical field guide.
+
+All three packets carry the house stylesheet and script inline, exactly as
+`fieldpacket stamp` writes them; a test fails if they drift from `templates/`.
 
 ## Load it into a library
 

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="generator" content="fieldpacket field-book/1">
+<title>REPORT TITLE</title>
+<meta name="description" content="ONE-SENTENCE DESCRIPTION">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..800;1,7..72,300..800&display=swap" rel="stylesheet">
+<style>
+/* fieldpacket:house-css */
+/* /fieldpacket:house-css */
+</style>
+<script>
+/* fieldpacket:house-js */
+/* /fieldpacket:house-js */
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<header class="bar">
+  <div class="bar-in pk-wrap">
+    <div class="brand"><svg class="star" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12"/></svg><span>SHORT REPORT NAME</span></div>
+    <div class="tools">
+      <button class="tool tool-toc" id="tocBtn" type="button" aria-expanded="false" aria-controls="toc">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span class="txt">Contents</span></button>
+      <button class="tool" id="citeBtn" type="button" aria-pressed="true" title="Show source names inline, or numbers only">
+        <span class="dot" aria-hidden="true"></span><span class="txt">Source names</span><span class="vh">: show source names inline</span></button>
+      <button class="tool" id="printBtn" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z"/></svg><span class="txt">Print</span><span class="vh"> this report</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<header class="front pk-wrap">
+  <div class="front-in">
+    <p class="kick"><span>KICKER ONE</span><span>KICKER TWO</span></p>
+    <h1>REPORT TITLE, WITH ONE <em>ITALIC PHRASE</em> AT MOST</h1>
+    <!-- optional: <p class="route">ONE SUBTITLE OR ROUTE LINE</p> -->
+    <p class="thesis">THE THESIS. <b>THE SINGLE MOST USEFUL FINDING, HIGHLIGHTED ONCE.</b> THE REST OF THE THESIS.</p>
+    <p class="docline"><span>DOCUMENT NUMBER</span><span class="rev">SECONDARY FACT</span><span class="verdict-stamp">THE VERDICT</span></p>
+    <div class="front-grid">
+      <section class="figs" aria-labelledby="figs-h">
+        <h2 id="figs-h">Key figures</h2>
+        <dl class="ledger">
+          <div><dt>LABEL<small>QUALIFIER</small></dt><dd>FIGURE</dd></div>
+        </dl>
+      </section>
+      <section class="colophon" aria-labelledby="colo-h">
+        <h2 id="colo-h">How this packet was made</h2>
+        <dl>
+          <div><dt>Method</dt><dd>VALUE</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</header>
+
+<div class="report pk-wrap">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#SECTION-ID" data-n="01">SECTION NAME</a></li>
+      <li><a href="#sources" data-n="02">Sources</a></li>
+    </ol>
+    <p class="toc-foot">N of M inline citations are numbered against the K-entry audit trail in the last section.</p>
+  </nav>
+  <main class="body" id="main">
+<section id="SECTION-ID">
+<h2 class="sec-h"><span class="secno">01</span> SECTION NAME</h2>
+<p class="sec-lede">SECTION LEDE.</p>
+<p>BODY COPY WITH A CITATION <a class="cite" data-n="01" href="https://example.com/" target="_blank" rel="noopener">SOURCE NAME</a>.</p>
+</section>
+<section id="sources">
+<h2 class="sec-h"><span class="secno">02</span> Sources</h2>
+<h3 class="src-h">GROUP NAME</h3>
+<ol class="sources">
+<li id="s-01"><span class="sn">01</span><div><a class="src" href="https://example.com/" target="_blank" rel="noopener">SOURCE NAME</a> — ANNOTATION.<span class="backrefs">Cited in section <a href="#SECTION-ID">01</a></span></div></li>
+</ol>
+</section>
+  </main>
+</div>
+
+<div class="endnote pk-wrap">
+  <div class="endnote-in"><span>DOCUMENT NUMBER AND NAME</span><span>RESEARCH DATE</span><span>SOURCE COUNT</span><span>METHOD</span></div>
+</div>
+</body>
+</html>

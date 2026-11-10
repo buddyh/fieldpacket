@@ -48,6 +48,18 @@ echo "  toolkit: $HERE"
 echo "  library: $ROOT"
 echo
 
+# The house template is read from the checkout: the CLI resolves templates/
+# relative to its own source, and the installed workflows are symlinks back
+# here, so nothing is copied. Fail early if the checkout is incomplete.
+for f in packet.html packet.css packet.js; do
+  if [ ! -f "$HERE/templates/$f" ]; then
+    echo "ERROR: missing house template file: $HERE/templates/$f" >&2
+    exit 1
+  fi
+done
+echo "house template: $HERE/templates"
+echo
+
 # --- skills -----------------------------------------------------------------
 echo "skills -> ~/.claude/skills"
 for d in "$HERE"/skills/*/; do

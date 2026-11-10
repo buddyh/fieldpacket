@@ -332,7 +332,7 @@ The markdown is the research artifact; the *field packet* is the published HTML.
 If the user wants it published to their library, hand off to the `publish-report`
 workflow (see the `fieldpacket` skill) with the markdown path, a slug, title,
 subtitle, tags, and the summary you just wrote. Do not hand-render the HTML —
-the workflow carries the house design brief and the adversarial polish pass.
+the workflow carries the house template contract and the adversarial polish pass.
 
 ---
 

@@ -6,13 +6,15 @@ description: Use for the research-to-report workflow — researching a topic int
 # Fieldpacket
 
 Fieldpacket is the **research-to-report workflow**: research a topic properly,
-then publish the result as a designed, self-contained field packet in the
-user's library.
+then publish the result as a self-contained field packet, set in the house
+template, in the user's library.
 
-It is **agent-driven** — you do the research and you design each report's HTML
-against the house standard. The CLI is the deterministic half — it builds
-the library index, serves it, renders PDFs, and verifies the result. There are
-no API keys; your coding-agent session is the engine.
+It is **agent-driven** — you do the research and you write each report's markup
+to the house contract. You do not design a report: the house stylesheet and
+script are inlined verbatim. The CLI is the deterministic half — it stamps the
+house files into a packet, builds the library index, serves it, renders PDFs,
+and verifies the result. There are no API keys; your coding-agent session is
+the engine.
 
 ## System Map
 
@@ -23,6 +25,8 @@ no API keys; your coding-agent session is the engine.
 - Metadata sidecar: `$FIELDPACKET_ROOT/meta/<slug>.json`
 - Library index: `$FIELDPACKET_ROOT/index.html`
 - CLI: `<fieldpacket-dir>/bin/fieldpacket`
+- House template: `<fieldpacket-dir>/templates/` (`packet.html` skeleton,
+  `packet.css`, `packet.js`)
 - Index builder: `<fieldpacket-dir>/src/index.ts`
 - PDF renderer: `<fieldpacket-dir>/src/pdf.ts`
 - Publish workflow: `<fieldpacket-dir>/workflows/publish-report.js`
@@ -32,7 +36,9 @@ no API keys; your coding-agent session is the engine.
 
 For publishing tasks, read only what you need:
 
-- Visual quality bar: `<fieldpacket-dir>/docs/visual-standard.md`
+- The Field Book standard and body contract:
+  `<fieldpacket-dir>/docs/visual-standard.md`
+- The skeleton to start from: `<fieldpacket-dir>/templates/packet.html`
 - Build/polish brief: `<fieldpacket-dir>/workflows/publish-report.js`
 - Research method: the `deep-dive` skill
 
@@ -88,13 +94,19 @@ If workflow invocation is unavailable, implement the same contract manually:
 
 1. Read `docs/visual-standard.md`.
 2. Read `workflows/publish-report.js` for the current build/polish brief.
-3. Write a single self-contained HTML report to
-   `$FIELDPACKET_ROOT/reports/<slug>.html`.
-4. Write the sidecar JSON to `$FIELDPACKET_ROOT/meta/<slug>.json` with:
+3. Copy `templates/packet.html` to `$FIELDPACKET_ROOT/reports/<slug>.html` and
+   replace its placeholder text with the report, following the body contract.
+   Leave the two empty marker pairs (`fieldpacket:house-css`,
+   `fieldpacket:house-js`) exactly where they are.
+4. Run `fieldpacket stamp <slug>`. It inlines `templates/packet.css` and
+   `templates/packet.js` between the markers, verbatim. Never type or edit
+   that block by hand; re-run the command after any later edit.
+5. Write the sidecar JSON to `$FIELDPACKET_ROOT/meta/<slug>.json` with:
    `slug`, `title`, `subtitle`, `date`, `tags`, `summary`, `sources`, `method`.
-5. Run the adversarial polish pass over the HTML yourself (mobile tables,
-   content integrity vs the markdown, design fidelity, accessibility).
-6. Rebuild and verify:
+6. Run the adversarial polish pass over the HTML yourself (content integrity vs
+   the markdown, template fidelity, citation numbering, mobile tables,
+   accessibility), then stamp again.
+7. Rebuild and verify:
 
 ```bash
 fieldpacket index
@@ -106,20 +118,33 @@ the index is rebuilt, and `fieldpacket verify <slug>` prints `ok` on every line.
 
 ## Visual Standard
 
-Reports must match the house style, not a plain article.
+Every report wears the house template, "Field Book": bond paper, ledger green
+for figures and tables, a double red margin rule, Literata for reading, Sofia
+Sans Semi Condensed for labels and figures, DM Mono for code only.
 
-- Warm "carpenter's field estimate / job ticket" look.
-- Palette: `--ink #2B2118`, `--paper #ECE3D0`, `--surface #FBF8F1`,
-  `--barn #9E2B25`, `--pine #33453A`, `--brass #C8943B`,
-  `--brass-text #8A5A12`.
-- Fonts: Bricolage Grotesque (display), Newsreader (body), Space Mono (data).
-- Topbar chips, perforated/stamped hero, stamp grid, metadata grid, numbered
-  TOC, section markers, at least two decision components, source/audit trail,
-  print CSS, reduced-motion handling, visible focus, mobile-safe tables.
-- Serious reports generally exceed 20KB of HTML with 8+ distinct component
-  classes. Thin output is a failure even when the content is correct.
+- **One file.** One `<style>`, one inline `<script>`, no external JS, no images
+  by URL. The only external request is the Google Fonts stylesheet.
+- **The house block is verbatim.** `fieldpacket stamp` writes it; nobody edits
+  it inside a packet. Report-specific CSS goes after the closing
+  `/* /fieldpacket:house-css */` marker, only when the content needs a
+  component the house set lacks, with tokens only (no raw hex, no new fonts).
+- **Works with JavaScript off.** The house script only enhances: contents,
+  reading progress, the source-names toggle, print.
+- **Body contract.** Front matter in order (kicker, title, thesis with one
+  highlighted finding, document line with exactly one verdict stamp, key-figures
+  ledger, colophon); numbered contents; numbered sections; an audit trail as
+  the last section; an end note.
+- **Citations follow the audit trail.** An inline citation whose URL matches an
+  audit-trail entry carries that entry's number; a link with no entry stays
+  unnumbered. Never alter a link, a source or a sentence to force a match, and
+  keep the report's own source counts.
+- **Tables.** Every comparison-matrix cell carries `data-label`, so rows stack
+  into cards on a phone. No horizontal page scroll at 360px.
+- **Substance.** At least two decision components that fit the content. Thin
+  article-style output is a failure even when the content is correct.
 
-Full standard and rejection criteria: `docs/visual-standard.md`.
+Full standard, component table and rejection criteria:
+`docs/visual-standard.md`.
 
 ## Rescue Workflow
 
@@ -155,8 +180,9 @@ fieldpacket pdf <slug> 1200   # wider render
 ```
 
 Renders via puppeteer-core plus a local Chrome/Chromium as a faithful single
-continuous page, preserving on-screen styling and forcing scroll-reveal content
-visible. Set `FIELDPACKET_CHROME` if Chrome is not auto-detected.
+continuous page, preserving on-screen styling, with the contents list in the
+flow and the sticky reading bar unpinned. Set `FIELDPACKET_CHROME` if Chrome is
+not auto-detected.
 
 ## Completion Note
 

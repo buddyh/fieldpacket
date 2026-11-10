@@ -41,7 +41,7 @@ test('renders an empty state when the library has no reports', () => {
   assert.match(html, /publish-report/);
 });
 
-test('renders a card for a published report', () => {
+test('renders a register row for a published report', () => {
   const root = library();
   publish(root, 'alpha', { title: 'Alpha Report', summary: 'Deep look.' });
   const { html, result } = build(root);
@@ -131,7 +131,7 @@ test('renders the browse controls', () => {
   publish(root, 'alpha');
   const { html } = build(root);
   for (const needle of [
-    'data-view-set="cards"',
+    'data-view-set="full"',
     'data-view-set="compact"',
     'data-view-set="list"',
     'id="report-search"',
@@ -147,12 +147,47 @@ test('applies the house palette and fonts', () => {
   const root = library();
   publish(root, 'alpha');
   const { html } = build(root);
-  for (const token of ['--ink:#2B2118', '--paper:#ECE3D0', '--barn:#9E2B25', '--brass-text:#8A5A12']) {
+  for (const token of ['--bond:#F6F8F1', '--ledger:#DDE8D5', '--ink:#15211B', '--red:#B3312A', '--mark:#F2E164']) {
     assert.ok(html.includes(token), `expected ${token}`);
   }
-  for (const font of ['Bricolage+Grotesque', 'Newsreader', 'Space+Mono']) {
+  for (const font of ['Literata', 'Sofia+Sans+Semi+Condensed', 'DM+Mono']) {
     assert.ok(html.includes(font), `expected ${font}`);
   }
+  for (const retired of ['Bricolage', 'Newsreader', 'Space+Mono', '--brass', '--paper']) {
+    assert.ok(!html.includes(retired), `must not include ${retired}`);
+  }
+});
+
+test('keeps raw colors inside the token block', () => {
+  const root = library();
+  publish(root, 'alpha');
+  const { html } = build(root);
+  const css = (html.split('<style>')[1] as string).split('</style>')[0] as string;
+  const afterTokens = css.slice(css.indexOf('}') + 1);
+  assert.doesNotMatch(afterTokens, /#[0-9a-fA-F]{3,8}\b/);
+  assert.doesNotMatch(afterTokens, /\brgba?\(/);
+});
+
+test('each report is linked exactly once and its row shows the sidecar facts', () => {
+  const root = library();
+  publish(root, 'alpha', { title: 'Alpha', subtitle: 'The sub', date: '2026-02-03', tags: ['one', 'two'], sources: 42 });
+  const { html } = build(root);
+  assert.equal([...html.matchAll(/href="reports\/alpha\.html"/g)].length, 1);
+  assert.match(html, /<time datetime="2026-02-03">2026-02-03<\/time>/);
+  assert.match(html, /<p class="entry-sub">The sub<\/p>/);
+  assert.match(html, /<dt>Sources<\/dt><dd>42<\/dd>/);
+  assert.match(html, /<dt>Method<\/dt><dd>publish-report workflow<\/dd>/);
+  assert.match(html, /<li class="tag">one<\/li><li class="tag">two<\/li>/);
+});
+
+test('makes no external request besides the fonts, and does not print the library path', () => {
+  const root = library();
+  publish(root, 'alpha');
+  const { html } = build(root);
+  assert.doesNotMatch(html, /<script[^>]+src=/);
+  assert.equal([...html.matchAll(/<link[^>]+rel="stylesheet"/g)].length, 1);
+  assert.match(html, /<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]+" rel="stylesheet">/);
+  assert.ok(!html.includes(root), 'the local library path stays out of the page');
 });
 
 test('masthead copy is configurable', () => {

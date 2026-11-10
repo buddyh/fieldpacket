@@ -111,103 +111,239 @@ export function loadReports(paths: LibraryPaths, log: (m: string) => void = cons
   return items;
 }
 
-const STAR = `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 6.8L21 4.2l-2.6 6.6L24 12l-5.6 1.2L21 19.8 14.6 17 12 24l-2.6-7L3 19.8l2.6-6.6L0 12l5.6-1.2L3 4.2l6.4 2.6z"/></svg>`;
+const STAR = `<svg class="star" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 19.5,12 30,12 21.5,18.5 24.5,29 16,22.5 7.5,29 10.5,18.5 2,12 12.5,12"/></svg>`;
 
-const VIEW_TOGGLE_JS = `(() => {
-  const grid = document.querySelector('.grid[data-view]');
-  if (!grid) return;
-  const buttons = Array.from(document.querySelectorAll('[data-view-set]'));
-  if (!buttons.length) return;
-  const KEY = 'reports-lab:view';
+const SEARCH_ICON = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>`;
 
-  function setView(view) {
-    if (!buttons.some((b) => b.dataset.viewSet === view)) return;
-    grid.dataset.view = view;
-    buttons.forEach((b) =>
-      b.setAttribute('aria-pressed', b.dataset.viewSet === view ? 'true' : 'false'));
-    try { localStorage.setItem(KEY, view); } catch {}
+/** Field Book tokens and the register layout. Colors live in :root only. */
+const INDEX_CSS = `
+  :root{
+    --bond:#F6F8F1; --sheet:#FCFDFA; --ledger:#DDE8D5; --ledger-2:#CBDAC3; --hair:#C5D0BF;
+    --ink:#15211B; --graphite:#45544B; --leader:#8FA093;
+    --red:#B3312A; --red-deep:#8E231E; --mark:#F2E164;
+    --serif:"Literata","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Sofia Sans Semi Condensed","Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+    --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --t-xs:13px; --t-sm:15px; --t-md:17px; --t-base:19px; --t-lg:23px;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+    --pad:24px; --margin:104px; --wrap:1240px; --r1:2px; --fast:140ms;
   }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bond);color:var(--ink);font-family:var(--serif);font-size:var(--t-base);line-height:1.6;
+    font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+  ul,ol{list-style:none}
+  a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red-deep)}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--r1)}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  code{font-family:var(--mono);font-size:.86em;background:var(--ledger);padding:.08em .34em;border-radius:var(--r1)}
+  [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:var(--s4);top:-80px;background:var(--ink);color:var(--bond);padding:var(--s3) var(--s4);
+    font-family:var(--sans);font-weight:600;z-index:10;border-radius:var(--r1)}
+  .skip:focus{top:var(--s3);color:var(--bond)}
+  .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad);position:relative}
+  .star{width:1em;height:1em;fill:var(--red);flex:none}
 
-  buttons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.viewSet)));
+  /* the double red margin rule runs the full height of the page */
+  .ruled{padding-left:calc(var(--pad) + var(--margin) + var(--s6))}
+  .ruled::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) + var(--margin));width:5px;
+    border-left:1px solid var(--red);border-right:1px solid var(--red)}
 
-  let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch {}
-  if (saved) setView(saved);
-})();`;
+  /* head: ruled ledger paper */
+  .lib-head{background:var(--ledger) repeating-linear-gradient(to bottom,transparent 0 35px,var(--ledger-2) 35px 36px);
+    border-bottom:2px solid var(--ink)}
+  .lib-head>.wrap{padding-block:var(--s7) var(--s6)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.01em}
+  .brand .star{font-size:20px}
+  .lib-head h1{font-weight:500;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.03em;margin-top:var(--s5);text-wrap:balance}
+  .lede{margin-top:var(--s5);max-width:36em}
+  .lib-stat{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-top:var(--s4);font-family:var(--sans);font-size:var(--t-md);font-weight:600;color:var(--graphite)}
+  .lib-stat b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 
-const FILTER_JS = `(() => {
-  const grid = document.querySelector('.grid');
-  if (!grid) return;
-  const cards = Array.from(grid.querySelectorAll('[data-report]'));
-  if (!cards.length) return;
+  /* search, density and tag chips need JS; without it the register still lists and links every report */
+  .controls{display:none;margin-top:var(--s6)}
+  .js .controls{display:block}
+  .controls-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);max-width:820px}
+  .controls-search{flex:1 1 300px;display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:0 var(--s4);background:var(--sheet);
+    border:2px solid var(--ink);border-radius:var(--r1)}
+  .controls-search:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+  .controls-search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .search-input{flex:1;min-width:0;min-height:48px;border:0;outline:0;background:none;font-family:var(--sans);font-size:var(--t-base);color:var(--ink)}
+  .search-input::placeholder{color:var(--graphite);opacity:1}
+  .view-toggle{display:flex;border:2px solid var(--ink);border-radius:var(--r1);overflow:hidden;background:var(--sheet)}
+  .view-btn{min-height:48px;padding:0 var(--s4);font-family:var(--sans);font-size:var(--t-md);font-weight:600}
+  .view-btn+.view-btn{border-left:2px solid var(--ink)}
+  .view-btn[aria-pressed="true"]{background:var(--ink);color:var(--bond)}
+  .view-btn:focus-visible{outline-offset:-5px;outline-color:var(--red)}
+  .tag-index{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+  .tag-chip{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);font-family:var(--sans);font-size:var(--t-md);
+    font-weight:600;background:var(--bond);border:1px solid var(--leader);border-radius:var(--r1);transition:background var(--fast)}
+  .tag-chip:hover{border-color:var(--ink)}
+  .tag-count{font-size:var(--t-xs);font-weight:700;color:var(--graphite);font-variant-numeric:tabular-nums}
+  .tag-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bond)}
+  .tag-chip[aria-pressed="true"] .tag-count{color:var(--mark)}
 
-  const search = document.getElementById('report-search');
-  const countEl = document.querySelector('[data-result-count]');
-  const noResults = document.querySelector('[data-no-results]');
-  const total = cards.length;
+  /* the register */
+  .register-band>.wrap{padding-top:var(--s6);padding-bottom:var(--s8)}
+  .reg-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s1) var(--s4);border-bottom:2px solid var(--ink);padding-bottom:var(--s2)}
+  .reg-h{font-family:var(--sans);font-size:var(--t-lg);font-weight:700;line-height:1.2}
+  .result-count{font-family:var(--sans);font-size:var(--t-md);color:var(--graphite)}
+  .entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s7);padding:var(--s6) 0;border-bottom:1px solid var(--ink)}
+  .entry-margin{position:absolute;top:var(--s6);right:calc(100% + var(--s6) + var(--s4));width:calc(var(--margin) - var(--s4));text-align:right;
+    font-family:var(--sans);font-size:var(--t-sm);line-height:1.3;padding-top:.5em}
+  .entry-margin span{display:block;font-size:var(--t-xs);color:var(--graphite)}
+  .entry-margin time{display:block;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .entry-title{font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+  .entry-title a{text-decoration:none}
+  .entry-title a:hover{text-decoration:underline;text-decoration-color:var(--red)}
+  /* the whole row opens the report; the title is the one link */
+  .entry-title a::after{content:"";position:absolute;inset:0}
+  .entry:hover .entry-title a{text-decoration:underline;text-decoration-color:var(--red)}
+  .entry-sub{font-family:var(--sans);font-size:var(--t-md);font-weight:600;line-height:1.35;color:var(--graphite);margin-top:var(--s2)}
+  .entry-sum{line-height:1.5;margin-top:var(--s3);max-width:38em}
+  .tags{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+  .tag{font-family:var(--sans);font-size:var(--t-sm);font-weight:600;padding:2px var(--s2);background:var(--ledger);border-radius:var(--r1)}
+  .entry-figs{align-self:start;background:var(--ledger);border-radius:var(--r1);padding:var(--s3) var(--s4) var(--s2)}
+  .entry-figs-h{font-family:var(--sans);font-size:var(--t-md);font-weight:700;padding-bottom:var(--s1);border-bottom:2px solid var(--ink)}
+  /* ledger line: label, dotted leader, figure */
+  .ledger>div{display:flex;align-items:baseline;gap:var(--s2);padding:9px 0;border-bottom:1px solid var(--ledger-2)}
+  .ledger>div:last-child{border-bottom:0}
+  .ledger>div::after{content:"";order:2;flex:1 1 24px;min-width:20px;height:6px;align-self:center;
+    background:radial-gradient(circle,var(--leader) 1.1px,transparent 1.4px) left center/7px 6px repeat-x}
+  .ledger dt{order:1;flex:none;font-family:var(--sans);font-size:var(--t-sm);font-weight:500;line-height:1.3}
+  .ledger dd{order:3;flex:0 1 auto;max-width:70%;text-align:right;font-family:var(--sans);font-weight:700;font-size:20px;line-height:1.15;
+    font-variant-numeric:lining-nums tabular-nums}
+  .ledger .fig-text dd{font-size:var(--t-sm);font-weight:600;line-height:1.3}
+  .empty,.no-results{padding:var(--s7) 0;font-size:var(--t-lg)}
 
-  function activeTags() {
-    return Array.from(document.querySelectorAll('.tag-chip[aria-pressed="true"]'))
-      .map((c) => c.dataset.tag)
-      .filter(Boolean);
+  /* compact: title, subtitle, tags and the source count */
+  .register[data-view="compact"] .entry{grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);padding:var(--s4) 0;align-items:start;border-bottom-color:var(--hair)}
+  .register[data-view="compact"] .entry-margin{top:var(--s4);padding-top:.25em}
+  .register[data-view="compact"] .entry-title{font-size:var(--t-lg);letter-spacing:-.01em}
+  .register[data-view="compact"] .entry-sum,.register[data-view="compact"] .entry-figs-h,.register[data-view="compact"] .fig-text{display:none}
+  .register[data-view="compact"] .tags{margin-top:var(--s2)}
+  .register[data-view="compact"] .entry-figs,.register[data-view="list"] .entry-figs{background:none;padding:0}
+  .register[data-view="compact"] .ledger>div,.register[data-view="list"] .ledger>div{border:0;padding:0}
+  .register[data-view="compact"] .ledger>div::after,.register[data-view="list"] .ledger>div::after{display:none}
+  .register[data-view="compact"] .ledger dd,.register[data-view="list"] .ledger dd{order:0;font-size:var(--t-md)}
+  .register[data-view="compact"] .ledger dt,.register[data-view="list"] .ledger dt{color:var(--graphite)}
+  /* list: one scannable line per report */
+  .register[data-view="list"] .entry{grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);padding:var(--s3) 0;align-items:baseline;border-bottom-color:var(--hair)}
+  .register[data-view="list"] .entry-margin{top:var(--s3);padding-top:.2em}
+  .register[data-view="list"] .entry-margin span{display:none}
+  .register[data-view="list"] .entry-title{font-size:var(--t-base);letter-spacing:0;line-height:1.3}
+  .register[data-view="list"] .entry-sub,.register[data-view="list"] .entry-sum,.register[data-view="list"] .tags,
+  .register[data-view="list"] .entry-figs-h,.register[data-view="list"] .fig-text{display:none}
+
+  .foot{border-top:2px solid var(--ink);font-family:var(--sans);font-size:var(--t-sm);color:var(--graphite)}
+  .foot>.wrap{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);padding-block:var(--s4)}
+
+  @media (max-width:1080px){
+    :root{--margin:0px}
+    .ruled{padding-left:calc(var(--pad) + var(--s5))}
+    .ruled::before{left:var(--pad)}
+    .entry,.register[data-view="compact"] .entry,.register[data-view="list"] .entry{gap:var(--s2) var(--s6)}
+    .entry-margin,.register[data-view="compact"] .entry-margin,.register[data-view="list"] .entry-margin{position:static;width:auto;text-align:left;
+      display:flex;align-items:baseline;gap:var(--s3);padding:0;grid-column:1/-1}
+    .entry-margin time{color:var(--red-deep)}
   }
+  @media (max-width:820px){
+    :root{--pad:18px;--t-base:18px}
+    .entry,.register[data-view="compact"] .entry,.register[data-view="list"] .entry{grid-template-columns:minmax(0,1fr)}
+    .entry-figs{max-width:420px}
+    .register[data-view="list"] .entry-figs{display:none}
+  }
+  @media (max-width:560px){
+    .ruled{padding-left:calc(var(--pad) + var(--s4))}
+    .lib-head>.wrap{padding-block:var(--s6) var(--s5)}
+    .view-toggle{flex:1 1 100%}
+    .view-btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important}}
+  @media print{.controls,.skip{display:none!important}.lib-head{background:none}}
+`;
 
-  function apply() {
-    const q = (search ? search.value : '').trim().toLowerCase();
-    const tags = activeTags();
-    let shown = 0;
-    for (const card of cards) {
-      const hay = card.getAttribute('data-search') || '';
-      const cardTags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
-      const matchQ = !q || hay.includes(q);
-      const matchTags = !tags.length || tags.some((t) => cardTags.includes(t));
-      const show = matchQ && matchTags;
-      card.hidden = !show;
-      if (show) shown += 1;
+/** Search, tag chips and density. Everything it touches is optional. */
+const INDEX_JS = `(function () {
+  var d = document;
+  d.documentElement.classList.add('js');
+  function init() {
+    var list = d.querySelector('.register[data-view]');
+    if (!list) return;
+    var entries = [].slice.call(list.querySelectorAll('[data-report]'));
+    var search = d.getElementById('report-search');
+    var countEl = d.querySelector('[data-result-count]');
+    var noResults = d.querySelector('[data-no-results]');
+    var chips = [].slice.call(d.querySelectorAll('.tag-chip[data-tag]'));
+    var allChip = d.querySelector('[data-tag-all]');
+    var views = [].slice.call(d.querySelectorAll('[data-view-set]'));
+    var KEY = 'fieldpacket:view';
+    var total = entries.length;
+    var idle = countEl ? countEl.textContent : '';
+
+    function setView(view) {
+      if (!views.some(function (b) { return b.getAttribute('data-view-set') === view; })) return;
+      list.setAttribute('data-view', view);
+      views.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-view-set') === view ? 'true' : 'false');
+      });
+      try { localStorage.setItem(KEY, view); } catch (e) {}
     }
-    if (countEl) countEl.textContent = shown === total ? \`\${total} reports\` : \`\${shown} of \${total}\`;
-    if (noResults) noResults.hidden = shown !== 0;
-  }
-
-  // Exposed so the tag-index controls can re-run the combined filter.
-  window.reportsLabApplyFilters = apply;
-  if (search) search.addEventListener('input', apply);
-  apply();
-})();`;
-
-const TAG_FILTER_JS = `(() => {
-  const chips = Array.from(document.querySelectorAll('.tag-chip[data-tag]'));
-  if (!chips.length) return;
-  const allChip = document.querySelector('[data-tag-all]');
-
-  function syncAll() {
-    const anyActive = chips.some((c) => c.getAttribute('aria-pressed') === 'true');
-    if (allChip) allChip.setAttribute('aria-pressed', anyActive ? 'false' : 'true');
-  }
-
-  function rerun() {
-    if (window.reportsLabApplyFilters) window.reportsLabApplyFilters();
-  }
-
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const on = chip.getAttribute('aria-pressed') === 'true';
-    chip.setAttribute('aria-pressed', on ? 'false' : 'true');
-    syncAll();
-    rerun();
-  }));
-
-  if (allChip) {
-    allChip.addEventListener('click', () => {
-      chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
-      allChip.setAttribute('aria-pressed', 'true');
-      rerun();
+    views.forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.getAttribute('data-view-set')); });
     });
-  }
+    try { var saved = localStorage.getItem(KEY); if (saved) setView(saved); } catch (e) {}
 
-  syncAll();
+    function activeTags() {
+      return chips
+        .filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
+        .map(function (c) { return c.getAttribute('data-tag'); });
+    }
+    function apply() {
+      var q = (search ? search.value : '').trim().toLowerCase();
+      var tags = activeTags();
+      var shown = 0;
+      entries.forEach(function (entry) {
+        var hay = entry.getAttribute('data-search') || '';
+        var own = (entry.getAttribute('data-tags') || '').split(',').filter(Boolean);
+        var ok = (!q || hay.indexOf(q) > -1) &&
+          (!tags.length || tags.some(function (t) { return own.indexOf(t) > -1; }));
+        entry.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (countEl) countEl.textContent = shown === total ? idle : shown + ' of ' + total;
+      if (noResults) noResults.hidden = shown !== 0;
+      list.hidden = total > 0 && shown === 0;
+    }
+    function syncAll() {
+      if (allChip) allChip.setAttribute('aria-pressed', activeTags().length ? 'false' : 'true');
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        syncAll();
+        apply();
+      });
+    });
+    if (allChip) {
+      allChip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        syncAll();
+        apply();
+      });
+    }
+    if (search) search.addEventListener('input', apply);
+    syncAll();
+    apply();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();`;
 
-function card(meta: ReportMeta): string {
+/** One register row: date in the margin, the report, and its ledger. */
+function entry(meta: ReportMeta): string {
   const slug = escapeHtml(meta.slug || '');
   const title = escapeHtml(meta.title || meta.slug || '');
   const subtitle = escapeHtml(meta.subtitle || '');
@@ -215,24 +351,25 @@ function card(meta: ReportMeta): string {
   const summary = escapeHtml(meta.summary || '');
   const method = escapeHtml(meta.method || '');
   const tags = normTags(meta);
-  const tagHtml = tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
+  const tagHtml = tags.map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`).join('');
   const dataSearch = escapeHtml(searchBlob(meta, tags));
   const dataTags = escapeHtml(tags.map((tag) => tag.toLowerCase()).join(','));
-  const metaBits: string[] = [];
-  if (meta.sources) metaBits.push(`${escapeHtml(String(meta.sources))} sources`);
-  if (method) metaBits.push(method);
-  const metaLine = metaBits.join('  \u00b7  ');
-  return `      <a class="card" href="reports/${slug}.html" data-report data-search="${dataSearch}" data-tags="${dataTags}">
-        <div class="card-rule"><span class="card-date">${date}</span>${STAR}</div>
-        <h2 class="card-title">${title}</h2>
-        <p class="card-sub">${subtitle}</p>
-        <p class="card-summary">${summary}</p>
-        <div class="card-foot">
-          <div class="tags">${tagHtml}</div>
-          <span class="card-meta">${metaLine}</span>
-        </div>
-        <span class="card-open">Open report &rsaquo;</span>
-      </a>`;
+  const figs: string[] = [];
+  if (meta.sources) figs.push(`<div><dt>Sources</dt><dd>${escapeHtml(String(meta.sources))}</dd></div>`);
+  if (method) figs.push(`<div class="fig-text"><dt>Method</dt><dd>${method}</dd></div>`);
+  const parts = [
+    date ? `        <div class="entry-margin"><span>Researched</span><time datetime="${date}">${date}</time></div>` : '',
+    '        <div class="entry-main">',
+    `          <h3 class="entry-title"><a href="reports/${slug}.html">${title}</a></h3>`,
+    subtitle ? `          <p class="entry-sub">${subtitle}</p>` : '',
+    summary ? `          <p class="entry-sum">${summary}</p>` : '',
+    tagHtml ? `          <ul class="tags" aria-label="Tags">${tagHtml}</ul>` : '',
+    '        </div>',
+    figs.length
+      ? `        <div class="entry-figs"><p class="entry-figs-h">On file</p><dl class="ledger">${figs.join('')}</dl></div>`
+      : '',
+  ].filter((line) => line);
+  return `      <li class="entry" data-report data-search="${dataSearch}" data-tags="${dataTags}">\n${parts.join('\n')}\n      </li>`;
 }
 
 /** Chip row of every tag in use, with counts, for one-click filtering. */
@@ -262,35 +399,35 @@ function tagIndex(items: ReportMeta[]): string {
 }
 
 function controls(items: ReportMeta[]): string {
-  return `    <section class="controls" aria-label="Browse reports">
+  return `      <section class="controls" aria-label="Browse reports">
       <div class="controls-row">
         <div class="controls-search">
           <label class="sr-only" for="report-search">Search reports</label>
-          <input type="search" id="report-search" class="search-input" placeholder="Search title, summary, tags..." autocomplete="off">
+          ${SEARCH_ICON}
+          <input type="search" id="report-search" class="search-input" placeholder="Search titles, summaries, tags" autocomplete="off">
         </div>
         <div class="view-toggle" role="group" aria-label="View density">
-          <button type="button" class="view-btn" data-view-set="cards" aria-pressed="true">Cards</button>
+          <button type="button" class="view-btn" data-view-set="full" aria-pressed="true">Full</button>
           <button type="button" class="view-btn" data-view-set="compact" aria-pressed="false">Compact</button>
           <button type="button" class="view-btn" data-view-set="list" aria-pressed="false">List</button>
         </div>
-        <span class="result-count" data-result-count aria-live="polite"></span>
       </div>${tagIndex(items)}
-    </section>`;
+      </section>`;
 }
 
 /** Render the full library index page. */
 export function renderIndex(
   items: ReportMeta[],
-  opts: { title?: string; tagline?: string; root?: string; builtOn?: string } = {},
+  opts: { title?: string; tagline?: string; builtOn?: string } = {},
 ): string {
   const title = opts.title || process.env.FIELDPACKET_TITLE || DEFAULT_TITLE;
   const tagline = opts.tagline || process.env.FIELDPACKET_TAGLINE || DEFAULT_TAGLINE;
-  const root = opts.root ?? resolveRoot();
   const builtOn = opts.builtOn || localDate();
   const count = items.length;
-  const cards = count
-    ? items.map(card).join('\n')
-    : '      <p class="empty">No reports yet. Run the ' +
+  const countLabel = `${count} report${count === 1 ? '' : 's'}`;
+  const register = count
+    ? `      <ol class="register" data-view="full" id="reports">\n${items.map(entry).join('\n')}\n      </ol>`
+    : '      <p class="empty" id="reports">No reports yet. Run the ' +
       '<code>publish-report</code> workflow to publish one here.</p>';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -301,242 +438,43 @@ export function renderIndex(
 <title>${escapeHtml(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink:#2B2118; --paper:#ECE3D0; --surface:#FBF8F1;
-    --barn:#9E2B25; --pine:#33453A; --brass:#C8943B; --brass-text:#8A5A12;
-    --hair:rgba(43,33,24,0.16); --hair-strong:rgba(43,33,24,0.32);
-  }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  body {
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:"Newsreader",Georgia,serif; font-size:18px; line-height:1.6;
-    overflow-x:hidden; overflow-wrap:break-word;
-    background-image:radial-gradient(rgba(43,33,24,0.035) 1px, transparent 1px);
-    background-size:22px 22px;
-  }
-  .wrap { max-width:1080px; margin:0 auto; padding:clamp(20px,5vw,56px); }
-  .eyebrow {
-    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:0.22em;
-    text-transform:uppercase; color:var(--barn); margin:0 0 14px;
-  }
-  .masthead {
-    border:2px solid var(--ink); background:var(--surface);
-    padding:clamp(22px,4vw,40px); position:relative;
-    box-shadow:6px 6px 0 var(--ink);
-  }
-  .masthead h1 {
-    font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
-    font-size:clamp(34px,7vw,62px); line-height:0.98; letter-spacing:-0.02em;
-    margin:0 0 10px;
-  }
-  .masthead .lede { margin:0; max-width:60ch; font-size:clamp(16px,2.4vw,19px); }
-  .ticketmeta {
-    display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:22px;
-    padding-top:18px; border-top:1px dashed var(--hair-strong);
-    font-family:"Space Mono",monospace; font-size:12.5px; letter-spacing:0.04em;
-  }
-  .ticketmeta b { color:var(--pine); }
-  .star { width:18px; height:18px; fill:var(--barn); flex:none; }
-  .request-console {
-    margin-top:clamp(24px,5vw,42px); display:grid; grid-template-columns:minmax(0,.85fr) minmax(320px,1.15fr);
-    gap:clamp(18px,4vw,34px); align-items:start; padding:clamp(18px,3vw,28px);
-    border:2px solid var(--ink); background:var(--surface); box-shadow:6px 6px 0 var(--pine);
-  }
-  .request-copy h2 {
-    font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
-    font-size:clamp(25px,4vw,38px); line-height:1.02; margin:0 0 8px;
-  }
-  .request-copy p:last-child { margin:0; font-size:16px; color:rgba(43,33,24,.82); }
-  .request-form { display:grid; gap:13px; }
-  .request-form label { display:grid; gap:6px; }
-  .request-form label > span,
-  .request-toggle span {
-    font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--pine);
-  }
-  .request-form select,
-  .request-form textarea {
-    width:100%; border:1.5px solid var(--ink); background:#fffaf0; color:var(--ink);
-    padding:10px 11px; font:15px/1.4 "Newsreader",Georgia,serif; border-radius:0;
-  }
-  .request-form textarea { resize:vertical; min-height:112px; }
-  .request-form select:focus-visible,
-  .request-form textarea:focus-visible,
-  .request-form button:focus-visible,
-  .request-toggle input:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
-  .request-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-  .request-toggle { display:flex !important; grid-template-columns:none !important; align-items:center; gap:8px !important; }
-  .request-toggle input { width:18px; height:18px; accent-color:var(--barn); }
-  .request-form button {
-    border:1.5px solid var(--ink); background:var(--barn); color:var(--surface);
-    padding:11px 14px; cursor:pointer; font:700 11px/1 "Space Mono",monospace;
-    letter-spacing:.1em; text-transform:uppercase; box-shadow:3px 3px 0 var(--ink);
-  }
-  .request-form button:disabled { cursor:wait; opacity:.62; }
-  .request-output {
-    min-height:42px; border:1px dashed var(--hair-strong); background:#fffaf0;
-    padding:10px 11px; font:12px/1.45 "Space Mono",monospace; color:rgba(43,33,24,.72);
-  }
-  .request-output[data-kind="error"] { color:var(--barn); border-style:solid; }
-  .request-output[data-kind="success"] { color:var(--ink); border-style:solid; }
-  .request-result-summary { margin:0 0 8px; }
-  .request-result-list { display:grid; gap:8px; }
-  .request-result-row {
-    display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 9px; align-items:center;
-    padding-top:8px; border-top:1px solid var(--hair);
-  }
-  .request-result-row span {
-    font-size:10px; text-transform:uppercase; color:var(--pine);
-    border:1px solid var(--hair-strong); padding:1px 5px;
-  }
-  .request-result-row a { color:var(--barn); font-weight:700; text-decoration:none; }
-  .request-result-row code { grid-column:2; font-size:11px; white-space:normal; overflow-wrap:anywhere; }
-  .controls {
-    margin-top:clamp(26px,5vw,46px); border:2px solid var(--ink); background:var(--surface);
-    box-shadow:6px 6px 0 var(--ink); padding:clamp(12px,2.4vw,16px) clamp(14px,3vw,20px);
-  }
-  .controls-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
-  .sr-only {
-    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-    clip:rect(0,0,0,0); white-space:nowrap; border:0;
-  }
-  .controls-search { flex:1 1 240px; min-width:0; }
-  .search-input {
-    width:100%; border:1.5px solid var(--ink); background:#fffaf0; color:var(--ink);
-    padding:9px 11px; font:15px/1.4 "Newsreader",Georgia,serif; border-radius:0;
-  }
-  .search-input:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
-  .result-count {
-    margin-left:auto; font-family:"Space Mono",monospace; font-size:11px;
-    letter-spacing:.08em; text-transform:uppercase; color:rgba(43,33,24,.62);
-  }
-  [data-report][hidden] { display:none !important; }
-  .no-results {
-    margin-top:clamp(18px,3vw,24px); padding:18px; border:1px dashed var(--hair-strong);
-    background:#fffaf0; font-family:"Space Mono",monospace; font-size:13px; color:var(--barn);
-  }
-  .view-toggle { display:inline-flex; border:1.5px solid var(--ink); background:#fffaf0; }
-  .view-btn {
-    border:0; border-left:1.5px solid var(--ink); background:transparent; color:var(--ink);
-    padding:8px 14px; cursor:pointer; font:700 11px/1 "Space Mono",monospace;
-    letter-spacing:.1em; text-transform:uppercase;
-  }
-  .view-btn:first-child { border-left:0; }
-  .view-btn[aria-pressed="true"] { background:var(--pine); color:var(--surface); }
-  .view-btn:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
-  .tag-index {
-    display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding-top:14px;
-    border-top:1px dashed var(--hair-strong);
-  }
-  .tag-chip {
-    display:inline-flex; align-items:center; gap:6px; cursor:pointer;
-    border:1px solid var(--hair-strong); background:#fffaf0; color:var(--pine);
-    padding:5px 10px; border-radius:999px;
-    font:700 10.5px/1 "Space Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
-  }
-  .tag-chip[aria-pressed="true"] { background:var(--barn); color:var(--surface); border-color:var(--ink); }
-  .tag-chip:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
-  .tag-chip-all[aria-pressed="true"] { background:var(--pine); }
-  .tag-count { font-size:9.5px; opacity:.72; }
-  .grid {
-    margin-top:clamp(18px,3vw,24px); display:grid; gap:20px;
-    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-  }
-  /* compact: denser cards, drop the long summary + open affordance */
-  .grid[data-view="compact"] { gap:14px; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); }
-  .grid[data-view="compact"] .card { padding:16px 16px 14px; }
-  .grid[data-view="compact"] .card-title { font-size:19px; }
-  .grid[data-view="compact"] .card-summary,
-  .grid[data-view="compact"] .card-open { display:none; }
-  /* list: one scannable row per report — date, title, tags */
-  .grid[data-view="list"] { gap:0; grid-template-columns:1fr; border-top:1.5px solid var(--hair-strong); }
-  .grid[data-view="list"] .card {
-    flex-direction:row; align-items:baseline; gap:6px 16px; flex-wrap:wrap;
-    padding:12px 14px; border:0; border-bottom:1.5px solid var(--hair-strong);
-  }
-  .grid[data-view="list"] .card:hover { transform:none; box-shadow:none; background:#fffaf0; }
-  .grid[data-view="list"] .card-rule { margin:0; width:96px; flex:none; }
-  .grid[data-view="list"] .card-rule .star { display:none; }
-  .grid[data-view="list"] .card-title { font-size:18px; margin:0; flex:1 1 240px; }
-  .grid[data-view="list"] .card-sub,
-  .grid[data-view="list"] .card-summary,
-  .grid[data-view="list"] .card-open,
-  .grid[data-view="list"] .card-meta { display:none; }
-  .grid[data-view="list"] .card-foot { margin:0; flex:none; }
-  .grid[data-view="list"] .tags { justify-content:flex-end; }
-  .card {
-    display:flex; flex-direction:column; text-decoration:none; color:inherit;
-    background:var(--surface); border:1.5px solid var(--ink); padding:22px 22px 18px;
-    transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .card:hover { transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--barn); }
-  .card:focus-visible { outline:3px solid var(--brass); outline-offset:3px; }
-  .card-rule { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-  .card-date { font-family:"Space Mono",monospace; font-size:12px; letter-spacing:0.12em; color:var(--brass-text); }
-  .card-title {
-    font-family:"Bricolage Grotesque",sans-serif; font-weight:700;
-    font-size:24px; line-height:1.05; letter-spacing:-0.01em; margin:0 0 6px;
-  }
-  .card-sub { margin:0 0 12px; font-size:15.5px; color:rgba(43,33,24,0.78); }
-  .card-summary { margin:0 0 18px; font-size:15px; line-height:1.5; color:rgba(43,33,24,0.92); flex:1; }
-  .card-foot { display:flex; flex-direction:column; gap:10px; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; }
-  .tag {
-    font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--pine); border:1px solid var(--hair-strong);
-    padding:2px 8px; border-radius:999px;
-  }
-  .card-meta { font-family:"Space Mono",monospace; font-size:11px; color:rgba(43,33,24,0.6); }
-  .card-open {
-    margin-top:14px; font-family:"Space Mono",monospace; font-size:12px;
-    letter-spacing:0.08em; text-transform:uppercase; color:var(--barn);
-  }
-  .empty { font-family:"Space Mono",monospace; }
-  footer {
-    margin-top:clamp(36px,6vw,64px); padding-top:18px; border-top:1px solid var(--hair);
-    font-family:"Space Mono",monospace; font-size:12px; color:rgba(43,33,24,0.6);
-    display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
-  }
-  a.plain { color:var(--barn); }
-  @media (max-width:760px) { .request-console { grid-template-columns:1fr; } }
-  @media (max-width:560px) { .grid { grid-template-columns:1fr; } .masthead, .request-console { box-shadow:4px 4px 0 var(--ink); } }
-  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..800;1,7..72,300..800&display=swap" rel="stylesheet">
+<style>${INDEX_CSS}</style>
+<script>
+${INDEX_JS}
+</script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="masthead">
-      <p class="eyebrow">${STAR} fieldpacket &middot; field office</p>
+  <a class="skip" href="#reports">Skip to the reports</a>
+  <header class="lib-head">
+    <div class="wrap ruled">
+      <p class="brand">${STAR}<span>Fieldpacket</span></p>
       <h1>${escapeHtml(title)}</h1>
       <p class="lede">${escapeHtml(tagline)}</p>
-      <div class="ticketmeta">
-        <span><b>On file:</b> ${count} report${count === 1 ? '' : 's'}</span>
-        <span><b>Updated:</b> ${escapeHtml(builtOn)}</span>
-        <span><b>Workflow:</b> publish-report</span>
-      </div>
-    </header>
+      <p class="lib-stat">
+        <span>On file <b>${countLabel}</b></span>
+        <span>Updated <b>${escapeHtml(builtOn)}</b></span>
+        <span>Workflow <b>publish-report</b></span>
+      </p>
 ${controls(items)}
-    <main class="grid" data-view="cards" id="reports">
-${cards}
-    </main>
-    <p class="no-results" data-no-results hidden>No reports match your search.</p>
-    <footer>
-      <span>fieldpacket &middot; ${escapeHtml(root)}</span>
-      <span>built by the publish-report workflow</span>
-    </footer>
-  </div>
-  <script>
-${VIEW_TOGGLE_JS}
-  </script>
-  <script>
-${FILTER_JS}
-  </script>
-  <script>
-${TAG_FILTER_JS}
-  </script>
+    </div>
+  </header>
+  <main class="register-band">
+    <div class="wrap ruled">
+      <div class="reg-top">
+        <h2 class="reg-h">All reports</h2>
+        <p class="result-count" data-result-count aria-live="polite">${countLabel}, newest first</p>
+      </div>
+${register}
+      <p class="no-results" data-no-results hidden>No reports match your search.</p>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap ruled">
+      <span>Fieldpacket library</span>
+      <span>Built ${escapeHtml(builtOn)} by the publish-report workflow</span>
+    </div>
+  </footer>
 </body>
 </html>
 `;
@@ -553,7 +491,7 @@ export function buildIndex(options: IndexOptions = {}): BuildResult {
   const reports = loadReports(paths, log);
   writeFileSync(
     paths.index,
-    renderIndex(reports, { title: options.title, tagline: options.tagline, root: paths.root }),
+    renderIndex(reports, { title: options.title, tagline: options.tagline }),
   );
   return { indexPath: paths.index, reports };
 }

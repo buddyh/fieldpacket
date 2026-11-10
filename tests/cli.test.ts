@@ -6,8 +6,15 @@ import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { houseBlock, loadHouse, stampPacket, TEMPLATE_DIR } from '../src/packet.ts';
+
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(REPO, 'bin', 'fieldpacket');
+
+/** The house skeleton with empty marker pairs, as the build pass writes it. */
+const SKELETON = readFileSync(join(TEMPLATE_DIR, 'packet.html'), 'utf8');
+/** A minimal packet that meets the contract: the stamped skeleton. */
+const PACKET = stampPacket(SKELETON).html;
 
 function run(root: string, ...args: string[]) {
   return spawnSync(process.execPath, [CLI, ...args], {
@@ -20,10 +27,10 @@ function library(): string {
   return join(mkdtempSync(join(tmpdir(), 'fieldpacket-cli-')), 'library');
 }
 
-function publish(root: string, slug: string, title = 'A Report', date = '2026-05-01'): void {
+function publish(root: string, slug: string, title = 'A Report', date = '2026-05-01', html = PACKET): void {
   mkdirSync(join(root, 'reports'), { recursive: true });
   mkdirSync(join(root, 'meta'), { recursive: true });
-  writeFileSync(join(root, 'reports', `${slug}.html`), '<!doctype html><html></html>');
+  writeFileSync(join(root, 'reports', `${slug}.html`), html);
   writeFileSync(
     join(root, 'meta', `${slug}.json`),
     JSON.stringify({ slug, title, subtitle: '', date, tags: ['research'], summary: 's', sources: 3, method: 'wf' }),
@@ -40,7 +47,7 @@ test('root prints the resolved library root', () => {
 test('help lists the commands', () => {
   const proc = run(library(), 'help');
   assert.equal(proc.status, 0);
-  for (const cmd of ['init', 'index', 'serve', 'list', 'verify', 'pdf', 'doctor']) {
+  for (const cmd of ['init', 'index', 'serve', 'list', 'stamp', 'verify', 'pdf', 'doctor']) {
     assert.ok(proc.stdout.includes(cmd), `expected ${cmd}`);
   }
 });
@@ -90,6 +97,63 @@ test('verify passes after the index is rebuilt', () => {
   const proc = run(root, 'verify', 'alpha');
   assert.equal(proc.status, 0, proc.stdout);
   assert.doesNotMatch(proc.stdout, /FAIL/);
+});
+
+test('stamp fills the empty marker pairs and is idempotent', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'alpha', 'A Report', '2026-05-01', SKELETON);
+
+  const stamp = run(root, 'stamp', 'alpha');
+  assert.equal(stamp.status, 0, stamp.stderr);
+  assert.match(stamp.stdout, /stamped\s+alpha\.html/);
+  const html = readFileSync(join(root, 'reports', 'alpha.html'), 'utf8');
+  const house = loadHouse();
+  assert.equal(houseBlock(html, 'css'), house.css);
+  assert.equal(houseBlock(html, 'js'), house.js);
+
+  const again = run(root, 'stamp', 'alpha');
+  assert.match(again.stdout, /current\s+alpha\.html/);
+  assert.equal(readFileSync(join(root, 'reports', 'alpha.html'), 'utf8'), html);
+});
+
+test('stamp accepts a file path', () => {
+  const root = library();
+  mkdirSync(root, { recursive: true });
+  const file = join(root, 'loose.html');
+  writeFileSync(file, SKELETON);
+  const proc = run(root, 'stamp', file);
+  assert.equal(proc.status, 0, proc.stderr);
+  assert.equal(readFileSync(file, 'utf8'), PACKET);
+});
+
+test('stamp fails a report with no marker pair', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'old', 'Old', '2026-05-01', '<!doctype html><html></html>');
+  const proc = run(root, 'stamp', 'old');
+  assert.equal(proc.status, 1);
+  assert.match(proc.stdout, /FAIL\s+old\.html: no fieldpacket:house-css or fieldpacket:house-js marker pair/);
+});
+
+test('stamp with no slug restamps the library and skips older reports', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'new', 'New', '2026-05-01', SKELETON);
+  publish(root, 'old', 'Old', '2026-05-01', '<!doctype html><html></html>');
+  const proc = run(root, 'stamp');
+  assert.equal(proc.status, 0, proc.stdout);
+  assert.match(proc.stdout, /stamped\s+new\.html/);
+  assert.match(proc.stdout, /skip\s+old\.html/);
+  assert.equal(readFileSync(join(root, 'reports', 'old.html'), 'utf8'), '<!doctype html><html></html>');
+});
+
+test('stamp reports a missing report', () => {
+  const root = library();
+  run(root, 'init');
+  const proc = run(root, 'stamp', 'nope');
+  assert.notEqual(proc.status, 0);
+  assert.match(proc.stderr, /report HTML not found/);
 });
 
 test('verify reports a missing report file', () => {

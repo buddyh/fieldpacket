@@ -1,21 +1,24 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { buildIndex, libraryPaths, resolveRoot, type ReportMeta } from './index.ts';
+import { houseBlock, stampPacket, TEMPLATE_DIR } from './packet.ts';
 import { findChrome, renderPdf } from './pdf.ts';
 import { serveLibrary } from './serve.ts';
 
 const USAGE = `fieldpacket — operate a Fieldpacket report library.
 
-Fieldpacket is agent-driven: your coding agent does the research and designs
-each report's HTML using the skills and workflow in this repo. This CLI is the
-deterministic half — it creates the library, rebuilds the index, serves it,
-renders PDFs, and verifies the result.
+Fieldpacket is agent-driven: your coding agent does the research and writes
+each report's markup to the house template, using the skills and workflow in
+this repo. This CLI is the deterministic half — it creates the library, inlines
+the house stylesheet and script, rebuilds the index, serves it, renders PDFs,
+and verifies the result.
 
   fieldpacket init             create the library root
   fieldpacket index            rebuild <root>/index.html from meta/*.json
   fieldpacket serve [port]     serve the library over HTTP (default 8110)
   fieldpacket list             list published reports, newest first
+  fieldpacket stamp [slug]     inline the house CSS and JS into a report, verbatim
   fieldpacket verify [slug]    check the library, or one report, is well formed
   fieldpacket pdf <slug> [w]   render a faithful single-page PDF
   fieldpacket doctor           check the environment
@@ -152,6 +155,42 @@ function cmdVerify(args: string[]): void {
   if (failed) process.exit(1);
 }
 
+/** Inline the canonical house stylesheet and script into one report, or all. */
+function cmdStamp(args: string[]): void {
+  const paths = libraryPaths();
+  const target = args[0];
+  let files: string[];
+  if (target) {
+    const file = existsSync(target) && statSync(target).isFile() ? target : join(paths.reports, `${target}.html`);
+    if (!existsSync(file)) throw new CliError(`report HTML not found: ${file}`);
+    files = [file];
+  } else {
+    files = existsSync(paths.reports)
+      ? readdirSync(paths.reports).filter((name) => name.endsWith('.html')).sort().map((name) => join(paths.reports, name))
+      : [];
+  }
+
+  let failed = false;
+  for (const file of files) {
+    const before = readFileSync(file, 'utf8');
+    // Without a slug, leave reports that predate the house template alone.
+    if (!target && !houseBlock(before, 'css') && !houseBlock(before, 'js')) {
+      console.log(`skip     ${basename(file)} (no house markers)`);
+      continue;
+    }
+    const result = stampPacket(before);
+    if (result.missing.length) {
+      console.log(`FAIL     ${basename(file)}: no fieldpacket:house-${result.missing.join(' or fieldpacket:house-')} marker pair`);
+      failed = true;
+    }
+    if (result.changed) writeFileSync(file, result.html);
+    if (!result.missing.length) console.log(`${result.changed ? 'stamped ' : 'current '} ${basename(file)}`);
+  }
+  if (!files.length) console.log('no reports to stamp');
+  console.log(`house template: ${TEMPLATE_DIR}`);
+  if (failed) process.exit(1);
+}
+
 async function cmdPdf(args: string[]): Promise<void> {
   const target = args[0];
   if (!target) throw new CliError('usage: fieldpacket pdf <slug|html-path> [widthPx]');
@@ -208,6 +247,7 @@ async function main(): Promise<void> {
     case 'serve': cmdServe(rest); return;
     case 'list': cmdList(); return;
     case 'verify': cmdVerify(rest); return;
+    case 'stamp': cmdStamp(rest); return;
     case 'pdf': await cmdPdf(rest); return;
     case 'doctor': cmdDoctor(); return;
     case 'root': console.log(resolveRoot()); return;

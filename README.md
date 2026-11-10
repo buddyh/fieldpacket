@@ -4,20 +4,22 @@
 
 Give it a topic. It runs a real research pass — decomposing the question,
 sending parallel agents after sources, auditing what came back, then
-synthesizing a decision-grade report — and publishes the result as a designed,
-self-contained HTML document in a library you host yourself.
+synthesizing a decision-grade report — and publishes the result as a
+self-contained HTML document, set in one house template, in a library you host
+yourself.
 
 Fieldpacket is **agent-driven**. Your coding agent (Claude Code, Codex, …) is
-the engine: it does the research and designs each report. There is no API key
-and no LLM SDK — it runs on the agent subscription you already have. The
-TypeScript CLI is the deterministic half: index, serve, PDF, verify.
+the engine: it does the research and writes each report's markup to the house
+template. There is no API key and no LLM SDK — it runs on the agent
+subscription you already have. The TypeScript CLI is the deterministic half:
+stamp, index, serve, PDF, verify.
 
 ```
   topic
     │  /deep-dive          decompose → parallel research agents → audit → synthesize
     ▼
   report.md
-    │  publish-report      build (house design brief) → adversarial polish → publish
+    │  publish-report      build (house template) → adversarial polish → publish
     ▼
   reports/<slug>.html + meta/<slug>.json
     │  fieldpacket index
@@ -27,23 +29,26 @@ TypeScript CLI is the deterministic half: index, serve, PDF, verify.
 
 ## What it looks like
 
-A published report — the stamped hero leads with the single most useful finding,
-then KPI stamps, ticket metadata, and a sticky numbered TOC:
+A published report in the house template, "Field Book". The front matter leads
+with the single most useful finding, highlighted once, then one verdict stamp, a
+ledger of key figures with dotted leaders, and how the packet was made:
 
 ![A published field packet](docs/images/report.png)
 
-Further down: comparison matrices, verdict cards, and itemized figures with
-dotted leaders — components chosen to fit the content, not decoration.
+Further down: a sticky contents rail, the double red margin rule, citations
+numbered against the audit trail, and decision components chosen to fit the
+content.
 
 ![Decision components inside a report](docs/images/report-detail.png)
 
-Your library — live search, tag chips with counts, and a cards/compact/list
-density toggle, all client-side and working with JavaScript off:
+Your library — a register of every report, with search, tag chips with counts,
+and a full/compact/list density toggle. The controls are client-side; with
+JavaScript off the register still lists and links every report:
 
 ![The library index](docs/images/library.png)
 
-The same report at 390px. Wide comparison tables stay usable instead of
-overflowing, because the polish pass rejects any report where they don't:
+The same report at 390px. A wide comparison table becomes one stacked card per
+row instead of scrolling sideways:
 
 <img src="docs/images/report-mobile.png" alt="The report on mobile" width="330">
 
@@ -78,19 +83,26 @@ The `publish-report` workflow turns that markdown into a **field packet** —
 a single self-contained HTML file built to be used as a reference document, not
 skimmed as an article:
 
-- **Build** — renders it against a house design brief: stamped hero with the
-  headline finding, KPI stamp grid, ticket metadata, numbered sticky TOC,
-  comparison matrices, "best for / avoid if" panels, itemized figure lists,
-  grouped source audit trail.
+- **Build** — writes the report's markup to the house contract: front matter
+  with the headline finding, a key-figures ledger and one verdict stamp, a
+  numbered contents list, numbered sections, comparison matrices, "best for /
+  avoid if" panels, itemized figure lists, and a grouped audit trail that the
+  inline citations are numbered against. The house stylesheet and script
+  ([`templates/`](templates/)) are then inlined verbatim by `fieldpacket stamp`,
+  so every packet in a library wears the same template.
 - **Polish** — a second agent adversarially critiques and fixes the HTML in
-  place: tables usable at 360px, every row and citation preserved against the
-  source markdown, AA contrast, reduced motion, print CSS.
+  place: every row and citation preserved against the source markdown, the
+  template untouched, citation numbers true, tables usable at 360px.
 - **Publish** — rebuilds the library index and verifies the result.
 
-The visual quality bar, including the rejection criteria, is
+A packet stays one self-contained `.html` file: one `<style>`, one inline
+`<script>` (progressive enhancement only; the packet reads and navigates with
+JavaScript off), and no external request except the Google Fonts stylesheet.
+
+The standard, including the body contract and the rejection criteria, is
 [`docs/visual-standard.md`](docs/visual-standard.md). See
 [`examples/`](examples/) for a real report produced by this pipeline: 7,800
-words in, a 111KB packet out, 67 sources.
+words in, a 131KB packet out, 67 source links.
 
 ## Requirements
 
@@ -158,6 +170,7 @@ fieldpacket serve          # http://127.0.0.1:8110
 | `fieldpacket index` | Rebuild `index.html` from `meta/*.json` |
 | `fieldpacket serve [port]` | Serve the library (default 8110, loopback) |
 | `fieldpacket list` | List published reports, newest first |
+| `fieldpacket stamp [slug]` | Inline the house CSS and JS into a report (or all), verbatim |
 | `fieldpacket verify [slug]` | Check the library, or one report, is well formed |
 | `fieldpacket pdf <slug> [width]` | Render a faithful single-page PDF |
 | `fieldpacket doctor` | Check the environment |
@@ -194,9 +207,10 @@ private unless you mean to publish them.
 AGENTS.md   How an agent should drive this repo
 bin/        The CLI entry point (Node 24 guard + dispatch)
 docs/       The visual standard — the bar reports are held to
+templates/  The house stylesheet, script, and packet skeleton
 examples/   A real report: source markdown, published packet, sidecar
 skills/     deep-dive (research) and fieldpacket (publish/operate)
-src/        index builder, static server, PDF renderer, CLI
+src/        index builder, house-template stamp, static server, PDF renderer, CLI
 tests/      Test suite for the deterministic half
 workflows/  publish-report (build→polish→publish) and report-to-pdf
 ```

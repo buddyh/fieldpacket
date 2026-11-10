@@ -99,6 +99,51 @@ test('verify passes after the index is rebuilt', () => {
   assert.doesNotMatch(proc.stdout, /FAIL/);
 });
 
+test('verify checks the Field Book contract', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'alpha');
+  run(root, 'index');
+  const proc = run(root, 'verify', 'alpha');
+  assert.equal(proc.status, 0, proc.stdout);
+  for (const line of ['house stylesheet inlined verbatim', 'house script inlined verbatim', 'body contract', 'self-contained']) {
+    assert.ok(proc.stdout.includes(`ok   ${line}`), `expected ok ${line}`);
+  }
+});
+
+test('verify fails a report that is not a Field Book packet', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'alpha', 'A Report', '2026-05-01', '<!doctype html><html><body><p>plain</p></body></html>');
+  run(root, 'index');
+  const proc = run(root, 'verify', 'alpha');
+  assert.equal(proc.status, 1);
+  assert.match(proc.stdout, /FAIL no house stylesheet/);
+  assert.match(proc.stdout, /FAIL body contract: missing/);
+});
+
+test('verify fails an unstamped report and names the fix', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'alpha', 'A Report', '2026-05-01', SKELETON);
+  run(root, 'index');
+  const before = run(root, 'verify', 'alpha');
+  assert.equal(before.status, 1);
+  assert.match(before.stdout, /house stylesheet differs .* run: fieldpacket stamp alpha/);
+  run(root, 'stamp', 'alpha');
+  assert.equal(run(root, 'verify', 'alpha').status, 0);
+});
+
+test('verify fails a report that requests an external script', () => {
+  const root = library();
+  run(root, 'init');
+  publish(root, 'alpha', 'A Report', '2026-05-01', PACKET.replace('</body>', '<script src="/assets/chat.js"></script></body>'));
+  run(root, 'index');
+  const proc = run(root, 'verify', 'alpha');
+  assert.equal(proc.status, 1);
+  assert.match(proc.stdout, /FAIL external requests besides Google Fonts: script src=\/assets\/chat\.js/);
+});
+
 test('stamp fills the empty marker pairs and is idempotent', () => {
   const root = library();
   run(root, 'init');

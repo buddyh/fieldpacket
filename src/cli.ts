@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { createRequire } from 'node:module';
 import { basename, join } from 'node:path';
 import { buildIndex, libraryPaths, resolveRoot, type ReportMeta } from './index.ts';
-import { houseBlock, stampPacket, TEMPLATE_DIR } from './packet.ts';
+import { checkPacket, houseBlock, stampPacket, TEMPLATE_DIR } from './packet.ts';
 import { findChrome, renderPdf } from './pdf.ts';
 import { serveLibrary } from './serve.ts';
 
@@ -133,6 +133,12 @@ function cmdVerify(args: string[]): void {
       ok('listed in index.html');
     } else {
       fail('not listed in index.html — run: fieldpacket index');
+    }
+
+    if (existsSync(html)) {
+      for (const check of checkPacket(readFileSync(html, 'utf8'), undefined, `fieldpacket stamp ${slug}`)) {
+        (check.ok ? ok : fail)(check.message);
+      }
     }
   } else {
     if (existsSync(paths.index)) ok('index.html present');

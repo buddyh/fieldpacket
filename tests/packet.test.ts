@@ -124,3 +124,14 @@ test('only the Google Fonts stylesheet may be requested', () => {
   const fine = '<a href="https://example.com/">x</a><img src="data:image/png;base64,AAAA" alt=""><script>var a=1</script>';
   assert.deepEqual(externalRequests(stamped.replace('</body>', `${fine}</body>`)), []);
 });
+
+test('the committed example packets are stamped and meet the contract', () => {
+  for (const path of [
+    'examples/carbon-steel-pans/report.html',
+    'examples/library/reports/carbon-steel-pans.html',
+    'examples/library/reports/agent-web-design.html',
+  ]) {
+    const failed = checkPacket(readFileSync(join(REPO, path), 'utf8'), house).filter((c) => !c.ok);
+    assert.deepEqual(failed, [], `${path} — run: fieldpacket stamp ${path}`);
+  }
+});

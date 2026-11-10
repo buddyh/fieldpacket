@@ -1,7 +1,7 @@
 export const meta = {
   name: 'report-to-pdf',
   description:
-    'Render a published Fieldpacket report (by slug) to a faithful "exactly as it looks" single-page PDF. Preserves on-screen styling, backgrounds, and fonts, and forces scroll-reveal content visible. Pass args: {slug, width, root, fieldpacketDir, outDir}.',
+    'Render a published Fieldpacket report (by slug) to a faithful single-page PDF. Preserves on-screen styling, backgrounds, and fonts, with the contents list in the flow and the sticky reading bar unpinned. Pass args: {slug, width, root, fieldpacketDir, outDir}.',
   whenToUse:
     'When you want a published report as a shareable PDF (for phone, offline reading, or sending to someone).',
   phases: [
@@ -27,7 +27,7 @@ const render = await agent(
 
   ${OUT_DIR}FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket pdf ${JSON.stringify(SLUG)} ${WIDTH}
 
-This resolves ${ROOT}/reports/${SLUG}.html, names the PDF from the report's meta title, and writes it to the PDF directory. It renders with screen media + backgrounds + reduced-motion (so scroll-reveal content shows) as a single continuous page.
+This resolves ${ROOT}/reports/${SLUG}.html, names the PDF from the report's meta title, and writes it to the PDF directory. It renders with screen media + backgrounds as a single continuous page, in the no-script layout (contents list in the flow, script-only controls hidden, sticky chrome unpinned).
 
 If the command reports the HTML was not found, run \`FIELDPACKET_ROOT=${ROOT} ${FP}/bin/fieldpacket list\` and report the available slugs instead.
 If it reports that puppeteer-core or Chrome is missing, report the exact remediation line it printed.

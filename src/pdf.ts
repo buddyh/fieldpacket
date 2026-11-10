@@ -87,7 +87,7 @@ export async function renderPdf(
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
     });
 
-    // keep the on-screen look (colors, shadows, kraft bg), not the print stylesheet
+    // keep the on-screen look (colors, grounds, rules), not the print stylesheet
     await page.emulateMediaType('screen');
 
     // sweep-scroll to trigger IntersectionObserver reveals, then force-show
@@ -101,9 +101,18 @@ export async function renderPdf(
       }
       window.scrollTo(0, 0);
       await sleep(150);
+      // A PDF is one tall static page. Fall back to the no-script layout, so
+      // the contents list is in the flow and script-only controls are gone,
+      // and unpin sticky chrome, which would otherwise be painted over the
+      // content wherever the page break logic happens to leave it.
+      document.documentElement.classList.remove('js');
+      document.querySelectorAll('#toc [aria-current]').forEach((el) => el.removeAttribute('aria-current'));
       document.querySelectorAll('*').forEach((el) => {
         const cs = getComputedStyle(el);
-        if (parseFloat(cs.opacity) < 0.99 || (cs.transform && cs.transform !== 'none')) {
+        if (cs.position === 'sticky') (el as HTMLElement).style.setProperty('position', 'static', 'important');
+        // Only what a reveal left hidden: a deliberate transform on a visible
+        // element (the rotated verdict stamp) stays as designed.
+        if (parseFloat(cs.opacity) < 0.99) {
           (el as HTMLElement).style.setProperty('opacity', '1', 'important');
           (el as HTMLElement).style.setProperty('transform', 'none', 'important');
           (el as HTMLElement).style.setProperty('filter', 'none', 'important');

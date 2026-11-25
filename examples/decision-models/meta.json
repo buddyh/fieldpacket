@@ -1,0 +1,14 @@
+{
+  "slug": "decision-models",
+  "title": "Decision Models: Jev and Everything Since",
+  "subtitle": "A verified field guide to the 22-day-old category -- Jev, Kev, OpenAI Decisions, Cloudflare Clef, Perplexity and 14 more (2026)",
+  "date": "2026-10-07",
+  "tags": [
+    "ai",
+    "decision models",
+    "deep dive"
+  ],
+  "summary": "Comprehensive, adversarially verified field guide to decision models (System One models) from TypeSafe's Jev launch on 2026-09-15 through 2026-10-07: how they work, the full roster and timeline, every published benchmark with vendor vs independent results, normalized pricing, latency reality checks, use cases, head-to-head verdicts, limitations, and an uncertainty ledger.",
+  "sources": 113,
+  "method": "publish-report workflow"
+}
